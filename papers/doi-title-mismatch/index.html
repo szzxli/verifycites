@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When a DOI Resolves but the Title Doesn't Match | VeriPaper</title>
+<meta name="description" content="A DOI can open a real paper whose title, authors or year don't match your reference. How to compare those fields, and what “Found, but details don't match” means.">
+<link rel="canonical" href="https://verifycites.com/papers/doi-title-mismatch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VerifyCites">
+<meta property="og:title" content="When a DOI Resolves but the Title Doesn't Match | VeriPaper">
+<meta property="og:description" content="A DOI can open a real paper whose title, authors or year don't match your reference. How to compare those fields, and what “Found, but details don't match” means.">
+<meta property="og:url" content="https://verifycites.com/papers/doi-title-mismatch/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="When a DOI Resolves but the Title Doesn't Match | VeriPaper">
+<meta name="twitter:description" content="A DOI can open a real paper whose title, authors or year don't match your reference. How to compare those fields, and what “Found, but details don't match” means.">
+<meta name="theme-color" content="#16324f">
+<link rel="icon" type="image/svg+xml" href="../../verifycites-mark.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "When a DOI Resolves but the Title Doesn't Match | VeriPaper",
+  "headline": "When a DOI resolves but the title doesn't match",
+  "description": "A DOI can open a real paper whose title, authors or year don't match your reference. How to compare those fields, and what “Found, but details don't match” means.",
+  "url": "https://verifycites.com/papers/doi-title-mismatch/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "VerifyCites",
+    "url": "https://verifycites.com/"
+  },
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "David Lee"
+  }
+}
+</script>
+<style>
+:root{
+  --paper:#fbf9f3; --card:#fffdf8; --ink:#211d16; --ink-soft:#5c554a;
+  --navy:#16324f; --navy-soft:#2a4a6b; --crimson:#8c2f1b; --bronze:#8a6d1d;
+  --green:#2e6b46; --amber:#96690f; --grey:#6b7280;
+  --line:#ddd2ba; --line-soft:#e9e1cc;
+  --serif:Georgia,"Iowan Old Style","Times New Roman","Noto Serif",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.skip-link{position:absolute;left:-999px;top:0;background:#fff;color:var(--navy);padding:8px 12px;z-index:100;font-family:var(--sans)}
+.skip-link:focus{left:8px;top:8px}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);
+  line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+.masthead{border-bottom:4px double var(--navy);padding:26px 0 18px;text-align:center}
+.masthead .journal{font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--navy);font-weight:700;font-family:var(--sans)}
+.masthead .journal span{color:var(--bronze)}
+.masthead .tagline{font-style:italic;color:var(--ink-soft);font-size:14px;margin-top:6px}
+.masthead .meta{font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);
+  letter-spacing:.08em;margin-top:8px}
+.masthead .meta a{color:var(--navy)}
+.titleblock{padding:52px 0 10px;text-align:center}
+.titleblock h1{font-size:clamp(30px,5.4vw,44px);line-height:1.28;color:var(--navy);
+  font-weight:700;margin-bottom:14px}
+.titleblock .byline{font-size:16px;color:var(--ink-soft);font-style:italic}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;justify-content:center}
+.btn{display:inline-block;padding:11px 26px;font-family:var(--sans);font-weight:600;
+  font-size:14px;cursor:pointer;border:1px solid var(--navy);text-decoration:none}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-soft)}
+.hint{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);margin-top:10px;line-height:1.6}
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--navy);
+  padding-bottom:8px;margin-bottom:6px}
+.sec-no{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--bronze);
+  letter-spacing:.1em}
+.sec-head h2{font-size:24px;color:var(--navy);font-weight:700}
+.sec-lede{font-style:italic;color:var(--ink-soft);font-size:15px;margin:10px 0 22px}
+.prose p{font-size:16px;margin:0 0 14px;color:var(--ink)}
+.prose a{color:var(--navy)}
+ol.tight,ul.tight{margin:8px 0 16px 22px;font-size:16px}
+ol.tight li,ul.tight li{margin-bottom:10px}
+ol.tight li::marker,ul.tight li::marker{color:var(--bronze);font-weight:700}
+.toolcard{background:var(--card);border:1px solid var(--line);padding:24px;margin:0 0 16px}
+footer{border-top:4px double var(--navy);margin-top:56px;padding:26px 0 40px;text-align:center}
+footer .colophon{font-family:var(--sans);font-size:12px;color:var(--ink-soft);letter-spacing:.06em}
+footer .colophon a{color:var(--navy)}
+@media(max-width:640px){.wrap{padding:0 18px}.titleblock{padding:36px 0 6px}}
+.back-to-top{position:fixed;right:14px;bottom:14px;z-index:20;padding:7px 11px;background:#fff;border:1px solid var(--line);font-family:var(--sans);font-size:13px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.12);color:var(--navy)}
+</style>
+<link rel="stylesheet" href="../../site-nav.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="vc-nav" id="top">
+  <div class="vc-nav-inner">
+    <a class="vc-nav-brand" href="/">VerifyCites</a>
+    <nav class="vc-nav-links" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/papers/?ref=seo-doi-title-mismatch" aria-current="page">Papers</a>
+    </nav>
+  </div>
+</header>
+
+<header class="masthead"><div class="wrap">
+  <div class="journal">Verify<span>Cites</span></div>
+  <div class="tagline">A free, open-source citation checker for research drafts</div>
+  <div class="meta">VeriPaper &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; <a href="https://github.com/szzxli/veripaper">github.com/szzxli/veripaper</a></div>
+</div></header>
+
+<main id="main">
+<div class="wrap">
+<div class="titleblock">
+  <h1>When a DOI resolves but the title doesn't match</h1>
+  <p class="byline">A working DOI only means that identifier exists. It does not mean the title, authors and year in your reference are the ones on that record.</p>
+  <div class="btnrow" style="margin:26px 0 4px">
+    <a class="btn primary" href="/papers/?ref=seo-doi-title-mismatch">Open the citation checker</a>
+  </div>
+</div>
+
+<section id="why" class="prose">
+  <div class="sec-head"><span class="sec-no">§1</span><h2>A resolving DOI can still point at a different paper</h2></div>
+  <p class="sec-lede">Opening <code>https://doi.org/</code> followed by the DOI and landing on a publisher page is not the same as checking that your reference describes that paper.</p>
+  <p>A DOI that resolves is a real identifier. The page it opens has a title, authors and year. Your reference list has its own title, authors and year. Those two sets of details can disagree: the DOI may belong to one paper, while the rest of the entry describes another, or a typo may have attached the wrong identifier to an otherwise careful entry.</p>
+  <p>This is easy to miss if you only click the link and see that “a paper” appears. The check is whether the title, authors and year in the entry are the ones on the record that DOI returns.</p>
+</section>
+
+<section id="by-hand" class="prose">
+  <div class="sec-head"><span class="sec-no">§2</span><h2>How to check it by hand</h2></div>
+  <p class="sec-lede">This works for any reference that carries a DOI. It is slow for a long list, but you should know how to do it.</p>
+  <div class="toolcard">
+    <ol class="tight">
+      <li><strong>Open the DOI.</strong> Go to <code>https://doi.org/</code> followed by the DOI in the entry. If the link does not resolve, treat the identifier as unverifiable until you copy it again from the publisher or drop it.</li>
+      <li><strong>Compare the title.</strong> The title on the page should be the title in your reference, allowing only minor wording or punctuation differences. A clearly different title usually means the DOI and the rest of the entry have been mixed up.</li>
+      <li><strong>Compare the authors and the year.</strong> Check the surnames, especially the first author, and the year. A year off by one is often the preprint versus the published version. A different first author, or a year that is off by more than one, usually means the entry is wrong.</li>
+      <li><strong>Fix the entry, or the DOI, whichever is wrong.</strong> Then, if you rely on the source, open it and find the passage you are citing. A record that matches is not the same as a source that supports your sentence.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="papers" class="prose">
+  <div class="sec-head"><span class="sec-no">§3</span><h2>What /papers reports</h2></div>
+  <p class="sec-lede">The free <a href="/papers/?ref=seo-doi-title-mismatch">/papers checker</a> does the lookups in steps 1 to 3 for every reference at once. Step 4 is still yours.</p>
+  <p>Paste a reference list or a draft (markdown or plain text), upload a .docx or .pdf, or paste or upload a BibTeX <code>.bib</code> file. When an entry has a DOI, the checker looks that DOI up in Crossref, DataCite, Europe PMC and OpenAlex. If a record is returned, it compares the <strong>title, author surnames and year</strong> in your reference with that record — not only whether the DOI resolves.</p>
+  <p>The labels you are most likely to see:</p>
+  <ul class="tight">
+    <li><strong>Found.</strong> A record was found, and the compared fields did not mismatch. A title with only minor differences is labeled <em>Title ~ close (minor differences)</em> and still counts as found. A year off by one is labeled <em>Year off by 1 (preprint vs published)</em> and also stays found.</li>
+    <li><strong>Found, but details don't match.</strong> A record was found — including a DOI that resolves — but the title or the authors don't match, or the year differs by more than one. The result also shows a field line such as <em>Title ✗ · Authors ✓ · Year ✓</em>, so you can see which field disagreed. Compare the entry with the record and fix the title, the authors, the year, or the DOI.</li>
+    <li><strong>Not compared.</strong> A field missing from your reference or from the record is labeled <em>Not compared</em>, with the reason (for example, the reference has no title, or the record names no authors). A missing field is never treated as a match, and it is not by itself a details mismatch.</li>
+    <li><strong>ID_NOT_FOUND / INVALID_DOI.</strong> The DOI has no registry record, or the <code>doi</code> value is not a well-formed DOI, so it was not looked up. That is a different problem from a DOI that resolves to the wrong paper. Copy the identifier again from the publisher page, or fix the format.</li>
+  </ul>
+  <p>Authors are compared by surname: the first author, and the overlap when several are listed. A list that only partly overlaps is reported as partial, not as a mismatch, and first names and initials are not compared. Your draft or file stays in your browser. Only citation identifiers and reference text are sent to the registries.</p>
+  <div class="btnrow" style="justify-content:flex-start;margin-top:18px">
+    <a class="btn primary" href="/papers/?ref=seo-doi-title-mismatch">Check a reference list</a>
+  </div>
+</section>
+
+<section id="limits" class="prose">
+  <div class="sec-head"><span class="sec-no">§4</span><h2>What this does not check</h2></div>
+  <ul class="tight">
+    <li>It does <strong>not compare venue, volume, issue or pages</strong>. A reference with the right title, authors and year but the wrong journal or page range will still show as found.</li>
+    <li>The author comparison uses <strong>surnames only</strong>. A partial overlap is not a mismatch.</li>
+    <li>It does <strong>not check whether a source supports your sentence</strong>. Finding a record, or a DOI that resolves, does not mean the paper says what you cite it for. If you paste a full draft, an optional screen can compare a claim with the cited paper's abstract only. It does not read the full text. A <code>.bib</code> file has no claims, so support is not judged there.</li>
+    <li>It is <strong>not a formatting checker</strong>. It does not fix capitalization, punctuation or bibliography style.</li>
+  </ul>
+  <p>“Not found” is not proof that a work does not exist. A real paper can be missing from the free indexes. Use the results to decide which references to open and check by hand.</p>
+</section>
+
+<section id="faq" class="prose">
+  <div class="sec-head"><span class="sec-no">§5</span><h2>FAQ</h2></div>
+  <p><strong>The titles are close but not identical. Will that be flagged?</strong><br>Not if the difference is minor. The title comparison allows close matches, labeled <em>Title ~ close (minor differences)</em>, and those stay <em>Found</em>. A clearly different title is labeled <em>Title ✗</em> and the overall result becomes <em>Found, but details don't match</em>.</p>
+  <p><strong>What if the year in my reference is one year off?</strong><br>A year off by one stays <em>Found</em> and is labeled as a likely preprint versus published difference. A larger gap is treated as a mismatch, the same as a title or author mismatch.</p>
+  <p><strong>Can I check a .bib file, or an export from Zotero?</strong><br>Yes. Upload or paste a BibTeX <code>.bib</code> file, or paste a bibliography. There are separate guides for <a href="/papers/bibtex-reference-check/">checking a .bib file</a> and for <a href="/papers/zotero-citation-check/">exporting from Zotero</a>.</p>
+  <p><strong>Is my draft or file uploaded anywhere?</strong><br>No. It is read in your browser. Only citation identifiers and reference text are sent to the public registries for the lookups.</p>
+  <p><strong>Does it cost anything?</strong><br>No. The checker is free and open source.</p>
+  <div class="btnrow" style="justify-content:flex-start;margin-top:24px">
+    <a class="btn primary" href="/papers/?ref=seo-doi-title-mismatch">Open the citation checker</a>
+  </div>
+</section>
+</div>
+</main>
+
+<a href="#top" class="back-to-top" aria-label="Back to top">↑ Top</a>
+<footer><div class="wrap">
+  <div class="colophon">VERIFYCITES · VERIPAPER · MIT LICENSE · <a href="https://github.com/szzxli/veripaper">GITHUB</a> · <a href="/about/">ABOUT</a> · <a href="mailto:info@verifycites.com">info@verifycites.com</a> · <a href="#top">BACK TO TOP</a></div>
+  <p class="colophon" style="margin-top:8px;text-transform:none;letter-spacing:0">Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter. Your files are never sent to it.</p>
+  <p class="colophon" style="margin-top:8px;text-transform:none;letter-spacing:0">Free, open-source tools by David Lee, with their limits stated up front. Contact: <a href="mailto:info@verifycites.com">info@verifycites.com</a></p>
+</div></footer>
+
+<script src="../../site-nav.js"></script>
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+</body>
+</html>
