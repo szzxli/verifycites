@@ -2575,14 +2575,25 @@ function initGround() {
   }
   sample.addEventListener('click', () => { ta.value = SAMPLE; });
   initFileUpload(ta, prog);
-  // 30-second demo: load the sample, run it, scroll to results
-  const demo = document.getElementById('demo-btn');
-  if (demo) demo.addEventListener('click', () => {
+  // Sample check: load the sample and run it. The demo run skips the
+  // in-browser model so the first result comes back fast; the checkbox
+  // default is restored right after the run starts.
+  function runSampleCheck() {
     ta.value = SAMPLE;
     const sec = document.getElementById('ground');
     if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => btn.click(), 650);
-  });
+    const kl = document.getElementById('ground-keyless');
+    const prev = kl ? kl.checked : true;
+    if (kl) kl.checked = false;
+    setTimeout(() => {
+      btn.click();
+      setTimeout(() => { if (kl) kl.checked = prev; }, 0);
+    }, 650);
+  }
+  const demo = document.getElementById('demo-btn');
+  if (demo) demo.addEventListener('click', runSampleCheck);
+  const cta = document.getElementById('cta-check');
+  if (cta) cta.addEventListener('click', ev => { ev.preventDefault(); runSampleCheck(); });
   if (out && out.addEventListener) out.addEventListener('click', ev => {
     const b = ev.target && ev.target.closest ? ev.target.closest('[data-filter]') : null;
     if (!b || b.disabled) return;
