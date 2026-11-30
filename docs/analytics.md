@@ -43,12 +43,26 @@ a quoted literal from the list, and no direct
 | `legal-reverify` | User re-verifies a row and the extractor produces a changed row (`onReverify()`, `out.changed` true). | One completed re-verify. | Old/new citation text, flags, labels. Failed re-verifies (extractor finds nothing) are not counted. |
 | `legal-news-click` | User clicks a citation-integrity news item link (`renderLegalNews()` in `legal/news.js`). | One news-item click. | Case name, court, date, URL, the search query. |
 | `legal-review-complete` | The hand-check count for the current report reaches every row (`onHumanReviewChange()`, checked count was below N and is now equal to N, N > 0). | One completion of the current report. | Which rows, citation text, notes, the report hash. |
+| `legal-verify` | A citation existence check starts after extraction (`startVerification()` in `legal/app.js`). | One check run (one extraction with at least one row not yet checked). The page shows counts of verified — found, not found, and not checked. Those counts stay on the page. | The pasted text, the citations, the counts, which sources answered, the language. Only the event name is sent. |
 | `legal-bia-search` | User submits a BIA precedent search with at least one usable keyword (`runBiaSearch()` in `legal/bia.js`). Branch prototype (#47), not deployed. | One search submission. | The keywords, the query, result count, case names, citations, the language. Empty or stopword-only submissions are not counted. |
 | `papers-check` | A papers check run completes and its report is rendered (`initGround()` button handler, after `renderReport`). The 30-second demo counts through the same handler. This is the papers check-run event. | One completed check run. | Draft text, claims, reference entries, titles, authors, DOIs, labels, results. Failed runs (thrown errors) are not counted. |
+| `papers-check-complete` | A papers check run completes and its rendered report contains at least one citation row — the report the Download/Copy controls act on (`initGround()` button handler, right after `papers-check`, guarded by `evidence.length`). This is the papers completed-report event. | One completed check that produced a non-empty report. | Draft text, claims, reference entries, titles, authors, DOIs, labels, results. Empty reports (0 rows) are not counted. |
 | `papers-references-export` | User clicks Export BibTeX with a non-empty export (`exp-bib` handler, after the download click). This is the papers copy/export event. | One references export. | The BibTeX content, entry count, DOIs. Empty exports ("Nothing to export") are not counted. |
+| `papers-report-download` | User downloads the papers check report as Markdown with a non-empty report present (`exp-report` handler, after the download click). This is the papers report-download event. | One report download. | Report contents, rows, labels, counts. Downloads blocked by the empty-report guard are not counted. |
 | `papers-claim-mark` | User toggles Checked by hand on a claim in the papers report (`bindPapersHandcheck()`). | One toggle. | Claim text, project id, the checked value. |
 | `papers-review-complete` | Every claim in the current papers report is marked checked by hand (the toggle that moves the count from below N to N, N > 0). | One completion of that report. | Claim text, project id. |
 | `papers-tool-link` | User clicks a hero tool link on the papers page (`a.hero-tool-link` in `initGround()`). | One hero-link click. | Which section, draft text. |
+
+### Local history (no events)
+
+The papers Recent checks section (`papers/history.js`) stores past checks
+in this browser's localStorage only (key `veripaper-history-v1`, at most
+50 records, newest first; the section shows the latest 10) and sends
+nothing anywhere. A re-check re-runs verification on the stored citation
+rows and fires the existing `papers-check` event once on success; it adds
+no new event name, and history itself fires no event. Stored rows carry
+only registry-derived metadata (display citation, source origin, target
+URL, conclusion label) — never draft text, claim text, or notes.
 
 Deliberately NOT instrumented: clipboard copies (legal Markdown export,
 papers DOI list), the legal JSON export, language switches, sample

@@ -8,7 +8,7 @@
    The note and scope text are English only and are never passed
    through the language switcher, like the news note. */
 var BIA_RESULT_NOTE = "Keyword matching only. This shows that the decision exists, its citation, and the official link. It does not say whether the decision is still good law. Not legal advice.";
-var BIA_SCOPE_NOTE = "Scope: BIA and Attorney General precedent decisions only. Currently volume 30 only. Volumes 01\u201307 are a known gap and are not searchable here.";
+var BIA_SCOPE_NOTE = "Scope: BIA precedent decisions only \u2014 currently volume 30 only, 33 decisions indexed. Volumes 01\u201307 are a known gap and are not searchable here; other volumes and circuit decisions are not included.";
 var BIA_VOLUMES = ["30"];
 var BIA_ZERO_RESULTS = "No decision in the snapshot contains every keyword. Only volume 30 is indexed.";
 var BIA_STOPWORDS = ("the and of to in a an is are was were be been being for with on at by from that this it as or not no has have had " +
@@ -69,9 +69,9 @@ var __biaData = null;
 function biaLoad() {
   if (__biaData) return __biaData;
   __biaData = Promise.all([
-    fetch("../data/bia-index.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("bia index " + r.status); return r.json(); })
+    fetch("/data/bia-index.json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("bia index " + r.status); return r.json(); })
   ].concat(BIA_VOLUMES.map(function (v) {
-    return fetch("../data/bia-search/vol" + v + ".json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("bia vol " + r.status); return r.json(); });
+    return fetch("/data/bia-search/vol" + v + ".json", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("bia vol " + r.status); return r.json(); });
   }))).then(function (all) { return { index: all[0], volumes: all.slice(1) }; });
   __biaData.catch(function () { __biaData = null; });
   return __biaData;
