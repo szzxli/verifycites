@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18324b">
+<meta name="description" content="For solo lawyers, small firms, paralegals, and legal-writing courses: how CourtListener's citation lookup and the VerifyCites checker differ, how they fit together, and what neither replaces. Not legal advice.">
+<title>VerifyCites — How it differs from CourtListener's citation lookup</title>
+<link rel="canonical" href="https://verifycites.com/legal/courtlistener-citation-lookup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VerifyCites">
+<meta property="og:title" content="VerifyCites — How it differs from CourtListener's citation lookup">
+<meta property="og:description" content="For solo lawyers, small firms, paralegals, and legal-writing courses: how CourtListener's citation lookup and the VerifyCites checker differ, how they fit together, and what neither replaces. Not legal advice.">
+<meta property="og:url" content="https://verifycites.com/legal/courtlistener-citation-lookup/">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "VerifyCites — How it differs from CourtListener's citation lookup",
+  "headline": "How VerifyCites differs from CourtListener's citation lookup",
+  "description": "For solo lawyers, small firms, paralegals, and legal-writing courses: how CourtListener's citation lookup and the VerifyCites checker differ, how they fit together, and what neither replaces. Not legal advice.",
+  "url": "https://verifycites.com/legal/courtlistener-citation-lookup/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "VerifyCites",
+    "url": "https://verifycites.com/"
+  },
+  "inLanguage": "en"
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../../site-nav.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="legal-sticky-nav">
+<header class="vc-nav">
+<div class="vc-nav-inner">
+<a class="vc-nav-brand" href="/">VerifyCites</a>
+<nav class="vc-nav-links" aria-label="Site">
+<a href="/">Home</a>
+<a href="/legal/?ref=flp-compare" aria-current="page">Legal</a>
+</nav>
+<div class="vc-nav-lang" role="group" aria-label="Language">
+<button type="button" data-vc-lang="en" aria-pressed="true">EN</button>
+<button type="button" data-vc-lang="es" aria-pressed="false">ES</button>
+<button type="button" data-vc-lang="zh" aria-pressed="false">中文</button>
+</div>
+</div>
+</header>
+<nav class="primary-nav" id="top" aria-label="On this page">
+<a href="#what">CourtListener</a>
+<a href="#verifycites">VerifyCites</a>
+<a href="#choose">Which to use</a>
+<a href="#limits">Limits</a>
+<a href="#faq">FAQ</a>
+</nav>
+</div>
+<main id="main" class="page-shell">
+<section class="hero" style="grid-template-columns:minmax(0,1fr)" aria-labelledby="page-title">
+<div class="hero-copy">
+<h1 id="page-title">VerifyCites and CourtListener's citation lookup: what each one does</h1>
+<p class="hero-lede">For solo lawyers, small firms, paralegals, and law-school legal-writing courses. Free Law Project runs the citation lookup on CourtListener. VerifyCites is a separate, free page that uses CourtListener for reported court cases and adds extraction, row labels, and a hand-back checklist. This page sets out the difference so you can pick the right one for the job.</p>
+<p class="action-row"><a class="button button-primary" href="/legal/?ref=flp-compare">Check case citations in a draft</a></p>
+</div>
+</section>
+<div class="trust-panel" id="disclaimer">
+<div class="trust-content" style="padding-top:14px">
+<p class="trust-lead"><strong>Not legal advice.</strong> Neither this page nor the checker is legal advice. The attorney who files still has to read every authority.</p>
+<p>VerifyCites does not tell you whether a case is still good law. It does not tell you whether a case has been overruled. It does not tell you whether a case supports an argument.</p>
+</div>
+</div>
+<section class="utility-section" id="what" aria-labelledby="what-title">
+<div class="section-heading">
+<span class="section-number section-number-small" aria-hidden="true">01</span>
+<span class="summary-copy"><h2 class="summary-title" id="what-title">What CourtListener's citation lookup is</h2></span>
+</div>
+<p>CourtListener is the legal-opinion archive run by <a href="https://free.law/" target="_blank" rel="noopener noreferrer">Free Law Project</a>, a nonprofit. It offers its citation lookup in two forms, both described on its own pages.</p>
+<ul>
+<li><strong>The Citation Lookup Tool.</strong> You enter a citation you already have, and CourtListener looks it up. Per its <a href="https://www.courtlistener.com/c/" target="_blank" rel="noopener noreferrer">tool page</a>, it is limited by the citations in CourtListener's system, and it also works as a URL pattern such as /c/U.S./410/113/.</li>
+<li><strong>The Citation Lookup and Verification API.</strong> Per its <a href="https://www.courtlistener.com/help/api/rest/citation-lookup/" target="_blank" rel="noopener noreferrer">documentation</a>, the API can look up one citation, or parse a block of text and look up each citation in it. It uses Eyecite, the citation parser Free Law Project built with the Harvard Library Innovation Lab. For each citation it returns a status (found, not found, more than one match, an unrecognized reporter, or too many citations in one request) plus the matching records. The documented examples send an API token, and the page lists throttles and per-request limits.</li>
+</ul>
+<p>The same documentation states what the API leaves out: it does not look up statutes, law journals, id., or supra citations.</p>
+</section>
+<section class="utility-section" id="verifycites" aria-labelledby="verifycites-title">
+<div class="section-heading">
+<span class="section-number section-number-small" aria-hidden="true">02</span>
+<span class="summary-copy"><h2 class="summary-title" id="verifycites-title">What VerifyCites adds, and what it borrows</h2></span>
+</div>
+<p>The <a href="/legal/?ref=flp-compare">VerifyCites legal checker</a> is built on CourtListener. Reported court citations are looked up there. The checker does not replace that lookup. It wraps it in a workflow for a person holding a draft brief.</p>
+<ul>
+<li><strong>Paste a whole draft.</strong> Paste the text, or upload a plain-text file. Extraction runs in your browser, and the draft is not sent as a document.</li>
+<li><strong>Only the cite leaves the browser.</strong> For a reported court citation, only the volume, reporter, and page go to this site, which asks CourtListener.</li>
+<li><strong>One label per row.</strong> Each extracted citation is marked <strong>Verified — found</strong>, <strong>Not found</strong>, or <strong>Not checked</strong>, and a Not checked row says why.</li>
+<li><strong>Hand-back output.</strong> Copy a Markdown checklist or download a JSON file for the attorney. Each row includes links for checking the cite yourself.</li>
+<li><strong>Immigration decisions.</strong> I&amp;N Dec. citations are compared with a BIA library kept on this site. A volume that library does not hold is marked Not checked.</li>
+</ul>
+<p>Credit where it is due: the lookup behind a reported-case row is CourtListener's data, and this site's footer credits CourtListener, Free Law Project, and Eyecite. VerifyCites is free and open source, maintained by David Lee, and it is not affiliated with Free Law Project.</p>
+</section>
+<section class="utility-section" id="choose" aria-labelledby="choose-title">
+<div class="section-heading">
+<span class="section-number section-number-small" aria-hidden="true">03</span>
+<span class="summary-copy"><h2 class="summary-title" id="choose-title">Which one to use</h2></span>
+</div>
+<ul>
+<li><strong>You have one citation and want to open the record:</strong> use CourtListener's Citation Lookup Tool directly. It is the source of the record.</li>
+<li><strong>You are building your own tool or script:</strong> the CourtListener API is documented for that, with its own token and limits.</li>
+<li><strong>You have a draft brief and want a row for each citation:</strong> paste it into the VerifyCites checker. You get labels and a list of what to hand to the attorney.</li>
+<li><strong>The draft cites I&amp;N Dec. decisions:</strong> the VerifyCites checker compares those with its BIA library. The <a href="/legal/immigration/">immigration page</a> explains how each citation type is routed.</li>
+</ul>
+<p>Nothing stops you from using both. A common pattern is to run the draft through the checker, then open a record on CourtListener or in your reporter when a row needs a closer look.</p>
+</section>
+<section class="utility-section" id="limits" aria-labelledby="limits-title">
+<div class="section-heading">
+<span class="section-number section-number-small" aria-hidden="true">04</span>
+<span class="summary-copy"><h2 class="summary-title" id="limits-title">What VerifyCites does not check</h2></span>
+</div>
+<p><strong>Verified — found</strong> records only that a lookup matched a record at that volume and page. It does not mean the case is still good law, and it does not mean the case supports the draft's point. <strong>Not found</strong> means the lookup returned no matching record; look in a reporter or an official source before treating the cite as one that cannot be found. <strong>Not checked</strong> means the checker did not run a lookup for that row, and the row gives the reason.</p>
+<p>The checker does not check quotations or pin cites. Statutes, regulations, the Federal Register, and AAO decisions are not checked. Id. and supra are not looked up. Passages that resemble citations but were not extracted are listed separately, and the list is not a promise that every cite in the draft was caught. The attorney reads the opinion and chooses what to file.</p>
+</section>
+<section class="utility-section" id="faq" aria-labelledby="faq-title">
+<div class="section-heading">
+<span class="section-number section-number-small" aria-hidden="true">05</span>
+<span class="summary-copy"><h2 class="summary-title" id="faq-title">FAQ</h2></span>
+</div>
+<h3>Is VerifyCites a competitor to CourtListener?</h3>
+<p>No. For reported court cases, VerifyCites asks CourtListener. It is a front end for working through a whole draft, and it is not a replacement for CourtListener's own tool or API.</p>
+<h3>Is VerifyCites made by Free Law Project?</h3>
+<p>No. It is a separate project by David Lee and is not affiliated with or endorsed by Free Law Project. The source is open under the MIT license.</p>
+<h3>Can I look up a single citation on CourtListener?</h3>
+<p>Yes. Use its <a href="https://www.courtlistener.com/c/" target="_blank" rel="noopener noreferrer">Citation Lookup Tool</a>. Its page notes that results depend on the citations in CourtListener's system.</p>
+<h3>Does the checker tell me a citation is safe to file?</h3>
+<p>No. Verified — found means a record was located. It does not tell you whether the case is still good law or whether it supports your argument. Read every authority.</p>
+<h3>Who is this page for?</h3>
+<p>Solo lawyers, small firms, paralegals preparing a draft for an attorney, and law-school legal-writing courses.</p>
+<p><a class="button button-primary" href="/legal/?ref=flp-compare">Check case citations in a draft</a></p>
+</section>
+</main>
+<footer class="site-footer">
+<p>Privacy: citation extraction runs in this browser. GoatCounter records page views only. Credits: CourtListener / Free Law Project, eyecite (BSD-2). License: MIT.</p>
+<div class="footer-links"><a href="https://www.courtlistener.com/" target="_blank" rel="noopener noreferrer">CourtListener</a><a href="https://free.law/" target="_blank" rel="noopener noreferrer">Free Law Project</a><a href="https://github.com/szzxli/legal-cite-check" target="_blank" rel="noopener noreferrer">MIT License &amp; source</a><a href="/about/">About</a><a href="mailto:info@verifycites.com">info@verifycites.com</a><a class="back-top" href="#top">Back to top</a></div>
+<p class="footer-operator">VerifyCites is not a law firm and does not provide legal advice. Maintained by David Lee.</p>
+<p class="footer-operator">Free, open-source tools by David Lee, with their limits stated up front. Contact: <a href="mailto:info@verifycites.com">info@verifycites.com</a></p>
+</footer>
+<script src="../i18n.js"></script>
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb[_]|nocount)=|[?&]cachebust=/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+<script>(function(){var lang="en";try{lang=localStorage.getItem("vc-lang")||"en";}catch(e){}if(!window.I18N||!window.I18N[lang])lang="en";var dict=window.I18N[lang];document.querySelectorAll("[data-i18n]").forEach(function(el){var key=el.getAttribute("data-i18n");if(dict[key]!=null)el.textContent=dict[key];});})();</script>
+<script>var VC_EVENTS=["legal-extract","legal-report-download","legal-human-review-set","legal-reverify","legal-news-click","legal-review-complete","legal-bia-search"];
+function vcCount(name){try{if(VC_EVENTS.indexOf(name)<0)return;var gc=(typeof window!=="undefined")?window.goatcounter:null;if(gc&&typeof gc.count==="function")gc.count({path:name,event:true});}catch(e){/* analytics must never break the tool */}}</script>
+</body>
+</html>
