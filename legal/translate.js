@@ -4,7 +4,7 @@
    translation endpoint and restored verbatim afterwards.
    DEFAULT: no endpoint is configured (DEFAULT_TRANSLATE_ENDPOINT === "").
    With no endpoint, translateParagraphs() returns NO_ENDPOINT for every
-   paragraph and never calls fetch -- no translation is invented. */
+   paragraph and never calls fetch -- no translation is added. */
 var DEFAULT_TRANSLATE_ENDPOINT = "";
 
 function splitParagraphs(text) {
