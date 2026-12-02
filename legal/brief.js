@@ -39,7 +39,7 @@ function dailyBriefView(data) {
   var hasError = sources.some(function (source) { return source && source.status === "error"; });
   /* Stale, in the news.js style, means the last good poll cannot be
      treated as current: a source reported an error, or there is no
-     usable last_poll. No age threshold is invented here, and the list
+     usable last_poll. No age threshold is added here, and the list
      is still rendered from the last good data. */
   var stale = hasError || !cutoffDate;
   var staleText = "";
