@@ -631,7 +631,7 @@ function guessEntryTitle(entryRaw) {
     .replace(/(?:&\s*)?\bal\.,?\s+et\b\.?/gi, '\u0001')   // "& al., et." (garbled "et al.")
     .replace(/\bet al\.?/g, '\u0001')
     .replace(/\b[A-Z]\.(?:\s*-?[A-Z]\.)*/g, '\u0001');
-  const segs = t.split(/[.?!]\s+|\u0001/).map(x => x.replace(/^[\s,;:&]+|[\s,;:&]+$/g, '')).filter(Boolean);
+  const segs = t.split(/[.?!]\s+|(?<=[A-Za-z][a-z])\.(?=[A-Z][a-z])|\u0001/).map(x => x.replace(/^[\s,;:&]+|[\s,;:&]+$/g, '')).filter(Boolean);
   let best = '', bestScore = -1;
   for (const sg of segs) {
     const words = sg.split(/\s+/).filter(Boolean);

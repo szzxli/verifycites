@@ -51,6 +51,14 @@ console.log('— "arXiv preprint" / preprint labels —');
   ok('bioRxiv preprint label is not the title', t.title === 'Language models are few-shot learners', t.title);
 }
 
+console.log('— missing space after the author-list period —');
+{
+  const p = parse('Richard Socher, Eric H. Huang, Jeffrey Pennin, Christopher D. Manning, and Andrew Y. Ng.Dynamic pooling and unfolding recursive autoencoders for paraphrase detection. In Advances in Neural Information Processing Systems (NeurIPS), volume 24, pp. 801-809, 2011');
+  ok('"Ng.Dynamic" does not glue the last author onto the title', p.title === 'Dynamic pooling and unfolding recursive autoencoders for paraphrase detection', p.title);
+  const q = parse('Smith, J. (2020). Deep learning for e.g.Foo problems and more. Journal of X, 1(2).');
+  ok('abbreviation dots inside a title are not split', /Deep learning/.test(q.title), q.title);
+}
+
 console.log('— long author list —');
 {
   const names = [];
