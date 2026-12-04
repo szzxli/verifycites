@@ -271,14 +271,15 @@ details.fold section.side{padding:26px 0 4px}
     <div class="acc-wrap"><table class="acc">
       <thead><tr><th>Category</th><th>Caught</th><th>Misses</th><th>False alarms</th></tr></thead>
       <tbody>
-        <tr><td>Real citations (should pass)</td><td>all</td><td>—</td><td>none</td></tr>
-        <tr><td>Not found in any registry (constructed test references)</td><td>all</td><td>none</td><td>—</td></tr>
-        <tr><td>Chimeric (real title, wrong authors)</td><td>all</td><td>none</td><td>—</td></tr>
-        <tr><td>Retracted</td><td>all</td><td>none</td><td>—</td></tr>
-        <tr><td>Specific not in abstract*</td><td>all</td><td>none</td><td>—</td></tr>
+        <tr><td>Real citations (should pass)</td><td>all</td><td>n/a</td><td>none</td></tr>
+        <tr><td>Not found in any registry (constructed test references)</td><td>all</td><td>none</td><td>n/a</td></tr>
+        <tr><td>Chimeric (real title, wrong authors)</td><td>all</td><td>none</td><td>n/a</td></tr>
+        <tr><td>Retracted</td><td>all</td><td>none</td><td>n/a</td></tr>
+        <tr><td>Specific not in abstract*</td><td>all</td><td>none</td><td>n/a</td></tr>
       </tbody>
     </table></div>
 <!-- SAMPLES34:END -->
+    <p class="hint" style="margin:8px 0 0"><b>n/a</b> means not applicable, not “not measured”. Misses count problem references that were not flagged, so they do not apply to the row of real citations. False alarms count real references that were flagged, so they do not apply to rows where every reference is a problem or constructed test reference (including the ICLR desk-rejected set).</p>
 <!-- PUBLIC:BEGIN -->
     <p class="hint" style="margin:14px 0 8px"><b>Public third-party datasets</b> — existence / metadata level, same web pipeline, run 2026-10-21. Recall = problem references flagged; false alarms = real references flagged (not-checked items — rate-limited or unreachable — left out).</p>
     <div class="acc-wrap"><table class="acc">
@@ -287,7 +288,7 @@ details.fold section.side{padding:26px 0 4px}
         <tr><td>Badalova &amp; Mayr 2026 — the July 2026 study's data (CC BY 4.0)</td><td>most</td><td>some</td><td>none</td></tr>
         <tr><td>CiteMe benchmark v1, sample (CC BY 4.0)</td><td>most</td><td>none</td><td>none</td></tr>
         <tr><td>CiteTracer synthetic set, sample (MIT)</td><td>some</td><td>none</td><td>none</td></tr>
-        <tr><td>ICLR 2026 desk-rejected references, sample (MIT)</td><td>most</td><td>—</td><td>none</td></tr>
+        <tr><td>ICLR 2026 desk-rejected references, sample (MIT)</td><td>most</td><td>n/a</td><td>none</td></tr>
       </tbody>
     </table></div>
     <p class="hint" style="margin-top:8px">It does not check venue or pages. When several authors are listed, overlap is reported as match or partial. Web pages, software, and standards have no scholarly record, so they count as false alarms here (<i>UNVERIFIED</i>).</p>
