@@ -606,18 +606,32 @@ function bibGate(entryRaw, entryYear, title, year) {
   if (entryYear && year && Math.abs(+year - entryYear) > 1) return false;
   return true;
 }
+/* Where a reference's title ends and its venue begins. "Title. In Editors (eds.),
+ * Venue, pp. 1-9" and "Title. In: Proceedings of ..." both put the venue after
+ * the title; the venue must never be mistaken for the title. A leading "In" is
+ * only treated as a venue marker when an editor list or a venue word follows,
+ * so a title that starts with "In" (e.g. "In Search of ...") is left alone. */
+const VP_VENUE_AFTER_TITLE = /\.\s+In:\s|\.\s+In\s+(?:[^()]{0,300}\(\s*eds?\.?\s*\)|(?:the\s+)?(?:Proceedings|Proc\.|Findings|Advances|Workshop|Conference|Symposium|Annual|International|Journal|Transactions)\b)/i;
+/* Preprint-server boilerplate that follows a title ("arXiv preprint", "arXiv, 2302.07459",
+ * "CoRR, abs/1234.5678"). It is a source label, never a title. */
+const VP_PREPRINT_LABEL = /\b(?:arXiv|bioRxiv|medRxiv|ChemRxiv|SSRN)\s+(?:e-?prints?|preprints?)\b(?:\s+arXiv)?|\barXiv\s*,\s*(?:\d{4}\.\d{4,5}|[a-z\-]+\/\d{7})(?:v\d+)?|\bCoRR\b(?:\s*,\s*abs\/\S+)?/gi;
 /* Best guess at the title inside a free-form entry, for sources whose search
  * wants a title rather than the whole string (DataCite, OpenAlex). The gate
  * above still decides; a bad guess only costs a miss. */
 function guessEntryTitle(entryRaw) {
-  let t = bibQuery(entryRaw, 600)
+  let t = bibQuery(entryRaw, 1500);
+  const venueAt = t.search(VP_VENUE_AFTER_TITLE);
+  if (venueAt > 0) t = t.slice(0, venueAt);
+  t = t
     .replace(/https?:\/\/\S+/g, ' ')
     .replace(/\bdoi:\s*\S+/gi, ' ').replace(/\b10\.\d{4,}\/\S+/g, ' ')
+    .replace(VP_PREPRINT_LABEL, '\u0001')
     .replace(/\barXiv:\s*\S+/gi, ' ')
     .replace(/\(\s*(?:19|20)\d{2}[a-z]?\s*\)\.?/g, '\u0001')
+    .replace(/(?:&\s*)?\bal\.,?\s+et\b\.?/gi, '\u0001')   // "& al., et." (garbled "et al.")
     .replace(/\bet al\.?/g, '\u0001')
     .replace(/\b[A-Z]\.(?:\s*-?[A-Z]\.)*/g, '\u0001');
-  const segs = t.split(/[.?!]\s+|\u0001/).map(x => x.replace(/^[\s,;:&]+|[\s,;:&]+$/g, '')).filter(Boolean);
+  const segs = t.split(/[.?!]\s+|(?<=[A-Za-z][a-z])\.(?=[A-Z][a-z])|\u0001/).map(x => x.replace(/^[\s,;:&]+|[\s,;:&]+$/g, '')).filter(Boolean);
   let best = '', bestScore = -1;
   for (const sg of segs) {
     const words = sg.split(/\s+/).filter(Boolean);
@@ -726,7 +740,7 @@ function vpAuthorList(authors) {
 function vpParseCitedAuthors(authorText) {
   const text = String(authorText || '').replace(/\s+/g, ' ').trim();
   if (!text) return [];
-  const re = /((?:(?:van|von|der|de|del|della|di|da|le|la|du|dos|ter|den)\s+)?[A-Z][A-Za-z'’\-]+)\s*,\s*[A-Z](?:\.[-A-Z.]*)?/g;
+  const re = /(\b(?:(?:van|von|der|de|del|della|di|da|le|la|du|dos|ter|den)\s+)?[A-Z][A-Za-z'’\-]+)\s*,\s*[A-Z](?:\.[-A-Z.]*)?/g;
   const hits = [];
   let m;
   while ((m = re.exec(text))) hits.push(m[1]);

@@ -83,7 +83,7 @@ const src = fs.readFileSync(path.join(__dirname, '..', 'ground.js'), 'utf8');
       /measured on 2026-10-21/.test(html) &&
       /have not been re-scored/.test(html));
     ok('nocount loader kept', /nocount/.test(html));
-    ok('service worker cache bumped', /veripaper-v3[4-9]/.test(fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8')));
+    ok('service worker cache bumped', /veripaper-v(3[4-9]|[4-9]\d)/.test(fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8')));
   }
   done();
 })();
