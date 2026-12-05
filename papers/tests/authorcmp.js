@@ -36,8 +36,8 @@ console.log('— wrong co-authors are flagged (P3-R55 / P3-R57 patterns) —');
   const r55 = cmp(['Marlow', 'Wrongone', 'Wrongtwo', 'Wrongthree'], rec);
   ok('first surname matches but most co-authors wrong: flagged',
     r55.status === 'mismatch' && r55.authorMismatch === true, r55.label);
-  const r57 = cmp(['Marlow', 'Sabre', 'Wrongone', 'Wrongtwo', 'Wrongthree'], rec);
-  ok('two of five listed surnames in record: flagged',
+  const r57 = cmp(['Marlow', 'Wrongone', 'Wrongtwo', 'Wrongthree', 'Sabre'], rec);
+  ok('fewer than half of the compared surnames in record: flagged',
     r57.status === 'mismatch' && r57.authorMismatch === true, r57.label);
   const half = cmp(['Marlow', 'Sabre', 'Wrongone', 'Wrongtwo'], rec);
   ok('exactly half in record: not flagged', half.status === 'partial', half.label);
@@ -88,6 +88,22 @@ console.log('— skipped checks —');
   ok('record with no authors: no flag', noRec.status === 'not-compared', noRec.label);
   const noCited = cmp([], ['Anna Marlow']);
   ok('reference names no authors: no flag', noCited.status === 'not-compared', noCited.label);
+}
+
+console.log('— truncated registry record and particle surnames —');
+{
+  const cited17 = ['Marlow', 'Sabre', 'Mendell', 'Bamber', 'Chaplin', 'Casas', 'Bresson',
+    'Lengford', 'Lamprey', 'Saunier', 'Lavaud', 'Lachford', 'Stockwell', 'Scavo', 'Lavrin',
+    'Waverly', 'Lacroy'];
+  const rec8 = cited17.slice(0, 8).map(s => 'A. ' + s);
+  const trunc = cmp(cited17, rec8);
+  ok('record truncated to 8 vs 17 cited authors: no flag', trunc.status !== 'mismatch', trunc.label);
+  const truncBad = cmp(['Wrongfirst'].concat(cited17.slice(1)), rec8);
+  ok('truncated record, wrong first author still flags', truncBad.status === 'mismatch', truncBad.label);
+  const particle2 = cmp(['Giambattista', 'Heibi'], ['Di Giambattista, Chiara', 'Heibi, I.']);
+  ok('particle surname matches on last token: no flag', particle2.status === 'match', particle2.label);
+  const particle3 = cmp(['Di Giambattista'], ['Chiara Giambattista']);
+  ok('cited particle surname vs bare record surname: no flag', particle3.status === 'match', particle3.label);
 }
 
 done();
