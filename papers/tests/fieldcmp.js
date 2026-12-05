@@ -88,7 +88,7 @@ function vaswaniResponse(url) {
     '[1] Vaswani, A., Shazeer, N. Attention is all you need. NeurIPS 2017. arXiv:1706.03762'), RECORD);
   ok('full listed overlap is Authors ✓', several.authors.label === 'Authors ✓', several.authors.label);
   const partial = sb.vpCompareAuthors(['Smith', 'Vaswani'], RECORD.authors);
-  ok('first author wrong, some overlap is partial', partial.status === 'partial', partial.label);
+  ok('first author absent from record is an author mismatch (#175)', partial.status === 'mismatch' && partial.authorMismatch === true, partial.label);
   const missingRecord = sb.vpCompareFields(sb.vpParseReference(REAL_REF), { title: '', authors: [], year: '' });
   ok('missing record title not compared', missingRecord.title.label === 'Title Not compared — the record has no title', missingRecord.title.label);
   ok('missing record authors not compared', missingRecord.authors.reason === 'Not compared — the record names no authors', missingRecord.authors.label);
