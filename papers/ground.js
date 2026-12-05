@@ -823,10 +823,21 @@ function vpCompareAuthors(citedNames, recordAuthors) {
     return vpNotCompared('Authors', 'a group author is not compared');
   }
   if (!rec.length) return vpNotCompared('Authors', 'the record names no authors');
-  const recSet = new Set(rec);
-  const overlap = cited.filter(s => recSet.has(s)).length;
-  const firstIn = recSet.has(cited[0]);
-  if (!firstIn || (cited.length >= 2 && overlap * 2 < cited.length)) {
+  /* Surnames also match on their last token, so a particle surname
+   * ("Di Giambattista") matches its bare form ("Giambattista"). */
+  const surnameKeys = s => { const t = s.split(/\s+/); return t.length > 1 ? [s, t[t.length - 1]] : [s]; };
+  const recKeys = new Set();
+  rec.forEach(s => surnameKeys(s).forEach(k => recKeys.add(k)));
+  const inRec = s => surnameKeys(s).some(k => recKeys.has(k));
+  const overlap = cited.filter(inRec).length;
+  const firstIn = inRec(cited[0]);
+  /* Registries truncate long author lists (often to 8). When the
+   * record is shorter than the cited list, the fewer-than-half test
+   * runs only on the first len(record) cited surnames, so a
+   * truncated record cannot flag a correct long citation. */
+  const testSet = rec.length < cited.length ? cited.slice(0, rec.length) : cited;
+  const testOverlap = testSet.filter(inRec).length;
+  if (!firstIn || (testSet.length >= 2 && testOverlap * 2 < testSet.length)) {
     return { status: 'mismatch', authorMismatch: true, label: 'Authors ✗' };
   }
   if (overlap === cited.length) {
