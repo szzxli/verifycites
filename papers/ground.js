@@ -618,6 +618,35 @@ const VP_PREPRINT_LABEL = /\b(?:arXiv|bioRxiv|medRxiv|ChemRxiv|SSRN)\s+(?:e-?pri
 /* Best guess at the title inside a free-form entry, for sources whose search
  * wants a title rather than the whole string (DataCite, OpenAlex). The gate
  * above still decides; a bad guess only costs a miss. */
+/* A comma-separated run of person names ("Firstname M. Lastname, ...,
+ * and Firstname Lastname") is an author list, never a title. Every chunk
+ * must look like a name: capitalised words, initials, and surname
+ * particles only. Titles carry lowercase content words, so they fail. */
+const VP_NAME_PARTICLES = { van: 1, von: 1, der: 1, de: 1, del: 1, della: 1, di: 1, da: 1, le: 1, la: 1, du: 1, dos: 1, ter: 1, den: 1, las: 1, los: 1, el: 1, al: 1 };
+function vpNameChunkOk(chunk) {
+  const words = String(chunk || '').split(/\s+/).filter(Boolean);
+  if (!words.length || words.length > 5) return false;
+  let hasSurname = false;
+  for (const w of words) {
+    if (/^[A-ZÀ-ÖØ-Þ]\.?$/.test(w)) continue;
+    if (/^[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'’\-]*\.?$/.test(w)) { hasSurname = true; continue; }
+    if (VP_NAME_PARTICLES[w.toLowerCase()]) continue;
+    return false;
+  }
+  return hasSurname;
+}
+function vpAuthorListChunks(text) {
+  return String(text || '')
+    .replace(/\bet\s+al\.?/gi, ' ')
+    .split(/\s*,\s*|\s+and\s+/i)
+    .map(x => x.replace(/^[\s,;:&]+|[\s,;:&]+$/g, '').replace(/^and\s+/i, '').trim())
+    .filter(Boolean);
+}
+function vpLooksLikeAuthorList(seg) {
+  const chunks = vpAuthorListChunks(seg);
+  if (chunks.length < 2) return false;
+  return chunks.every(vpNameChunkOk);
+}
 function guessEntryTitle(entryRaw) {
   let t = bibQuery(entryRaw, 1500);
   const venueAt = t.search(VP_VENUE_AFTER_TITLE);
@@ -636,6 +665,7 @@ function guessEntryTitle(entryRaw) {
   for (const sg of segs) {
     const words = sg.split(/\s+/).filter(Boolean);
     if (words.length < 2) continue;
+    if (vpLooksLikeAuthorList(sg)) continue;
     const lower = words.filter(w => /^[a-z]/.test(w)).length;
     const commas = (sg.match(/,/g) || []).length;
     const score = lower * 2 + words.length - commas * 2 - (/\b(?:19|20)\d{2}\b/.test(sg) ? 3 : 0);
@@ -737,6 +767,20 @@ function vpAuthorList(authors) {
   if (/\s+and\s+/i.test(s)) return s.split(/\s+and\s+/i).filter(Boolean);
   return [s];
 }
+/* Surnames from a full-name author list ("Firstname M. Lastname, ...,
+ * and Firstname Lastname"). Every comma/and chunk must look like a
+ * person name; anything else means this is not an author list. */
+function vpParseFullNameAuthors(text) {
+  const chunks = vpAuthorListChunks(String(text || '').replace(/[.;]+$/g, ''));
+  if (!chunks.length || !chunks.every(vpNameChunkOk)) return [];
+  return chunks.map(chunk => {
+    const words = chunk.split(/\s+/).filter(w => !/^[A-ZÀ-ÖØ-Þ]\.?$/.test(w));
+    if (!words.length) return '';
+    const i = words.length - 1;
+    const last = words[i].replace(/\.$/, '');
+    return (i > 0 && VP_SURNAME_PARTICLES[words[i - 1].toLowerCase()]) ? words[i - 1] + ' ' + last : last;
+  }).filter(Boolean);
+}
 function vpParseCitedAuthors(authorText) {
   const text = String(authorText || '').replace(/\s+/g, ' ').trim();
   if (!text) return [];
@@ -744,31 +788,53 @@ function vpParseCitedAuthors(authorText) {
   const hits = [];
   let m;
   while ((m = re.exec(text))) hits.push(m[1]);
+  const full = vpParseFullNameAuthors(text);
+  if (full.length >= hits.length && full.length) return full;
   if (hits.length) return hits;
   const et = /^([A-Z][A-Za-z'’\-]+)\s+et\s+al\b/i.exec(text);
   if (et) return [et[1]];
   return [];
 }
+/* Corporate or group authors are not surname-compared: a consortium
+ * name normalised to a "surname" would flag every real citation. */
+const VP_CORPORATE_RE = /\b(?:team|consortium|group|committee|institute|institution|university|organization|organisation|collaboration|society|association|foundation|department|ministry|agency|commission|council|board|network|initiative|project|centre|center|laboratory|laboratories|hospital|school|college|academy|bureau|office|administration|authority|collective|alliance|partnership|forum|taskforce|task\s+force|working\s+group)\b/i;
+function vpIsCorporateAuthor(name) {
+  const s = String(name || '').trim();
+  if (!s) return false;
+  if (VP_CORPORATE_RE.test(s)) return true;
+  const words = s.split(/\s+/).filter(Boolean);
+  if (words.length >= 5) return true;
+  if (words.length === 1 && /^[A-Z]{2,}$/.test(words[0])) return true;
+  return false;
+}
+/* Author comparison (agent-hq #175). Surnames only, order ignored, and
+ * only the names the citation actually lists: an "et al." tail is never
+ * penalised. The author-mismatch signal is separate from the title
+ * verdict. It fires when the cited first-author surname is absent from
+ * the record, or when at least two surnames are compared and fewer
+ * than half of them appear in the record. */
 function vpCompareAuthors(citedNames, recordAuthors) {
-  const cited = (citedNames || []).map(vpNormSurname).filter(s => s.length > 1);
-  const rec = vpAuthorList(recordAuthors).map(vpNormSurname).filter(s => s.length > 1);
+  const citedRaw = (citedNames || []).map(a => String(a || '').trim()).filter(Boolean);
+  const recRaw = vpAuthorList(recordAuthors);
+  const cited = [...new Set(citedRaw.map(vpNormSurname).filter(s => s.length > 1))];
+  const rec = recRaw.map(vpNormSurname).filter(s => s.length > 1);
   if (!cited.length) return vpNotCompared('Authors', 'the reference names no authors');
+  if (citedRaw.some(vpIsCorporateAuthor) || recRaw.some(vpIsCorporateAuthor)) {
+    return vpNotCompared('Authors', 'a group author is not compared');
+  }
   if (!rec.length) return vpNotCompared('Authors', 'the record names no authors');
   const recSet = new Set(rec);
-  const firstMatch = cited[0] === rec[0];
-  const overlap = cited.filter(s => recSet.has(s));
-  if (cited.length === 1) {
-    if (firstMatch) return { status: 'match', label: 'Authors ✓ (first author)' };
-    if (recSet.has(cited[0])) return { status: 'partial', label: 'Authors partial (not first author)' };
-    return { status: 'mismatch', label: 'Authors ✗' };
+  const overlap = cited.filter(s => recSet.has(s)).length;
+  const firstIn = recSet.has(cited[0]);
+  if (!firstIn || (cited.length >= 2 && overlap * 2 < cited.length)) {
+    return { status: 'mismatch', authorMismatch: true, label: 'Authors ✗' };
   }
-  if (firstMatch && overlap.length === cited.length) return { status: 'match', label: 'Authors ✓' };
-  if (overlap.length) {
-    return { status: 'partial', label: firstMatch
-      ? 'Authors partial (first author; ' + overlap.length + ' of ' + cited.length + ')'
-      : 'Authors partial (' + overlap.length + ' of ' + cited.length + ')' };
+  if (overlap === cited.length) {
+    return { status: 'match', label: cited.length === 1 && cited[0] === rec[0] ? 'Authors ✓ (first author)' : 'Authors ✓' };
   }
-  return { status: 'mismatch', label: 'Authors ✗' };
+  return { status: 'partial', label: cited[0] === rec[0]
+    ? 'Authors partial (first author; ' + overlap + ' of ' + cited.length + ')'
+    : 'Authors partial (' + overlap + ' of ' + cited.length + ')' };
 }
 function vpYearNum(y) {
   if (typeof y === 'number' && y >= 1500 && y <= 2100) return y;
