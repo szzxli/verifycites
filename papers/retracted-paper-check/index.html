@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Check If a Paper Has Been Retracted | VeriPaper</title>
+<meta name="description" content="A retracted paper can still have a working DOI and look ordinary in a reference list. How to check retraction status by hand, what a retraction notice looks like, what to do, and what the /papers Retracted tag does and does not mean.">
+<link rel="canonical" href="https://verifycites.com/papers/retracted-paper-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VerifyCites">
+<meta property="og:title" content="How to Check If a Paper Has Been Retracted | VeriPaper">
+<meta property="og:description" content="A retracted paper can still have a working DOI and look ordinary in a reference list. How to check retraction status by hand, what a retraction notice looks like, what to do, and what the /papers Retracted tag does and does not mean.">
+<meta property="og:url" content="https://verifycites.com/papers/retracted-paper-check/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to Check If a Paper Has Been Retracted | VeriPaper">
+<meta name="twitter:description" content="A retracted paper can still have a working DOI and look ordinary in a reference list. How to check retraction status by hand, what a retraction notice looks like, what to do, and what the /papers Retracted tag does and does not mean.">
+<meta name="theme-color" content="#16324f">
+<link rel="icon" type="image/svg+xml" href="../../verifycites-mark.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "How to Check If a Paper Has Been Retracted | VeriPaper",
+  "headline": "How to check if a paper has been retracted",
+  "description": "A retracted paper can still have a working DOI and look ordinary in a reference list. How to check retraction status by hand, what a retraction notice looks like, what to do, and what the /papers Retracted tag does and does not mean.",
+  "url": "https://verifycites.com/papers/retracted-paper-check/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "VerifyCites",
+    "url": "https://verifycites.com/"
+  },
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "David Lee"
+  }
+}
+</script>
+<style>
+:root{
+  --paper:#fbf9f3; --card:#fffdf8; --ink:#211d16; --ink-soft:#5c554a;
+  --navy:#16324f; --navy-soft:#2a4a6b; --crimson:#8c2f1b; --bronze:#8a6d1d;
+  --green:#2e6b46; --amber:#96690f; --grey:#6b7280;
+  --line:#ddd2ba; --line-soft:#e9e1cc;
+  --serif:Georgia,"Iowan Old Style","Times New Roman","Noto Serif",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.skip-link{position:absolute;left:-999px;top:0;background:#fff;color:var(--navy);padding:8px 12px;z-index:100;font-family:var(--sans)}
+.skip-link:focus{left:8px;top:8px}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);
+  line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+.masthead{border-bottom:4px double var(--navy);padding:26px 0 18px;text-align:center}
+.masthead .journal{font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--navy);font-weight:700;font-family:var(--sans)}
+.masthead .journal span{color:var(--bronze)}
+.masthead .tagline{font-style:italic;color:var(--ink-soft);font-size:14px;margin-top:6px}
+.masthead .meta{font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);
+  letter-spacing:.08em;margin-top:8px}
+.masthead .meta a{color:var(--navy)}
+.titleblock{padding:52px 0 10px;text-align:center}
+.titleblock h1{font-size:clamp(30px,5.4vw,44px);line-height:1.28;color:var(--navy);
+  font-weight:700;margin-bottom:14px}
+.titleblock .byline{font-size:16px;color:var(--ink-soft);font-style:italic}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;justify-content:center}
+.btn{display:inline-block;padding:11px 26px;font-family:var(--sans);font-weight:600;
+  font-size:14px;cursor:pointer;border:1px solid var(--navy);text-decoration:none}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-soft)}
+.hint{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);margin-top:10px;line-height:1.6}
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--navy);
+  padding-bottom:8px;margin-bottom:6px}
+.sec-no{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--bronze);
+  letter-spacing:.1em}
+.sec-head h2{font-size:24px;color:var(--navy);font-weight:700}
+.sec-lede{font-style:italic;color:var(--ink-soft);font-size:15px;margin:10px 0 22px}
+.prose p{font-size:16px;margin:0 0 14px;color:var(--ink)}
+.prose a{color:var(--navy)}
+ol.tight,ul.tight{margin:8px 0 16px 22px;font-size:16px}
+ol.tight li,ul.tight li{margin-bottom:10px}
+ol.tight li::marker,ul.tight li::marker{color:var(--bronze);font-weight:700}
+.toolcard{background:var(--card);border:1px solid var(--line);padding:24px;margin:0 0 16px}
+footer{border-top:4px double var(--navy);margin-top:56px;padding:26px 0 40px;text-align:center}
+footer .colophon{font-family:var(--sans);font-size:12px;color:var(--ink-soft);letter-spacing:.06em}
+footer .colophon a{color:var(--navy)}
+@media(max-width:640px){.wrap{padding:0 18px}.titleblock{padding:36px 0 6px}}
+.back-to-top{position:fixed;right:14px;bottom:14px;z-index:20;padding:7px 11px;background:#fff;border:1px solid var(--line);font-family:var(--sans);font-size:13px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.12);color:var(--navy)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;background:var(--card)}
+table.cmp th{font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;color:var(--navy);background:var(--line-soft)}
+.srcs{font-size:14.5px}
+</style>
+<link rel="stylesheet" href="../../site-nav.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="vc-nav" id="top">
+  <div class="vc-nav-inner">
+    <a class="vc-nav-brand" href="/">VerifyCites</a>
+    <nav class="vc-nav-links" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/papers/?ref=seo-retracted" aria-current="page">Papers</a>
+    </nav>
+  </div>
+</header>
+
+<header class="masthead"><div class="wrap">
+  <div class="journal">Verify<span>Cites</span></div>
+  <div class="tagline">A free, open-source citation checker for research drafts</div>
+  <div class="meta">VeriPaper &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; <a href="https://github.com/szzxli/veripaper">github.com/szzxli/veripaper</a></div>
+</div></header>
+
+<main id="main">
+<div class="wrap">
+<div class="titleblock">
+  <h1>How to check if a paper has been retracted</h1>
+  <p class="byline">A working DOI and a matching title do not tell you whether the journal has since withdrawn the paper. Here is how to check, what a notice looks like, and what the /papers <code>[RETRACTED]</code> tag actually means.</p>
+  <div class="btnrow" style="margin:26px 0 4px">
+    <a class="btn primary" href="/papers/?ref=seo-retracted">Open the citation checker</a>
+  </div>
+</div>
+
+<section id="why" class="prose">
+  <div class="sec-head"><span class="sec-no">§1</span><h2>A retracted paper can still look like an ordinary reference</h2></div>
+  <p class="sec-lede">The bibliographic entry in your list usually does not change when the journal withdraws the work.</p>
+  <p>A retracted paper was published, indexed, and often cited before the journal issued a notice withdrawing it. The DOI typically still resolves. The title, authors and year in your reference manager or bibliography are usually the same ones you saved when you first added the paper. Nothing in that entry, by itself, tells you that the status later changed.</p>
+  <p>So a retraction check is a separate step from asking whether the work exists, or whether the title and authors match the record. The ICMJE Recommendations put that step on the author: authors are responsible for checking that none of the references cite retracted articles except in the context of referring to the retraction. For articles in MEDLINE-indexed journals, the ICMJE considers <a href="https://pubmed.ncbi.nlm.nih.gov/" rel="noopener">PubMed</a> the authoritative source for information about retractions (<a href="https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html" rel="noopener">ICMJE, Preparing a Manuscript for Submission, section on References</a>).</p>
+</section>
+
+<section id="by-hand" class="prose">
+  <div class="sec-head"><span class="sec-no">§2</span><h2>How to check retraction status by hand</h2></div>
+  <p class="sec-lede">Do this for any source you rely on, even if a tool has already screened the list.</p>
+  <div class="toolcard">
+    <ol class="tight">
+      <li><strong>Open the DOI on the publisher's page.</strong> Go to <code>https://doi.org/</code> followed by the DOI. Many publishers prefix the title with <code>RETRACTED:</code> or <code>RETRACTED ARTICLE:</code> and show a banner that links to the retraction notice. Some redirect the original DOI to the notice itself. Some leave the full text up with a watermark; some take the PDF down. If the page has a CrossMark button, open it — it is meant to show the current status of that record.</li>
+      <li><strong>Read the official notice, not only the banner.</strong> The notice is a separate document, often with its own DOI, that names the original article and should explain why it was withdrawn. If you cannot find a notice, do not treat a watermark or an unofficial mention as a substitute; keep looking, or ask a librarian.</li>
+      <li><strong>Search PubMed when the journal is indexed in MEDLINE.</strong> The ICMJE describes two routes: search PubMed for <code>Retracted publication [pt]</code> (where <code>pt</code> means publication type), or use PubMed's list of retracted publications. Open the notice linked from the PubMed record, not only the original article record.</li>
+      <li><strong>Search the Retraction Watch Database.</strong> Since September 2023, Crossref has made this database public and updates it every working day from publisher websites and other sources (<a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/" rel="noopener">Crossref: Retraction Watch</a>). You can search it at <a href="https://retractiondatabase.org/" rel="noopener">retractiondatabase.org</a> by DOI, title or author (a search needs at least one of those fields). You can also download the full dataset from Crossref. The maintainers do not aim to be complete for expressions of concern or corrections, so those notices are better confirmed on the publisher's page.</li>
+      <li><strong>Look at the Crossref record if you are comfortable with metadata.</strong> On the original work, later notices are listed in the <code>updated-by</code> field, including the DOI of a retraction notice and a type such as retraction, withdrawal or removal. Updates that come from Retraction Watch are marked with the source <code>retraction-watch</code>. The notice record itself points back at the original work in <code>update-to</code>. Absence of an update in the record you fetched is not proof that no notice exists.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="notice" class="prose">
+  <div class="sec-head"><span class="sec-no">§3</span><h2>What a retraction notice looks like</h2></div>
+  <p class="sec-lede">The notice is the journal's official record of the withdrawal, not a blog post or a social-media flag.</p>
+  <p>The ICMJE says expressions of concern and retractions should be prominently labelled, appear on a page that is included in the table of contents so they can be indexed, and include the title of the original article in their heading. Online, the notice and the original article should be linked in both directions, and the retracted article should be clearly labelled as retracted in all its forms — abstract, full text and PDF. The text of the retraction should explain why the article is being retracted and include a complete citation to it. Retracted articles should remain in the public domain and stay clearly labelled (<a href="https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/scientific-misconduct-expressions-of-concern-and-retraction.html" rel="noopener">ICMJE, Scientific Misconduct, Expressions of Concern, and Retraction</a>).</p>
+  <p>In practice, the original page often shows one or more of these signs: a <code>RETRACTED:</code> or <code>RETRACTED ARTICLE:</code> prefix on the title, a watermark on the PDF, a banner at the top of the HTML, or a redirect from the original DOI to the notice. Coverage and timing vary. A publisher may stamp the HTML but not the PDF you already downloaded, or the other way around. Some notices are delayed, and some records are slow to pick them up.</p>
+  <p>Two related notices are easy to confuse with a retraction, and they are not the same thing:</p>
+  <table class="cmp">
+    <thead><tr><th>Notice</th><th>What it means</th><th>What you should do</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Retraction</strong> (also withdrawal or removal, in some records)</td><td>The journal has withdrawn the article.</td><td>Do not cite it as support for a claim. Read the notice. If you discuss the retraction itself, say so in the text.</td></tr>
+      <tr><td><strong>Expression of concern</strong></td><td>The journal has published doubts about the work, but has not withdrawn it.</td><td>The paper still stands. Read the notice and decide, with your editor or advisor if needed, whether you can still rely on it.</td></tr>
+      <tr><td><strong>Correction</strong> (or erratum)</td><td>The journal has amended the article. The change may be small, or it may affect the result you used.</td><td>Open the correction and check whether the passage you relied on still says what you thought.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="what-to-do" class="prose">
+  <div class="sec-head"><span class="sec-no">§4</span><h2>What to do if a paper you cited has been retracted</h2></div>
+  <p class="sec-lede">The useful question is not only “is there a notice?”, but “does my claim still stand without this source?”</p>
+  <ul class="tight">
+    <li><strong>Do not cite it as support.</strong> Remove it from the reference list, or, if you are writing about the retraction itself, keep the citation and say clearly in the text that the work has been retracted. That is the exception the ICMJE describes.</li>
+    <li><strong>Re-check the claim it was carrying.</strong> If that paper was the only source for a sentence, the sentence goes too, unless you find another source and read it. If several sources supported the same point, confirm that the others still do, and that you were not recycling the retracted paper through a review or a secondary citation.</li>
+    <li><strong>Replace the downloaded file.</strong> A PDF you saved last year will not grow a watermark on its own. Open the publisher's current page and the notice, and drop or clearly mark the local copy.</li>
+    <li><strong>If you are helping someone else</strong> — in a writing center, a library, or as an editor — show them the notice and walk through the claim, rather than silently deleting the entry. The author still has to decide how to rewrite the sentence.</li>
+  </ul>
+</section>
+
+<section id="papers" class="prose">
+  <div class="sec-head"><span class="sec-no">§5</span><h2>What /papers reports</h2></div>
+  <p class="sec-lede">The free <a href="/papers/?ref=seo-retracted">/papers checker</a> screens a whole list for the retraction signals in the records it already fetches. It is a first pass, not a clearance.</p>
+  <p>Paste a reference list or a draft (markdown or plain text), upload a .docx or .pdf, or paste or upload a BibTeX <code>.bib</code> file. For each reference that has a DOI, the checker looks the work up in public registries. For a typical journal DOI, Crossref answers first, and the retraction check uses that same record — there is no extra request just for retraction status.</p>
+  <p>On that Crossref record, the checker flags the paper when either of these is true:</p>
+  <ul class="tight">
+    <li>The registered title starts with <code>RETRACTED:</code>, <code>RETRACTED ARTICLE:</code>, <code>WITHDRAWN:</code>, or <code>WITHDRAWN ARTICLE:</code>.</li>
+    <li>The record's <code>updated-by</code> list includes an update whose type is <code>retraction</code>, <code>withdrawal</code>, or <code>removal</code>. Notices that Crossref distributes from the Retraction Watch database appear in this same list, with the source <code>retraction-watch</code>.</li>
+  </ul>
+  <p>If Crossref, DataCite and Europe PMC do not return the record and the lookup reaches OpenAlex, the checker also honors OpenAlex's <code>is_retracted</code> flag, or the same title prefix. When the record comes only from DataCite or Europe PMC, the flag is based on the title prefix alone.</p>
+  <p>When a signal is present, the citation is tagged <code>[RETRACTED]</code>. The note begins <em>RETRACTED paper — do not cite it as support.</em> A retracted paper is never labelled <em>ABSTRACT-SUPPORTED</em>: that label is downgraded to <em>CITED</em>, because a withdrawn paper is not treated as support for a claim. In the history counts, a <code>[RETRACTED]</code> tag is counted as a contradiction.</p>
+  <p>Your draft or file stays in your browser. Only citation identifiers and reference text are sent to the registries.</p>
+  <div class="btnrow" style="justify-content:flex-start;margin-top:18px">
+    <a class="btn primary" href="/papers/?ref=seo-retracted">Check a reference list</a>
+  </div>
+</section>
+
+<section id="limits" class="prose">
+  <div class="sec-head"><span class="sec-no">§6</span><h2>What this does not check</h2></div>
+  <ul class="tight">
+    <li><strong>No tag does not mean the paper is in good standing.</strong> It means the record the checker fetched carried no retraction, withdrawal or removal signal. The checker's own rule is that no signal means unknown, never “not retracted.” Open the publisher's page, and use PubMed or the Retraction Watch Database, before you rely on the work.</li>
+    <li><strong>Corrections and expressions of concern are not flagged as retractions.</strong> An <code>updated-by</code> entry of type <code>correction</code> or <code>expression_of_concern</code> does not produce a <code>[RETRACTED]</code> tag. You still need to read those notices yourself.</li>
+    <li><strong>The checker does not search PubMed or the Retraction Watch website separately.</strong> It only sees what is attached to the Crossref (or, if the lookup gets that far, OpenAlex) work record it already fetched. It does not retrieve the notice record and does not read that notice's <code>update-to</code> field.</li>
+    <li><strong>Some matches are not scored for retraction.</strong> If a reference is identified only from a bibliographic index and the identifier cannot be looked up again, the fallback record is treated as evidence that the work exists, and is not flagged for retraction.</li>
+    <li><strong>The single-identifier box on the same page is a thinner check.</strong> If you type only a DOI or an arXiv ID into that box, it looks for a <code>RETRACTED:</code> or <code>WITHDRAWN:</code> title prefix, and it does not read Crossref's <code>updated-by</code> list or OpenAlex's <code>is_retracted</code> flag. It will also miss a <code>RETRACTED ARTICLE:</code> prefix. For a retraction screen, paste the reference into the list or draft checker.</li>
+    <li><strong>A recent notice can be delayed.</strong> Publisher deposits, Retraction Watch updates (on working days), and registry records all take time. The checker also caches registry metadata in your browser for up to seven days, so a notice that appeared after a record was cached may not show until that cache expires. When a source matters, open the publisher's current page.</li>
+    <li>It is <strong>not a formatting checker</strong>, and it does not decide whether you may discuss a retracted paper. It only reports the signals described above.</li>
+  </ul>
+</section>
+
+<section id="faq" class="prose">
+  <div class="sec-head"><span class="sec-no">§7</span><h2>FAQ</h2></div>
+  <p><strong>The DOI still resolves. Can the paper still be retracted?</strong><br>Yes. A resolving DOI means the identifier is registered. Many retracted articles keep their DOI and remain available, labelled as retracted, which is what the ICMJE recommends.</p>
+  <p><strong>There is no <code>[RETRACTED]</code> tag. Is it safe to cite?</strong><br>Not on that basis alone. Absence of a tag is not a clearance. Check the publisher's page, and PubMed or the Retraction Watch Database, especially for any source your argument depends on.</p>
+  <p><strong>What is the difference between retraction, withdrawal and removal?</strong><br>Journals and registries use these words for closely related kinds of withdrawal. The /papers list checker treats all three update types, and the matching title prefixes, as a <code>[RETRACTED]</code> tag. Read the official notice for the journal's own wording.</p>
+  <p><strong>Can I check a .bib file, or an export from Zotero?</strong><br>Yes. Upload or paste a BibTeX <code>.bib</code> file, or paste a bibliography. There are separate guides for <a href="/papers/bibtex-reference-check/">checking a .bib file</a> and for <a href="/papers/zotero-citation-check/">exporting from Zotero</a>.</p>
+  <p><strong>Is my draft or file uploaded anywhere?</strong><br>No. It is read in your browser. Only citation identifiers and reference text are sent to the public registries for the lookups.</p>
+  <p><strong>Does it cost anything?</strong><br>No. The checker is free and open source.</p>
+  <div class="btnrow" style="justify-content:flex-start;margin-top:24px">
+    <a class="btn primary" href="/papers/?ref=seo-retracted">Open the citation checker</a>
+  </div>
+</section>
+
+<section id="sources" class="prose">
+  <div class="sec-head"><span class="sec-no">§8</span><h2>Sources</h2></div>
+  <p class="sec-lede">Primary sources, opened and read on December 7, 2026.</p>
+  <ul class="tight srcs">
+    <li>ICMJE, <a href="https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html" rel="noopener">Recommendations: Preparing a Manuscript for Submission to a Medical Journal</a>, section on References</li>
+    <li>ICMJE, <a href="https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/scientific-misconduct-expressions-of-concern-and-retraction.html" rel="noopener">Recommendations: Scientific Misconduct, Expressions of Concern, and Retraction</a></li>
+    <li>Crossref, <a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/" rel="noopener">Retraction Watch</a> (documentation for the public database and the REST API fields <code>updated-by</code> and <code>update-to</code>)</li>
+    <li>Retraction Watch, <a href="https://retractiondatabase.org/" rel="noopener">Retraction Watch Database</a> and the <a href="https://retractionwatch.com/retraction-watch-database-user-guide/" rel="noopener">database user guide</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/" rel="noopener">PubMed</a>, which the ICMJE names as the authoritative source for retractions of articles in MEDLINE-indexed journals</li>
+  </ul>
+  <p>What this page says about /papers describes how the live checker behaves; its own <a href="/papers/?ref=seo-retracted#limits">limits section</a> has the details.</p>
+</section>
+</div>
+</main>
+
+<a href="#top" class="back-to-top" aria-label="Back to top">↑ Top</a>
+<footer><div class="wrap">
+  <div class="colophon">VERIFYCITES · VERIPAPER · MIT LICENSE · <a href="https://github.com/szzxli/veripaper">GITHUB</a> · <a href="/about/">ABOUT</a> · <a href="mailto:info@verifycites.com">info@verifycites.com</a> · <a href="#top">BACK TO TOP</a></div>
+  <p class="colophon" style="margin-top:8px;text-transform:none;letter-spacing:0">Privacy: we use <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>, a privacy-friendly, cookie-free page-view counter. Your files are never sent to it.</p>
+  <p class="colophon" style="margin-top:8px;text-transform:none;letter-spacing:0">Free, open-source tools by David Lee, with their limits stated up front. Contact: <a href="mailto:info@verifycites.com">info@verifycites.com</a></p>
+</div></footer>
+
+<script src="../../site-nav.js"></script>
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+</body>
+</html>
