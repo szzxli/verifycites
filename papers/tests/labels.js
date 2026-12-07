@@ -46,8 +46,8 @@ const src = fs.readFileSync(path.join(__dirname, '..', 'ground.js'), 'utf8');
 
     const out = sb.renderReport(ev);
     ok('summary counts the new labels', /ID_NOT_FOUND_TITLE_FOUND 1/.test(out) && /ID_NOT_FOUND 1/.test(out) && /NOT_A_SCHOLARLY_RECORD \d/.test(out));
-    ok('categories: title-found is a field mismatch, non-scholarly cannot be determined',
-      sb.vpDisplayCategory(e1) === 'fieldMismatch' && sb.vpDisplayCategory(e3) === 'cannotDetermine' && sb.vpDisplayCategory(e2) === 'notFound');
+    ok('categories: title-found is a field mismatch, non-scholarly has its own category',
+      sb.vpDisplayCategory(e1) === 'fieldMismatch' && sb.vpDisplayCategory(e3) === 'nonScholarly' && sb.vpDisplayCategory(e2) === 'notFound');
   }
 
   console.log('— legend and contract: next step per label, no accusing label names —');
