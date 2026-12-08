@@ -67,4 +67,8 @@ ok('B9: back-to-top control and footer link', /id="back-to-top"/.test(html) && /
 
 ok('nocount loader kept', /nocount/.test(html));
 ok('service worker cache v35+', /veripaper-v(3[5-9]|[4-9]\d)/.test(fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8')));
+const groundSrc = fs.readFileSync(path.join(__dirname, '..', 'ground.js'), 'utf8');
+ok('Download report is the primary export button', /id="exp-report" class="btn primary"/.test(groundSrc));
+ok('export bar keeps a local-only copy hint', /Keep a copy — this check is saved only in this browser\./.test(groundSrc));
+
 done();

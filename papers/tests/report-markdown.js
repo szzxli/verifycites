@@ -90,6 +90,10 @@ const { ok, done } = harness();
       /abstract-level only/.test(md) &&
       /Per-item check time: not recorded/.test(md)
   );
+  ok(
+    'report includes a re-check link',
+    md.includes('Re-check these citations: https://verifycites.com/papers/?ref=report-dl')
+  );
   ok('no accusing words', !/fabricat|\bfake\b|hallucinat/i.test(md));
   ok(
     'empty evidence still builds a header-only report',

@@ -2437,6 +2437,7 @@ function vpReportMarkdown(evidence, ropts) {
     'Each claim was looked up in the registries above and, where a record was found, its abstract was screened for support.',
     'Sources: Crossref, DataCite, arXiv, OpenAlex, Europe PMC, DBLP, Semantic Scholar (last resort).',
     'This check ran in your browser at ' + new Date().toLocaleString() + " (your browser's local run time, not a registry timestamp).",
+    'Re-check these citations: https://verifycites.com/papers/?ref=report-dl',
     'Per-item check time: not recorded in this report.');
   if (opts.tier1 && opts.tier1.meta) {
     lines.push('Tier-1 first-seen index: direct sources in this index: ' +
@@ -2726,10 +2727,11 @@ function initGround() {
       const bar = document.createElement('div');
       bar.className = 'btnrow';
       bar.id = 'expbar';
-      bar.innerHTML = `<button id="exp-bib" class="btn ghost">Export BibTeX (.bib)</button>
+      bar.innerHTML = `<button id="exp-report" class="btn primary">Download report (.md)</button>
+        <button id="exp-bib" class="btn ghost">Export BibTeX (.bib)</button>
         <button id="exp-doi" class="btn ghost">Copy DOI list</button>
-        <button id="exp-report" class="btn ghost">Download report (.md)</button>
         <button id="exp-report-copy" class="btn ghost">Copy report</button>
+        <span class="hint" style="margin:0">Keep a copy — this check is saved only in this browser.</span>
         <span class="hint" style="margin:0">.bib imports directly into Zotero / Mendeley / JabRef</span>`;
       out.innerHTML = '';
       out.appendChild(bar);
