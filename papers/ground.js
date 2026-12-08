@@ -2272,9 +2272,12 @@ function vpDisplayCategory(e) {
   if (e.base === 'RATE_LIMITED') return 'retrievalFailed';
   if (e.base === 'ID_NOT_FOUND') return 'notFound';
   if (e.base === 'ID_NOT_FOUND_TITLE_FOUND') return 'fieldMismatch';
-  if (e.base === 'NOT_A_SCHOLARLY_RECORD') return 'cannotDetermine';
   if (e.base === 'INVALID_DOI') return 'fieldMismatch';
   if (has(/CHIMERIC/)) return 'fieldMismatch';
+  /* Web pages, software, model cards and standards: no registry record is
+     expected, so this is its own category, not a problem finding. Placed
+     after the CHIMERIC test so a record-based problem tag always wins. */
+  if (e.base === 'NOT_A_SCHOLARLY_RECORD') return 'nonScholarly';
   if (e.base === 'UNVERIFIED') return 'cannotDetermine';
   if (e.fieldcmp && e.fieldcmp.detailsMismatch) return 'fieldMismatch';
   if (e.base === 'ABSTRACT-SUPPORTED' || e.base === 'CITED') return 'matched';
@@ -2282,7 +2285,8 @@ function vpDisplayCategory(e) {
 }
 const VP_CATEGORY_LABEL = {
   matched: 'Matched', fieldMismatch: 'Field mismatch', notFound: 'Not found',
-  cannotDetermine: 'Cannot be determined', retrievalFailed: 'Retrieval failed'
+  cannotDetermine: 'Cannot be determined', retrievalFailed: 'Retrieval failed',
+  nonScholarly: 'Not a scholarly source'
 };
 
 /* Display-only field comparison for renderReport. It reads ONLY fields
@@ -2397,7 +2401,7 @@ function vpReportMarkdown(evidence, ropts) {
   const unit = opts.unit || 'claims';
   const counts = { 'ABSTRACT-SUPPORTED': 0, CITED: 0, UNVERIFIED: 0, RATE_LIMITED: 0, INVALID_DOI: 0,
     ID_NOT_FOUND: 0, ID_NOT_FOUND_TITLE_FOUND: 0, NOT_A_SCHOLARLY_RECORD: 0 };
-  const catCounts = { matched: 0, fieldMismatch: 0, notFound: 0, cannotDetermine: 0, retrievalFailed: 0 };
+  const catCounts = { matched: 0, fieldMismatch: 0, notFound: 0, cannotDetermine: 0, retrievalFailed: 0, nonScholarly: 0 };
   let staleN = 0, chimericN = 0, retractedN = 0;
   for (const e of list) {
     if (Object.prototype.hasOwnProperty.call(counts, e.base)) counts[e.base]++;
@@ -2423,7 +2427,7 @@ function vpReportMarkdown(evidence, ropts) {
   }
   lines.push('- Category: Matched ' + catCounts.matched + ' · Field mismatch ' + catCounts.fieldMismatch +
     ' · Not found ' + catCounts.notFound + ' · Cannot be determined ' + catCounts.cannotDetermine +
-    ' · Retrieval failed ' + catCounts.retrievalFailed);
+    ' · Retrieval failed ' + catCounts.retrievalFailed + ' · Not a scholarly source ' + catCounts.nonScholarly);
   if (staleN) lines.push('- STALE: ' + staleN);
   if (chimericN) lines.push('- CHIMERIC: ' + chimericN);
   if (retractedN) lines.push('- RETRACTED: ' + retractedN);
@@ -2515,7 +2519,7 @@ function renderReport(evidence, ropts) {
   const unit = (ropts && ropts.unit) || 'claims';
   const counts = { 'ABSTRACT-SUPPORTED': 0, CITED: 0, UNVERIFIED: 0, RATE_LIMITED: 0, INVALID_DOI: 0,
     ID_NOT_FOUND: 0, ID_NOT_FOUND_TITLE_FOUND: 0, NOT_A_SCHOLARLY_RECORD: 0 };
-  const catCounts = { matched: 0, fieldMismatch: 0, notFound: 0, cannotDetermine: 0, retrievalFailed: 0 };
+  const catCounts = { matched: 0, fieldMismatch: 0, notFound: 0, cannotDetermine: 0, retrievalFailed: 0, nonScholarly: 0 };
   let staleN = 0, chimericN = 0, retractedN = 0;
   for (const e of evidence) {
     counts[e.base] = (counts[e.base] || 0) + 1;
@@ -2547,7 +2551,7 @@ function renderReport(evidence, ropts) {
     `<div style="margin-bottom:18px;font-size:14.5px">Category: ` +
     `Matched ${catCounts.matched} · Field mismatch ${catCounts.fieldMismatch} · ` +
     `Not found ${catCounts.notFound} · Cannot be determined ${catCounts.cannotDetermine} · ` +
-    `Retrieval failed ${catCounts.retrievalFailed}</div>` +
+    `Retrieval failed ${catCounts.retrievalFailed} · Not a scholarly source ${catCounts.nonScholarly}</div>` +
     `<div style="margin-bottom:18px;font-size:13px;color:var(--ink-soft)">Check scope: registry lookup ` +
     `(Crossref, DataCite, arXiv, OpenAlex, Europe PMC, DBLP, Semantic Scholar as a last resort); ` +
     `any support judgment is abstract-level only — the full text was not checked.</div>` +
