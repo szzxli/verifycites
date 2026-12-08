@@ -19,7 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { makeSandbox, resp, harness } = require('./_sandbox');
+const { makeSandbox, resp, harness, SRC } = require('./_sandbox');
 const { ok, done } = harness();
 
 const offline = async () => { throw new TypeError('Failed to fetch'); };
@@ -166,6 +166,7 @@ const crossrefRecord = (title) => resp(200, { message: { title: [title], author:
       const sb = { console, navigator: {}, document: { getElementById: el }, fetch: async (u, i) => fetchImpl(String(u), i), URLSearchParams,
         DOMParser: function () { this.parseFromString = () => ({ querySelector: () => null }); } };
       vm.createContext(sb);
+      vm.runInContext(SRC, sb, { filename: 'ground.js' });   // the page loads ground.js before the inline script
       vm.runInContext(inline, sb, { filename: 'index-inline.js' });
       el('doi-input').value = input;
       await el('doi-btn').onclick();

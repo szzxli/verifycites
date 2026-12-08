@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { makeSandbox, resp, harness } = require('./_sandbox');
+const { makeSandbox, resp, harness, SRC } = require('./_sandbox');
 const { ok, done } = harness();
 const notFound = async () => resp(404, {});
 
@@ -34,6 +34,7 @@ const notFound = async () => resp(404, {});
       const sb = { console, navigator: {}, document: { getElementById: el }, fetch: async () => { calls++; return resp(404, {}); }, URLSearchParams,
         DOMParser: function () { this.parseFromString = () => ({ querySelector: () => null }); } };
       vm.createContext(sb);
+      vm.runInContext(SRC, sb, { filename: 'ground.js' });   // the page loads ground.js before the inline script
       vm.runInContext(inline, sb);
       el('doi-input').value = input;
       await el('doi-btn').onclick();

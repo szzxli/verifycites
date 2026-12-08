@@ -573,7 +573,10 @@ const esc = s => String(s||'').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;',
 function show(html){ $out.innerHTML = html; }
 function busy(b){ $btn.disabled = b; $btn.textContent = b ? 'Checking…' : 'Verify'; }
 
-const RETR_RE = /^\s*(retracted|withdrawn)\s*:/i;
+/* Retraction detection is shared with the full-reference checker (ground.js is
+ * loaded first): isRetractedTitle() uses its RETRACTED_RE (RETRACTED:,
+ * RETRACTED ARTICLE:, WITHDRAWN: prefixes) and crossrefRetractionUpdates()
+ * reads Crossref's `updated-by` retraction / withdrawal / removal notices. */
 
 /* A registry answers with a record, a genuine "not found" (HTTP 404, or an
  * empty search result) — or it fails: {limited} for 429 / 503, {unavailable}
@@ -605,7 +608,7 @@ async function checkCrossRef(doi){
     venue: (m['container-title']||[m.publisher||''])[0],
     year: yr ? yr[0][0] : '',
     type: m.type || '',
-    retracted: RETR_RE.test(title)
+    retracted: isRetractedTitle(title) || crossrefRetractionUpdates(m).length > 0
   };
 }
 async function checkArxiv(id){
@@ -646,7 +649,7 @@ async function checkDataCite(doi){
     venue: a.publisher || '',
     year: a.publicationYear || '',
     type: 'via DataCite',
-    retracted: RETR_RE.test(dcTitle)
+    retracted: isRetractedTitle(dcTitle)
   };
 }
 async function checkEuropePMC(doi){
@@ -666,8 +669,17 @@ async function checkEuropePMC(doi){
     venue: (((p.journalInfo||{}).journal||{}).title||''),
     year: p.pubYear || '',
     type: 'via Europe PMC',
-    retracted: RETR_RE.test(epmcTitle)
+    retracted: isRetractedTitle(epmcTitle)
   };
+}
+/* No retraction signal on the record: ask OpenAlex's is_retracted flag for the
+ * same DOI (ground.js's openalexWork). A failed or missing lookup is "no
+ * signal", never "not retracted" and never a visible error. */
+async function openAlexRetracted(doi){
+  try{
+    const w = await openalexWork(doi);
+    return !!(w && w.exists && w.retracted);
+  }catch(e){ return false; }
 }
 async function verify(){
   const raw = $in.value.trim();
@@ -702,6 +714,10 @@ async function verify(){
     const meta = isArxiv
       ? await tryOne('DataCite/arXiv', () => checkArxiv(doi))
       : (await tryOne('Crossref', () => checkCrossRef(doi)) || await tryOne('DataCite', () => checkDataCite(doi)) || await tryOne('Europe PMC', () => checkEuropePMC(doi)));
+    if(meta && !meta.retracted){
+      const lookupDoi = isArxiv ? '10.48550/arXiv.' + arxivBare : bare;
+      if(await openAlexRetracted(lookupDoi)) meta.retracted = true;
+    }
     if(meta){
       const retr = meta.retracted ? `<br><span class="label l-unverified">RETRACTED</span> <b style="color:var(--crimson)">This paper has been retracted — do not cite it as support.</b><br>` : '';
       showE(`<span class="label l-cited">CITED</span><b>Source exists.</b> Content support not yet checked — this is honest downgrade, not verification.${retr}<br>
