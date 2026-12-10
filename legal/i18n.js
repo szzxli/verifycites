@@ -7,7 +7,7 @@
 var I18N = {
   en: {
     pageTitle: "VerifyCites \u2014 immigration and court citation check",
-      heading: "Immigration & BIA citation checker",
+      heading: "Court & immigration citation checker",
       vfOpenRecord: "Open the record",
       vfStatusNote: "Found means this citation exists. It does not mean it is still good law or that it supports the claim.",
       reportScopeChecked: "Existence and case name checked against the source named in the row.",
