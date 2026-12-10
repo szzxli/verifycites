@@ -30,7 +30,7 @@ for (const l of ["en", "es", "zh"]) {
   assert.ok(!/actually exist|realmente cada caso|真实存在/.test(I18N[l].heading),
     l + " heading has no existence question");
 }
-assert.ok(I18N.en.heading.includes("Immigration & BIA citation checker"));
+assert.ok(I18N.en.heading.includes("Court & immigration citation checker"));
 assert.ok(I18N.es.heading.includes("inmigración y BIA"));
 assert.ok(I18N.zh.heading.includes("移民与 BIA 引文核查器"));
 // document.title still comes from the (already truthful) pageTitle key.
