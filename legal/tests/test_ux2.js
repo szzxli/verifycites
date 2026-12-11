@@ -31,8 +31,8 @@ for (const l of ["en", "es", "zh"]) {
     l + " heading has no existence question");
 }
 assert.ok(I18N.en.heading.includes("Court & immigration citation checker"));
-assert.ok(I18N.es.heading.includes("inmigración y BIA"));
-assert.ok(I18N.zh.heading.includes("移民与 BIA 引文核查器"));
+assert.ok(I18N.es.heading.includes("citas judiciales y de inmigración"));
+assert.ok(I18N.zh.heading.includes("法院与移民引文核查器"));
 // document.title still comes from the (already truthful) pageTitle key.
 assert.ok(appSrc.includes("document.title = T().pageTitle"), "title set from pageTitle");
 assert.ok(I18N.en.pageTitle.includes("citation check"));

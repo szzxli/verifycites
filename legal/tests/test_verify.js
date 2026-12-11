@@ -36,13 +36,15 @@ function lookupBody(citations) {
   };
 }
 
+// Court lookups are posted to the Cloudflare Worker, not same-origin /api/verify.
+const LOOKUP_URL = "https://verifycites-verify.szzxli711.workers.dev";
 const calls = [];
 function mockFetch(url, opts) {
   calls.push({ url: url, opts: opts || {} });
   if (String(url).indexOf("bia-cite-index.json") >= 0) {
     return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(BIA); } });
   }
-  if (String(url).indexOf("/api/verify") >= 0) {
+  if (String(url).indexOf(LOOKUP_URL) === 0) {
     const body = JSON.parse((opts && opts.body) || "{}");
     return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve(lookupBody(body.citations || [])); } });
   }
@@ -95,7 +97,7 @@ const rows = extractCitations(text);
   assert.strictEqual(sum.not_found, 2);
   assert.ok(sum.not_checked >= 2);
 
-  const posts = calls.filter((c) => String(c.url).indexOf("/api/verify") >= 0);
+  const posts = calls.filter((c) => String(c.url).indexOf(LOOKUP_URL) === 0);
   assert.strictEqual(posts.length, 1, "court cites go out in one request");
   const sent = JSON.parse(posts[0].opts.body);
   assert.deepStrictEqual(Array.from(new Set(sent.citations)).sort(), ["347 U.S. 483", "999 U.S. 9999"]);
@@ -114,7 +116,7 @@ const rows = extractCitations(text);
   const down = extractCitations("Brown v. Board of Education, 347 U.S. 483 (1954). See 999 U.S. 9999.");
   await V.verifyRows(down, {
     fetch: function (url) {
-      if (String(url).indexOf("/api/verify") >= 0) {
+      if (String(url).indexOf(LOOKUP_URL) === 0) {
         return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve({ ok: false, reason: "lookup_unavailable" }); } });
       }
       return Promise.resolve({ ok: false, status: 404, json: function () { return Promise.resolve(null); } });
@@ -151,7 +153,7 @@ const rows = extractCitations(text);
 
   const src = fs.readFileSync(path.join(__dirname, "..", "verify.js"), "utf8");
   assert.ok(!/static\.case\.law/.test(src), "browser checker does not call static.case.law");
-  assert.ok(src.includes('"/api/verify"'));
+  assert.ok(src.includes('"' + LOOKUP_URL + '"'), "court lookups use the Cloudflare Worker");
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   assert.ok(html.indexOf('<script src="verify.js"></script>') > 0 && html.indexOf("verify.js") < html.indexOf("app.js"));
   assert.ok(html.includes("Verified \u2014 found"));
