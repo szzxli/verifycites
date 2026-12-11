@@ -35,7 +35,17 @@ assert.ok(I18N.es.heading.includes("citas judiciales y de inmigración"));
 assert.ok(I18N.zh.heading.includes("法院与移民引文核查器"));
 // document.title still comes from the (already truthful) pageTitle key.
 assert.ok(appSrc.includes("document.title = T().pageTitle"), "title set from pageTitle");
-assert.ok(I18N.en.pageTitle.includes("citation check"));
+assert.strictEqual(
+  I18N.en.pageTitle,
+  "Legal Citation Checker for Briefs and Immigration Filings | VerifyCites"
+);
+assert.ok(
+  html.includes("<title>" + I18N.en.pageTitle + "</title>"),
+  "static title matches the English document title"
+);
+var legalMeta = html.match(/<meta name="description" content="([^"]*)"/);
+assert.ok(legalMeta && /case law/i.test(legalMeta[1]) && /\bbrief\b/i.test(legalMeta[1]),
+  "legal meta description names case law and a brief");
 
 // --- 3. Limits box leads with the browser-mode truth, before the disclaimer.
 const trustAt = html.indexOf('class="trust-content"');

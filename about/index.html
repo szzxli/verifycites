@@ -17,6 +17,11 @@
     .about-main ul { padding-left: 20px; margin: 0 0 12px; }
     .about-main li { margin-bottom: 10px; }
     .about-main a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+    .about-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+    .about-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 5px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 650; text-decoration: none; }
+    .about-jump a:hover { background: #20564f; }
+    .about-jump a.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .about-jump a.alt:hover { border-color: var(--teal); background: var(--paper-strong); }
     .about-main strong { color: var(--ink); }
     .about-note { margin-top: 32px; padding: 14px 16px; border: 1px solid var(--line); background: var(--paper-strong); border-radius: 5px; }
   </style>
@@ -36,10 +41,14 @@
 
   <main id="top" class="about-main">
     <h1>About VerifyCites</h1>
+    <p class="about-jump">
+      <a href="/legal/">Legal citation checker</a>
+      <a class="alt" href="/papers/">Papers citation checker</a>
+    </p>
     <p>VerifyCites is a set of free, open-source citation tools built by founder <strong>David Lee</strong>.</p>
     <ul>
-      <li><strong><a href="/legal/">Legal</a></strong>, for U.S. lawyers, paralegals and law-school writing courses: paste a brief and get a list of the citations it contains. Each court case is looked up by volume and page in the Caselaw Access Project, and each BIA I&amp;N Dec. decision in our own BIA library, and the row says Verified, Mismatch, Not found or Not checked, with the source and a link. Statutes, regulations, AAO decisions and newer cases are not checked, and good-law status is never checked. It also has a search of BIA precedent decisions (currently volume 30) and a hand-maintained table of selected federal court orders on AI use in filings.</li>
-      <li><strong><a href="/papers/">Papers</a></strong>, for researchers (formerly veripaper): checks whether each cited paper exists in public registries, whether the identifier matches the record, whether it is retracted, and, as a first-pass screen, whether the cited abstract supports the claim.</li>
+      <li><strong><a href="/legal/">Legal citation checker</a></strong> — for U.S. lawyers, paralegals and law-school writing courses: paste a brief and get a list of the citations it contains. Each court case is looked up by volume and page in the Caselaw Access Project, and each BIA I&amp;N Dec. decision in our own BIA library, and the row says Verified, Mismatch, Not found or Not checked, with the source and a link. Statutes, regulations, AAO decisions and newer cases are not checked, and good-law status is never checked. It also has a search of BIA precedent decisions (currently volume 30) and a hand-maintained table of selected federal court orders on AI use in filings.</li>
+      <li><strong><a href="/papers/">Papers citation checker</a></strong> — for researchers (formerly veripaper): checks whether each cited paper exists in public registries, whether the identifier matches the record, whether it is retracted, and, as a first-pass screen, whether the cited abstract supports the claim.</li>
     </ul>
 
     <h2>Why we build it</h2>
