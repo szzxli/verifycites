@@ -18,7 +18,7 @@ for (const l of ["en", "es", "zh"]) {
 // Fix 1 (SUPERSEDED by UX2): the problem-first hero question is replaced by a
 // browser-truthful heading. UX2 heading states extraction + self-check.
 assert.ok(I18N.en.heading.includes("Court & immigration citation checker"));
-assert.ok(I18N.zh.heading.includes("移民与 BIA 引文核查器"));
+assert.ok(I18N.zh.heading.includes("法院与移民引文核查器"));
 assert.ok(!I18N.en.heading.includes("actually exist"));
 assert.ok(!I18N.zh.heading.includes("真实存在"));
 // Fix 7: exact Chinese disclaimer-authoritative sentence; English still authoritative.

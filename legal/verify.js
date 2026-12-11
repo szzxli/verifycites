@@ -1,7 +1,8 @@
 /* Citation existence check (browser).
    - Reported court cites (U.S., F.3d, F.4th, S. Ct., ...): POST only the
-     citation (volume, reporter, page) to this site's /api/verify, which
-     asks CourtListener. The rest of the pasted text stays in the browser.
+     citation (volume, reporter, page) to the Cloudflare Worker at
+     VERIFY_LOOKUP_URL, which asks CourtListener. The rest of the pasted
+     text stays in the browser.
    - I&N Dec. cites: looked up in the static BIA library on this site
      (data/bia-cite-index.json, built from EOIR Agency Decisions pages).
    - Statutes, regulations, the Federal Register, AAO: not checked.
