@@ -6,7 +6,7 @@
    only their explanations are translated. */
 var I18N = {
   en: {
-    pageTitle: "VerifyCites \u2014 immigration and court citation check",
+    pageTitle: "Legal Citation Checker for Briefs and Immigration Filings | VerifyCites",
       heading: "Court & immigration citation checker",
       vfOpenRecord: "Open the record",
       vfStatusNote: "Found means this citation exists. It does not mean it is still good law or that it supports the claim.",
