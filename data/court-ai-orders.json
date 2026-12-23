@@ -1,6 +1,6 @@
 {
   "_comment": "Federal court orders about AI use in filings, maintained by hand. last_reviewed is set by hand only, to the date a person actually re-checked every source link below. Never auto-advance it (no workflow, script or build step may change it). If reviews stop, the page shows the old date as-is and the table is collapsed (legal/court-orders.js collapses it once last_reviewed is more than 21 days old) rather than shown as fresh. A row needs an official court source (a .uscourts.gov site or the court's own page/PDF); no official source means no row. After editing, run: python3 scripts/build_court_ai_orders.py",
-  "last_reviewed": "2026-10-30",
+  "last_reviewed": "2026-12-23",
   "scope": "Federal courts only (selected orders, not a complete list)",
   "note": "A list of court orders about AI use in filings, maintained by hand. It may be incomplete or out of date. Check the official source. Not legal advice.",
   "rows": [
