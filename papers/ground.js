@@ -795,6 +795,11 @@ function vpParseCitedAuthors(authorText) {
   const full = vpParseFullNameAuthors(text);
   if (full.length >= hits.length && full.length) return full;
   if (hits.length) return hits;
+  /* Vancouver style: "Roe B, Doe A." — surname then initial(s), no comma. */
+  const vre = /(\b(?:(?:van|von|der|de|del|della|di|da|le|la|du|dos|ter|den)\s+)?[A-Z][A-Za-z'’\-]+)\s+(?:[A-Z]\.?\s*){1,3}(?=,|\.|\s+(?:19|20)\d{2}\b|$)/g;
+  const vhits = [];
+  while ((m = vre.exec(text))) vhits.push(m[1]);
+  if (vhits.length) return vhits;
   const et = /^([A-Z][A-Za-z'’\-]+)\s+et\s+al\b/i.exec(text);
   if (et) return [et[1]];
   return [];
