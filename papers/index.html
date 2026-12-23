@@ -217,8 +217,8 @@ details.fold section.side{padding:26px 0 4px}
   <div class="toolcard">
     <div class="btnrow" style="margin:0 0 12px">
       <button id="ground-sample" class="btn ghost">Load sample</button>
-      <button id="ground-upload" class="btn ghost">Upload .docx / .pdf / .bib</button>
-      <input id="ground-file" type="file" accept=".docx,.pdf,.bib,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" style="display:none">
+      <button id="ground-upload" class="btn ghost">Upload .docx / .pdf / .bib / .txt</button>
+      <input id="ground-file" type="file" accept=".docx,.pdf,.bib,.txt,.md,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" style="display:none">
       <span class="hint" style="margin:0">or paste your own markdown (or BibTeX) below</span>
     </div>
     <label for="ground-input" id="ground-input-label" class="hint" style="display:block;margin:0 0 6px"><b>Your draft.</b> Paste plain text or markdown, or upload a .docx, .pdf or .bib file. Have a .doc file? Save it as .docx first, or paste its text. Have a .txt file? Open it and paste its text here.</label>
@@ -559,7 +559,7 @@ document.getElementById("buglink").addEventListener("click", function (e) {
 
 <script src="project.js"></script>
 <script src="bibtex.js"></script>
-<script src="ground.js?v=20261223b"></script>
+<script src="ground.js?v=20261223c"></script>
 <script src="history.js"></script>
 <script src="idea.js"></script>
 <script src="datasets.js"></script>
