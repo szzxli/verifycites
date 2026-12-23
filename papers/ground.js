@@ -1890,8 +1890,19 @@ function initFileUpload(ta, prog) {
       }
       return;
     }
+    if (name.endsWith('.txt') || name.endsWith('.md')) {
+      try {
+        const text = (await f.text()).trim();
+        if (!text) { prog.textContent = 'This file is empty.'; return; }
+        ta.value = text;
+        prog.textContent = `Loaded ${text.length.toLocaleString()} characters locally — review above, then click Check citations.`;
+      } catch (err) {
+        prog.textContent = 'Could not read this file: ' + (err.message || err);
+      }
+      return;
+    }
     if (!name.endsWith('.docx') && !name.endsWith('.pdf')) {
-      prog.textContent = 'Only .docx, .pdf and .bib are supported.';
+      prog.textContent = 'Only .docx, .pdf, .bib and .txt are supported.';
       return;
     }
     prog.textContent = 'Extracting text locally…';
