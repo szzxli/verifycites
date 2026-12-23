@@ -51,7 +51,7 @@ button { color: inherit; }
 .news-stale { margin: 8px 0; padding: 8px 10px; background: var(--amber-pale); border: 1px solid #e6d3a1; }
 .hand-check-line { margin-top: 6px; color: var(--ink-soft); font-size: 13px; }
 .footer-operator { color: var(--muted); font-size: 13px; }
-#legal-news-list { padding-left: 1.2em; }
+#legal-news-list { padding-left: 1.9em; }
 #legal-news-note { color: var(--ink-soft); }
 #court-ai-orders-note, #court-ai-orders-reviewed { color: var(--ink-soft); }
 .court-orders-scope { font-weight: 700; }
