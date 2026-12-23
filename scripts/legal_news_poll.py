@@ -165,7 +165,11 @@ class Fetcher:
         last_err = None
         for attempt in range(MAX_RETRIES):
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                headers = {"User-Agent": USER_AGENT}
+                token = os.environ.get("COURTLISTENER_API_TOKEN", "").strip()
+                if token:
+                    headers["Authorization"] = "Token " + token
+                req = urllib.request.Request(url, headers=headers)
                 with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT, context=self.ctx) as resp:
                     if resp.status != 200:
                         raise urllib.error.HTTPError(url, resp.status, "non-200", None, None)
