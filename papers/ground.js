@@ -389,6 +389,10 @@ function vpIsReferenceLineStart(line) {
   if (/^\[(?:@)?[^\]]+\]\s+\S/.test(s)) return true;
   if (/^\d{1,3}[.)]\s+\S/.test(s)) return true;
   if (/^[A-Z][A-Za-z'’\-]+,\s*[A-Z]\./.test(s) && /\((?:19|20)\d{2}[a-z]?\)/.test(s)) return true;
+  /* Vancouver style: "Smith J. 2020. Title. doi:..." — surname plus
+   * initial(s), then a bare year. Without this the line reads as prose,
+   * no field comparison runs, and a wrong title/year passes as Matched. */
+  if (/^[A-Z][A-Za-z'’\-]+\s+(?:[A-Z]\.?\s*){1,3}(?:,\s*[A-Z][A-Za-z'’\-]+\s+(?:[A-Z]\.?\s*){1,3})*\.?\s+(?:19|20)\d{2}[a-z]?\b/.test(s)) return true;
   return false;
 }
 function vpSplitProseSentences(text) {
