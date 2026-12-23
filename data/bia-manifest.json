@@ -1,22 +1,22 @@
 {
   "status": "complete",
   "mode": "poll",
-  "updated_utc": "2026-11-27T23:43:32Z",
-  "last_success_utc": "2026-11-27T23:43:32Z",
+  "updated_utc": "2026-12-23T22:21:55Z",
+  "last_success_utc": "2026-12-23T22:21:55Z",
   "volumes": {
     "30": {
-      "found_on_page": 37,
-      "pairing_gaps": 6,
+      "found_on_page": 49,
+      "pairing_gaps": 13,
       "pairing_gap_sample": [
-        "citation without a following PDF link: Matter of D-G-E-A- & N-G-G-E- (29 I&N Dec. 570)",
-        "citation without a following PDF link: Matter of L-A-B-R- (27 I&N Dec. 405)",
-        "citation without a following PDF link: Matter of K- (7 I&N Dec. 594)"
+        "no citation before PDF link: https://www.justice.gov/eoir/media/1478466/dl?inline",
+        "no citation before PDF link: https://www.justice.gov/eoir/media/1462221/dl?inline",
+        "citation without a following PDF link: Matter of H-L-S-A- (28 I&N Dec. 228)"
       ],
       "expected_count": null,
-      "new_downloaded": 0,
+      "new_downloaded": 12,
       "failed": 0,
       "missing_ids": [],
-      "extraction_short": 0
+      "extraction_short": 2
     }
   },
   "failed": [],
