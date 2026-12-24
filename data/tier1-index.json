@@ -3,6 +3,116 @@
     {
       "source": "Europe PMC",
       "kind": "paper",
+      "title_or_case_name": "In-Person Contemplative Dyad Meditation to Increase Mindfulness, Connection, and Well-Being in Young Adults: A Small Randomized Controlled Trial",
+      "identifier": "10.31234/osf.io/fk9qd_v2",
+      "url": "https://europepmc.org/article/PPR/PPR1401698",
+      "date": "2026-12-24",
+      "doi": "10.31234/osf.io/fk9qd_v2",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Tracking Two Distributions at Once? Evidence from Bilingual Speech Perception",
+      "identifier": "10.31234/osf.io/2jy4r_v3",
+      "url": "https://europepmc.org/article/PPR/PPR1401696",
+      "date": "2026-12-24",
+      "doi": "10.31234/osf.io/2jy4r_v3",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "From statistical consensus to clinical acceptability: a phased implementation framework for biological variation-based quality specifications in external quality assessment of semen analysis in resource-limited settings.",
+      "identifier": "10.1515/cclm-2026-1858",
+      "url": "https://europepmc.org/article/MED/43230705",
+      "date": "2026-12-24",
+      "doi": "10.1515/cclm-2026-1858",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Improved sample volume management saves lives, the planet and money: a tool to promote best practice.",
+      "identifier": "10.1515/cclm-2026-1557",
+      "url": "https://europepmc.org/article/MED/43230587",
+      "date": "2026-12-24",
+      "doi": "10.1515/cclm-2026-1557",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "What needs to be addressed before extracellular vesicles could be used as diagnostic tools in routine clinical laboratories?",
+      "identifier": "10.1515/cclm-2026-1903",
+      "url": "https://europepmc.org/article/MED/43230593",
+      "date": "2026-12-24",
+      "doi": "10.1515/cclm-2026-1903",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Declaration of Helsinki and ethical transformation of laboratory medicine.",
+      "identifier": "10.1515/cclm-2026-1942",
+      "url": "https://europepmc.org/article/MED/43230444",
+      "date": "2026-12-24",
+      "doi": "10.1515/cclm-2026-1942",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Patient safety in hospitals over two decades: 2000-2019.",
+      "identifier": "10.1108/ijhcqa-06-2026-0180",
+      "url": "https://europepmc.org/article/MED/43229497",
+      "date": "2026-12-24",
+      "doi": "10.1108/ijhcqa-06-2026-0180",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Health-related quality of life in children and adolescents with hereditary hemorrhagic telangiectasia.",
+      "identifier": "10.5546/aap.2026-11147.eng",
+      "url": "https://europepmc.org/article/MED/43222486",
+      "date": "2026-12-24",
+      "doi": "10.5546/aap.2026-11147.eng",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Redefining pediatrics: Professional training and the challenges of the digital era.",
+      "identifier": "10.5546/aap.2026-11319.eng",
+      "url": "https://europepmc.org/article/MED/43222476",
+      "date": "2026-12-24",
+      "doi": "10.5546/aap.2026-11319.eng",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Implementation of a triage model for breastfeeding care in a pediatric hospital.",
+      "identifier": "10.5546/aap.2026-11238.eng",
+      "url": "https://europepmc.org/article/MED/43222474",
+      "date": "2026-12-24",
+      "doi": "10.5546/aap.2026-11238.eng",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Current diagnostic and therapeutic resources for pediatric patients with plexiform neurofibromas.",
+      "identifier": "10.5546/aap.2026-11284.eng",
+      "url": "https://europepmc.org/article/MED/43222452",
+      "date": "2026-12-24",
+      "doi": "10.5546/aap.2026-11284.eng",
+      "first_seen": "2026-12-24T04:53:50Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
       "title_or_case_name": "Polymer-based matrices for electrochemical detection of biomolecules: a review of recent advances and future perspectives",
       "identifier": "europepmc:PMC13895559",
       "url": "https://europepmc.org/article/PMC/PMC13895559",
@@ -14600,105 +14710,6 @@
       "first_seen": "2026-10-30T21:59:49Z"
     },
     {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Experiences of moderate-to-severe demoralization syndrome among patients receiving maintenance hemodialysis: a qualitative study",
-      "identifier": "europepmc:PMC13716865",
-      "url": "https://europepmc.org/article/PMC/PMC13716865",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Estimating bilateral hand kinetics from upper-limb kinematics in sprint front crawl: a subject-wise validation of an artificial neural network",
-      "identifier": "europepmc:PMC13716768",
-      "url": "https://europepmc.org/article/PMC/PMC13716768",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Contrast media extravasation following CT angiography in a patient with lower-extremity atherosclerotic occlusive disease: a case report",
-      "identifier": "europepmc:PMC13716790",
-      "url": "https://europepmc.org/article/PMC/PMC13716790",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Cognitive transfer and durability of computerised cognitive training in older adults with mild cognitive impairment: a systematic review and meta-analysis of randomised controlled trials",
-      "identifier": "europepmc:PMC13716727",
-      "url": "https://europepmc.org/article/PMC/PMC13716727",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Discordant muscle-adipose phenotypes and insulin resistance in prediabetes: sex-specific associations and predictive utility of TyG-WHtR combined with HDL-C",
-      "identifier": "europepmc:PMC13716647",
-      "url": "https://europepmc.org/article/PMC/PMC13716647",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Ageism toward older adults during COVID-19: associations with emotional coping and intergenerational contact",
-      "identifier": "europepmc:PMC13716784",
-      "url": "https://europepmc.org/article/PMC/PMC13716784",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Real-world discrimination and incremental value of first-trimester placental growth factor for hypertensive disorders of pregnancy: a retrospective Chinese cohort",
-      "identifier": "europepmc:PMC13716667",
-      "url": "https://europepmc.org/article/PMC/PMC13716667",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "The need for supportive policies: connecting individual placement and support to the domains of employment and mental health care",
-      "identifier": "europepmc:PMC13716710",
-      "url": "https://europepmc.org/article/PMC/PMC13716710",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "From gesture to meaning: art therapy, children’s drawing process, and emotional resilience—a phenomenologically informed psychological study",
-      "identifier": "europepmc:PMC13716618",
-      "url": "https://europepmc.org/article/PMC/PMC13716618",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Anxiety in patients with lower-extremity deep vein thrombosis: a patient-centred sequential explanatory mixed-methods study of prevalence, associated factors, and patient experiences",
-      "identifier": "europepmc:PMC13716643",
-      "url": "https://europepmc.org/article/PMC/PMC13716643",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Association between social media use, social appearance anxiety, and eating disorder risk in adolescents",
-      "identifier": "europepmc:PMC13716639",
-      "url": "https://europepmc.org/article/PMC/PMC13716639",
-      "date": "2026-10-30",
-      "first_seen": "2026-10-30T21:59:49Z"
-    },
-    {
       "source": "Ninth Circuit",
       "kind": "legal",
       "title_or_case_name": "NINTH INNING INC., ET AL. V. NATIONAL FOOTBALL LEAGUE, INC, ET AL.",
@@ -15745,7 +15756,7 @@
     }
   ],
   "meta": {
-    "last_poll": "2026-12-23T22:06:32Z",
+    "last_poll": "2026-12-24T04:53:50Z",
     "sources": [
       {
         "name": "Ninth Circuit",
@@ -15761,9 +15772,9 @@
       },
       {
         "name": "arXiv",
-        "status": "ok",
-        "items": 25,
-        "last_error": null
+        "status": "error",
+        "items": 0,
+        "last_error": "fetch failed after 3 attempts: HTTP Error 429: Unknown Error"
       },
       {
         "name": "Europe PMC",
