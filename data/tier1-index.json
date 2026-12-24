@@ -786,222 +786,6 @@
       "first_seen": "2026-12-23T22:06:32Z"
     },
     {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NATIONAL FEDERATION OF FEDERAL EMPLOYEES, IAM, AFL-CIO, ET AL. V. UNITED STATES DEPARTMENT OF AGRICU",
-      "identifier": "26-8113",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/23/26-8113.pdf",
-      "date": "2026-12-23",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "IXTA, ET AL. V. ARNETT, ET AL.",
-      "identifier": "24-4549",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/22/24-4549.pdf",
-      "date": "2026-12-22",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SINGH V. BLANCHE",
-      "identifier": "25-5867",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/22/25-5867.pdf",
-      "date": "2026-12-22",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",
-      "identifier": "26-187",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/26-187.pdf",
-      "date": "2026-12-21",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NABATMAMA V. ROSS MORGAN AND COMPANY, INC., ET AL.",
-      "identifier": "25-2755",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-2755.pdf",
-      "date": "2026-12-21",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",
-      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724_order.pdf",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724_order.pdf",
-      "date": "2026-12-21",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ERWINE V. WESTBROOK, ET AL.",
-      "identifier": "25-3136",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-3136.pdf",
-      "date": "2026-12-21",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. LEMUS-LARA",
-      "identifier": "24-1011",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/18/24-1011.pdf",
-      "date": "2026-12-18",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "COUNTY OF KING, ET AL. V. TURNER, ET AL.",
-      "identifier": "25-3664",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/18/25-3664.pdf",
-      "date": "2026-12-18",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "STATE OF ARIZONA V. UNITED STATES INTERNAL REVENUE SERVICE, ET AL.",
-      "identifier": "25-273",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-273.pdf",
-      "date": "2026-12-11",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "CENTER FOR FOOD SAFETY, ET AL. V. UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, ET AL.",
-      "identifier": "25-437",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-437.pdf",
-      "date": "2026-12-11",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SANCHEZ V. BONTA",
-      "identifier": "24-5566",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/24-5566.pdf",
-      "date": "2026-12-11",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "Q.M., ET AL. V. COUNTY OF LOS ANGELES, ET AL.",
-      "identifier": "25-2520",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-2520.pdf",
-      "date": "2026-12-11",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ABERHA V. BLANCHE",
-      "identifier": "24-3126",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/10/24-3126.pdf",
-      "date": "2026-12-10",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "STATE OF WASHINGTON, ET AL. V. TRUMP, ET AL.",
-      "identifier": "25-1922",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/25-1922.pdf",
-      "date": "2026-12-09",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "RODRIGUEZ-COLORADO V. BLANCHE",
-      "identifier": "25-1160",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/25-1160.pdf",
-      "date": "2026-12-09",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "MARCH FOR OUR LIVES IDAHO, ET AL. V. MCGRANE",
-      "identifier": "24-6376",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/24-6376.pdf",
-      "date": "2026-12-09",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "J. H., ET AL. V. SEATTLE PUBLIC SCHOOLS",
-      "identifier": "24-1882",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/24-1882.pdf",
-      "date": "2026-12-08",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BAIRD V. BONTA",
-      "identifier": "24-565",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/24-565.pdf",
-      "date": "2026-12-08",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "AFFINITY CREDIT UNION, ET AL. V. APPLE INC.",
-      "identifier": "26-6623",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/01/26-6623.pdf",
-      "date": "2026-12-01",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "CITY OF BUFFALO, ET AL. V. HYUNDAI MOTOR AMERICA, INC., ET AL.",
-      "identifier": "24-2350",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/01/24-2350.pdf",
-      "date": "2026-12-01",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "CENTER FOR BIOLOGICAL DIVERSITY V. UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, ET AL.",
-      "identifier": "23-2946",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/23-2946.pdf",
-      "date": "2026-11-30",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "DONAHUE, ET AL. V. UNION PACIFIC RAILROAD COMPANY",
-      "identifier": "25-3767",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/25-3767.pdf",
-      "date": "2026-11-30",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BLANKINSHIP V. UNION PACIFIC RAILROAD COMPANY",
-      "identifier": "25-432",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/25-432.pdf",
-      "date": "2026-11-30",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
@@ -1224,6 +1008,222 @@
       "identifier": "2612.37731",
       "url": "https://arxiv.org/abs/2612.37731",
       "date": "2026-12-22",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NATIONAL FEDERATION OF FEDERAL EMPLOYEES, IAM, AFL-CIO, ET AL. V. UNITED STATES DEPARTMENT OF AGRICU",
+      "identifier": "26-8113",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/23/26-8113.pdf",
+      "date": "2026-12-23",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "IXTA, ET AL. V. ARNETT, ET AL.",
+      "identifier": "24-4549",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/22/24-4549.pdf",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SINGH V. BLANCHE",
+      "identifier": "25-5867",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/22/25-5867.pdf",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",
+      "identifier": "26-187",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/26-187.pdf",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NABATMAMA V. ROSS MORGAN AND COMPANY, INC., ET AL.",
+      "identifier": "25-2755",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-2755.pdf",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",
+      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724_order.pdf",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724_order.pdf",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ERWINE V. WESTBROOK, ET AL.",
+      "identifier": "25-3136",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-3136.pdf",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. LEMUS-LARA",
+      "identifier": "24-1011",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/18/24-1011.pdf",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "COUNTY OF KING, ET AL. V. TURNER, ET AL.",
+      "identifier": "25-3664",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/18/25-3664.pdf",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "STATE OF ARIZONA V. UNITED STATES INTERNAL REVENUE SERVICE, ET AL.",
+      "identifier": "25-273",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-273.pdf",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "CENTER FOR FOOD SAFETY, ET AL. V. UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, ET AL.",
+      "identifier": "25-437",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-437.pdf",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SANCHEZ V. BONTA",
+      "identifier": "24-5566",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/24-5566.pdf",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "Q.M., ET AL. V. COUNTY OF LOS ANGELES, ET AL.",
+      "identifier": "25-2520",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-2520.pdf",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ABERHA V. BLANCHE",
+      "identifier": "24-3126",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/10/24-3126.pdf",
+      "date": "2026-12-10",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "STATE OF WASHINGTON, ET AL. V. TRUMP, ET AL.",
+      "identifier": "25-1922",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/25-1922.pdf",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "RODRIGUEZ-COLORADO V. BLANCHE",
+      "identifier": "25-1160",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/25-1160.pdf",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "MARCH FOR OUR LIVES IDAHO, ET AL. V. MCGRANE",
+      "identifier": "24-6376",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/24-6376.pdf",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "J. H., ET AL. V. SEATTLE PUBLIC SCHOOLS",
+      "identifier": "24-1882",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/24-1882.pdf",
+      "date": "2026-12-08",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BAIRD V. BONTA",
+      "identifier": "24-565",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/24-565.pdf",
+      "date": "2026-12-08",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "AFFINITY CREDIT UNION, ET AL. V. APPLE INC.",
+      "identifier": "26-6623",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/01/26-6623.pdf",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "CITY OF BUFFALO, ET AL. V. HYUNDAI MOTOR AMERICA, INC., ET AL.",
+      "identifier": "24-2350",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/01/24-2350.pdf",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "CENTER FOR BIOLOGICAL DIVERSITY V. UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, ET AL.",
+      "identifier": "23-2946",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/23-2946.pdf",
+      "date": "2026-11-30",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "DONAHUE, ET AL. V. UNION PACIFIC RAILROAD COMPANY",
+      "identifier": "25-3767",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/25-3767.pdf",
+      "date": "2026-11-30",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BLANKINSHIP V. UNION PACIFIC RAILROAD COMPANY",
+      "identifier": "25-432",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/25-432.pdf",
+      "date": "2026-11-30",
       "first_seen": "2026-12-23T22:06:32Z"
     },
     {
@@ -2143,24 +2143,6 @@
       "first_seen": "2026-11-26T07:12:03Z"
     },
     {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. TRAN",
-      "identifier": "26-7372",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/25/26-7372.pdf",
-      "date": "2026-11-25",
-      "first_seen": "2026-11-26T07:12:03Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. RAMIREZ",
-      "identifier": "26-7369",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/25/26-7369.pdf",
-      "date": "2026-11-25",
-      "first_seen": "2026-11-26T07:12:03Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "MidasTUI: Instant Tangible User Interfaces for Wearable Displays using Everyday Objects",
@@ -2382,6 +2364,24 @@
       "title_or_case_name": "Bound Entanglement with Negative Partial Transpose Exists",
       "identifier": "2611.34921",
       "url": "https://arxiv.org/abs/2611.34921",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-26T07:12:03Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. TRAN",
+      "identifier": "26-7372",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/25/26-7372.pdf",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-26T07:12:03Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. RAMIREZ",
+      "identifier": "26-7369",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/25/26-7369.pdf",
       "date": "2026-11-25",
       "first_seen": "2026-11-26T07:12:03Z"
     },
@@ -3639,33 +3639,6 @@
       "first_seen": "2026-11-23T23:29:49Z"
     },
     {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ESTATE OF JOSEPH H. DAHER V. LSH CO., ET AL.",
-      "identifier": "24-5398",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/24-5398.pdf",
-      "date": "2026-11-23",
-      "first_seen": "2026-11-23T23:29:49Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "HONOLULU CIVIL BEAT, INC. V. FEDERAL BUREAU OF INVESTIGATION",
-      "identifier": "25-2383",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/25-2383.pdf",
-      "date": "2026-11-23",
-      "first_seen": "2026-11-23T23:29:49Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ASHLOCK V. ASHLOCK, ET AL.",
-      "identifier": "25-3759",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/25-3759.pdf",
-      "date": "2026-11-23",
-      "first_seen": "2026-11-23T23:29:49Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "Ohmic warm inflation",
@@ -3888,6 +3861,33 @@
       "identifier": "2611.27962",
       "url": "https://arxiv.org/abs/2611.27962",
       "date": "2026-11-20",
+      "first_seen": "2026-11-23T23:29:49Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ESTATE OF JOSEPH H. DAHER V. LSH CO., ET AL.",
+      "identifier": "24-5398",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/24-5398.pdf",
+      "date": "2026-11-23",
+      "first_seen": "2026-11-23T23:29:49Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "HONOLULU CIVIL BEAT, INC. V. FEDERAL BUREAU OF INVESTIGATION",
+      "identifier": "25-2383",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/25-2383.pdf",
+      "date": "2026-11-23",
+      "first_seen": "2026-11-23T23:29:49Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ASHLOCK V. ASHLOCK, ET AL.",
+      "identifier": "25-3759",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/25-3759.pdf",
+      "date": "2026-11-23",
       "first_seen": "2026-11-23T23:29:49Z"
     },
     {
@@ -5212,24 +5212,6 @@
       "first_seen": "2026-11-20T19:41:05Z"
     },
     {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BROWN V. ADAMSON, ET AL.",
-      "identifier": "25-730",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-730.pdf",
-      "date": "2026-11-20",
-      "first_seen": "2026-11-20T19:41:05Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SHILLING V. COUNTY OF SAN DIEGO, ET AL.",
-      "identifier": "25-291",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-291.pdf",
-      "date": "2026-11-20",
-      "first_seen": "2026-11-20T19:41:05Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "Entropy Products and the Extremal Limit That Never Comes",
@@ -5452,6 +5434,24 @@
       "identifier": "2611.26605",
       "url": "https://arxiv.org/abs/2611.26605",
       "date": "2026-11-19",
+      "first_seen": "2026-11-20T19:41:05Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BROWN V. ADAMSON, ET AL.",
+      "identifier": "25-730",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-730.pdf",
+      "date": "2026-11-20",
+      "first_seen": "2026-11-20T19:41:05Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SHILLING V. COUNTY OF SAN DIEGO, ET AL.",
+      "identifier": "25-291",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-291.pdf",
+      "date": "2026-11-20",
       "first_seen": "2026-11-20T19:41:05Z"
     },
     {
@@ -11805,24 +11805,6 @@
       "first_seen": "2026-11-06T22:46:50Z"
     },
     {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "LINDSAY HECOX, ET AL V. MADISON KENYON, ET AL",
-      "identifier": "20-35815",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/05/20-35815.pdf",
-      "date": "2026-11-05",
-      "first_seen": "2026-11-06T05:30:03Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "LINDSAY HECOX, ET AL V. BRADLEY LITTLE, ET AL",
-      "identifier": "20-35813",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/05/20-35813.pdf",
-      "date": "2026-11-05",
-      "first_seen": "2026-11-06T05:30:03Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "BeAR: The Bern Atmospheric Retrieval code - A GPU-accelerated framework for low-resolution, high-resolution, and joint retrievals of exoplanet atmospheres",
@@ -12044,6 +12026,24 @@
       "title_or_case_name": "Towards interpreting any residual stream direction by scaling activation inversion",
       "identifier": "2611.08465",
       "url": "https://arxiv.org/abs/2611.08465",
+      "date": "2026-11-05",
+      "first_seen": "2026-11-06T05:30:03Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "LINDSAY HECOX, ET AL V. MADISON KENYON, ET AL",
+      "identifier": "20-35815",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/05/20-35815.pdf",
+      "date": "2026-11-05",
+      "first_seen": "2026-11-06T05:30:03Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "LINDSAY HECOX, ET AL V. BRADLEY LITTLE, ET AL",
+      "identifier": "20-35813",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/05/20-35813.pdf",
       "date": "2026-11-05",
       "first_seen": "2026-11-06T05:30:03Z"
     },
@@ -12823,15 +12823,6 @@
       "first_seen": "2026-11-04T05:10:48Z"
     },
     {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
-      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/03/26-7303_order_en_banc.pdf",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/03/26-7303_order_en_banc.pdf",
-      "date": "2026-11-03",
-      "first_seen": "2026-11-04T05:10:48Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "Boundary $c\\leq1$ Liouville CFT from the Bootstrap",
@@ -13053,6 +13044,15 @@
       "title_or_case_name": "Interpretable Quantum Photonic Generative Models",
       "identifier": "2611.05354",
       "url": "https://arxiv.org/abs/2611.05354",
+      "date": "2026-11-03",
+      "first_seen": "2026-11-04T05:10:48Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
+      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/03/26-7303_order_en_banc.pdf",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/03/26-7303_order_en_banc.pdf",
       "date": "2026-11-03",
       "first_seen": "2026-11-04T05:10:48Z"
     },
@@ -13309,24 +13309,6 @@
       "first_seen": "2026-11-03T13:45:12Z"
     },
     {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
-      "identifier": "26-7303",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303.pdf",
-      "date": "2026-11-02",
-      "first_seen": "2026-11-03T13:45:12Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
-      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303_31_order.pdf",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303_31_order.pdf",
-      "date": "2026-11-02",
-      "first_seen": "2026-11-03T13:45:12Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "Pixel-UMI: Learning Environment-Aware Whole-Body Manipulation from Sensorized Human Demonstrations",
@@ -13548,6 +13530,24 @@
       "title_or_case_name": "Lee-Yang theorems for $q$-deformed oscillators and doubly-scaled SYK",
       "identifier": "2611.03624",
       "url": "https://arxiv.org/abs/2611.03624",
+      "date": "2026-11-02",
+      "first_seen": "2026-11-03T13:45:12Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
+      "identifier": "26-7303",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303.pdf",
+      "date": "2026-11-02",
+      "first_seen": "2026-11-03T13:45:12Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
+      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303_31_order.pdf",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303_31_order.pdf",
       "date": "2026-11-02",
       "first_seen": "2026-11-03T13:45:12Z"
     },
@@ -15509,231 +15509,6 @@
       "first_seen": "2026-10-28T04:28:13Z"
     },
     {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
-      "identifier": "26-842",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-842.pdf",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
-      "identifier": "26-2755",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-2755.pdf",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
-      "identifier": "26-6177",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-6177.pdf",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
-      "identifier": "25-7341",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/25-7341.pdf",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. STATE OF CALIFORNIA, ET AL.",
-      "identifier": "26-7070",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-7070.pdf",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
-      "identifier": "26-6170",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-6170.pdf",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
-      "identifier": "26-2820",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-2820.pdf",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "PRADO, ET AL. V. CITY OF BERKELEY, ET AL.",
-      "identifier": "26-2823",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-2823.pdf",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NEWSOM, ET AL. V. TRUMP, ET AL.",
-      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-3727_opinion.pdf",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-3727_opinion.pdf",
-      "date": "2026-10-23",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NEWSOM, ET AL. V. TRUMP, ET AL.",
-      "identifier": "25-3727",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-3727.pdf",
-      "date": "2026-10-23",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "A. M. V. BLANCHE",
-      "identifier": "25-5415",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-5415.pdf",
-      "date": "2026-10-23",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NEWSOM, ET AL. V. TRUMP, ET AL.",
-      "identifier": "25-7781",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-7781.pdf",
-      "date": "2026-10-23",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. MUMMA",
-      "identifier": "24-6987",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/20/24-6987.pdf",
-      "date": "2026-10-20",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. ANDERSON",
-      "identifier": "24-2385",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/19/24-2385.pdf",
-      "date": "2026-10-19",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "WHITFIELD V. MULLIN",
-      "identifier": "25-5220",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/16/25-5220.pdf",
-      "date": "2026-10-16",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. LE",
-      "identifier": "23-1814",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/15/23-1814.pdf",
-      "date": "2026-10-15",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. STATE OF CALIFORNIA, ET AL.",
-      "identifier": "26-926",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/14/26-926.pdf",
-      "date": "2026-10-14",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. YOUNGBLOOD",
-      "identifier": "24-7629",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/13/24-7629.pdf",
-      "date": "2026-10-13",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ALLIANCE FOR THE WILD ROCKIES V. UNITED STATES FOREST SERVICE, ET AL.",
-      "identifier": "25-3518",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/09/25-3518.pdf",
-      "date": "2026-10-09",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BLACK, ET AL. V. IEC GROUP, INC.",
-      "identifier": "25-5952",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/09/25-5952.pdf",
-      "date": "2026-10-09",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ROE, ET AL. V. PETERSEN, ET AL.",
-      "identifier": "25-6980",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/06/25-6980.pdf",
-      "date": "2026-10-06",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ROE, ET AL. V. JOHNSTON",
-      "identifier": "25-6970",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/06/25-6970.pdf",
-      "date": "2026-10-06",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. SO",
-      "identifier": "24-5085",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/05/24-5085.pdf",
-      "date": "2026-10-05",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SIMON AND SIMON, PC, ET AL. V. ALIGN TECHNOLOGY, INC.",
-      "identifier": "24-1703",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/05/24-1703.pdf",
-      "date": "2026-10-05",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SNOW, ET AL. V. ALIGN TECHNOLOGY, INC.",
-      "identifier": "24-1783",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/05/24-1783.pdf",
-      "date": "2026-10-05",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "Retriever-Free Retrieval: Navigating Documents with Decision Models",
@@ -15959,6 +15734,231 @@
       "first_seen": "2026-10-27T21:53:40Z"
     },
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
+      "identifier": "26-842",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-842.pdf",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
+      "identifier": "26-2755",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-2755.pdf",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
+      "identifier": "26-6177",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-6177.pdf",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
+      "identifier": "25-7341",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/25-7341.pdf",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. STATE OF CALIFORNIA, ET AL.",
+      "identifier": "26-7070",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-7070.pdf",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
+      "identifier": "26-6170",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-6170.pdf",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
+      "identifier": "26-2820",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-2820.pdf",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "PRADO, ET AL. V. CITY OF BERKELEY, ET AL.",
+      "identifier": "26-2823",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/26/26-2823.pdf",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NEWSOM, ET AL. V. TRUMP, ET AL.",
+      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-3727_opinion.pdf",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-3727_opinion.pdf",
+      "date": "2026-10-23",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NEWSOM, ET AL. V. TRUMP, ET AL.",
+      "identifier": "25-3727",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-3727.pdf",
+      "date": "2026-10-23",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "A. M. V. BLANCHE",
+      "identifier": "25-5415",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-5415.pdf",
+      "date": "2026-10-23",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NEWSOM, ET AL. V. TRUMP, ET AL.",
+      "identifier": "25-7781",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/23/25-7781.pdf",
+      "date": "2026-10-23",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. MUMMA",
+      "identifier": "24-6987",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/20/24-6987.pdf",
+      "date": "2026-10-20",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. ANDERSON",
+      "identifier": "24-2385",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/19/24-2385.pdf",
+      "date": "2026-10-19",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "WHITFIELD V. MULLIN",
+      "identifier": "25-5220",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/16/25-5220.pdf",
+      "date": "2026-10-16",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. LE",
+      "identifier": "23-1814",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/15/23-1814.pdf",
+      "date": "2026-10-15",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. STATE OF CALIFORNIA, ET AL.",
+      "identifier": "26-926",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/14/26-926.pdf",
+      "date": "2026-10-14",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. YOUNGBLOOD",
+      "identifier": "24-7629",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/13/24-7629.pdf",
+      "date": "2026-10-13",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ALLIANCE FOR THE WILD ROCKIES V. UNITED STATES FOREST SERVICE, ET AL.",
+      "identifier": "25-3518",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/09/25-3518.pdf",
+      "date": "2026-10-09",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BLACK, ET AL. V. IEC GROUP, INC.",
+      "identifier": "25-5952",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/09/25-5952.pdf",
+      "date": "2026-10-09",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ROE, ET AL. V. PETERSEN, ET AL.",
+      "identifier": "25-6980",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/06/25-6980.pdf",
+      "date": "2026-10-06",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ROE, ET AL. V. JOHNSTON",
+      "identifier": "25-6970",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/06/25-6970.pdf",
+      "date": "2026-10-06",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. SO",
+      "identifier": "24-5085",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/05/24-5085.pdf",
+      "date": "2026-10-05",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SIMON AND SIMON, PC, ET AL. V. ALIGN TECHNOLOGY, INC.",
+      "identifier": "24-1703",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/05/24-1703.pdf",
+      "date": "2026-10-05",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SNOW, ET AL. V. ALIGN TECHNOLOGY, INC.",
+      "identifier": "24-1783",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/10/05/24-1783.pdf",
+      "date": "2026-10-05",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
       "source": "Supreme Court",
       "kind": "legal",
       "title_or_case_name": "FCC v. Brown",
@@ -15969,7 +15969,7 @@
     }
   ],
   "meta": {
-    "last_poll": "2026-12-24T13:14:45Z",
+    "last_poll": "2026-12-24T22:29:09Z",
     "sources": [
       {
         "name": "Ninth Circuit",
