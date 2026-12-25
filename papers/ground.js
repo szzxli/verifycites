@@ -198,7 +198,7 @@ function expandNumericGroup(inner) {
 const AUTHOR_YEAR_RE = /\(\s*([A-Z][A-Za-z'’\-]+(?:\s+et al\.)?(?:\s*(?:&|and)\s+[A-Z][A-Za-z'’\-]+)?(?:\s*,\s*[A-Z][A-Za-z'’\-]+)*,?\s*\d{4}[a-z]?(?:\s*;\s*[^)]+)?)\s*\)/g;
 const URL_RE = /https?:\/\/[^\s\]\)\"'<>]+/gi;
 const YEAR_RE = /\b((?:19|20)\d{2})\b/g;
-const NUMERIC_ENTRY_RE = /^\[(\d{1,3})\]\s*(.*)$/;
+const NUMERIC_ENTRY_RE = /^(?:\[(\d{1,3})\]|(\d{1,3})[.)])\s+(.*)$/;
 const CITEKEY_ENTRY_RE = /^\[@([^\]]+)\]\s*(.*)$/;
 /* Uploaded files (.docx/.pdf) yield plain text where the heading has no
  * markdown marks — a bare "References" line must also split the section. */
@@ -555,20 +555,42 @@ function entryIds(entry) {
   return { doi, arxiv_id: arxivId, year, ykey };
 }
 
+function vpIsClassicVancouverEntry(raw) {
+  const t = String(raw || '').replace(/^\[(?:@)?[^\]]+\]\s*/, '').replace(/^\d{1,3}[.)]\s+/, '').trim();
+  return /^[A-Z][A-Za-z'’\-]+\s+(?:[A-Z]{1,4}|(?:[A-Z]\.?\s*){1,3})(?:,\s*[A-Z][A-Za-z'’\-]+\s+(?:[A-Z]{1,4}|(?:[A-Z]\.?\s*){1,3}))*\.?\s+\S/.test(t)
+    && (/\b(?:19|20)\d{2};\s*\d/.test(t) || /\bdoi:\s*10\./i.test(t));
+}
 function parseReferences(md) {
   md = normalizeWs(md);
   const refmap = { numeric: {}, citekey: {}, authoryear: {} };
-  for (const raw of splitEntries(splitRefSection(md))) {
+  let section = splitRefSection(md);
+  if (!section) {
+    /* Bare pasted classic-Vancouver lines with no References heading:
+     * only lines carrying the year;volume (or DOI) marker count, so
+     * ordinary prose never becomes a reference list. */
+    const bare = String(md || '').split('\n').map(x => x.trim())
+      .filter(x => vpIsReferenceLineStart(x) && vpIsClassicVancouverEntry(x));
+    if (bare.length) section = bare.join('\n');
+  }
+  const bareClassic = [];
+  for (const raw of splitEntries(section)) {
     const entry = Object.assign({ raw }, entryIds(raw));
     let m = NUMERIC_ENTRY_RE.exec(raw);
-    if (m) { refmap.numeric[m[1]] = entry; continue; }
+    if (m) { refmap.numeric[m[1] || m[2]] = entry; continue; }
     m = CITEKEY_ENTRY_RE.exec(raw);
     if (m) { refmap.citekey[m[1].trim()] = entry; continue; }
+    if (vpIsClassicVancouverEntry(raw)) bareClassic.push(entry);
     m = /^\s*([A-Z][A-Za-z'’\-]+)/.exec(raw);
     if (m && entry.ykey[0]) {
       const key = m[1].toLowerCase() + '|' + entry.ykey[0] + '|' + entry.ykey[1];
       (refmap.authoryear[key] = refmap.authoryear[key] || []).push(entry);
     }
+  }
+  /* An unnumbered classic-Vancouver list is ordered by position:
+   * [1] is the first entry. Only when no numbered entries exist, so a
+   * numbered list is never renumbered. */
+  if (!Object.keys(refmap.numeric).length) {
+    bareClassic.forEach((entry, i) => { refmap.numeric[String(i + 1)] = entry; });
   }
   return refmap;
 }
@@ -599,7 +621,7 @@ const BIB_MISS = { status: 'miss' };
 const BIB_LIMITED = { status: 'limited' };
 const BIB_UNAVAILABLE = { status: 'unavailable' };
 function bibQuery(entryRaw, max) {
-  return entryRaw.replace(/^\[(@?[^\]]+)\]\s*/, '').trim().slice(0, max || 300);
+  return entryRaw.replace(/^\[(@?[^\]]+)\]\s*/, '').replace(/^\d{1,3}[.)]\s+/, '').trim().slice(0, max || 300);
 }
 async function bibFetchJson(url, init) {
   let r;
@@ -763,7 +785,7 @@ function vpNormSurname(name) {
   if (!s) return '';
   if (s.includes(',')) s = s.split(',')[0];
   else {
-    const parts = s.split(/\s+/).filter(p => p && !/^[A-Za-z]\.?$/.test(p));
+    const parts = s.split(/\s+/).filter((p, i, a) => p && !/^[A-Za-z]\.?$/.test(p) && !(i > 0 && i === a.length - 1 && /^[A-Z]{2,4}$/.test(p)));
     if (!parts.length) return '';
     const i = parts.length - 1;
     const last = parts[i].replace(/[^A-Za-z'\-]/g, '');
@@ -793,9 +815,30 @@ function vpParseFullNameAuthors(text) {
     return (i > 0 && VP_SURNAME_PARTICLES[words[i - 1].toLowerCase()]) ? words[i - 1] + ' ' + last : last;
   }).filter(Boolean);
 }
+function vpParseVancouverAuthors(authorText) {
+  /* "Watson JD, Crick FHC." / "Smith J, Doe A." — every comma chunk
+   * must be surname + initials (compact or spaced). Returns
+   * "Surname INITIALS" so the display keeps both; surname-only
+   * comparison normalises the initials away. A trailing bare year
+   * ("Smith J. 2020.") is stripped before chunking. */
+  let text = String(authorText || '').replace(/\s+/g, ' ').trim()
+    .replace(/\bet\s+al\.?\s*$/i, '').replace(/[.;]+\s*$/, '')
+    .replace(/\s+(?:19|20)\d{2}[a-z]?\s*$/, '').replace(/[.;]+\s*$/, '').trim();
+  if (!text) return [];
+  const chunks = text.split(/\s*,\s*|\s+and\s+/i).map(x => x.trim()).filter(Boolean);
+  const out = [];
+  for (const chunk of chunks) {
+    const m = /^((?:(?:van|von|der|de|del|della|di|da|le|la|du|dos|ter|den)\s+)?[A-Z][A-Za-z'’\-]+)\s+([A-Z]{1,4}|(?:[A-Z]\.?\s*){1,3})$/.exec(chunk);
+    if (!m) return [];
+    out.push(m[1] + ' ' + m[2].replace(/[\s.]+/g, ''));
+  }
+  return out;
+}
 function vpParseCitedAuthors(authorText) {
   const text = String(authorText || '').replace(/\s+/g, ' ').trim();
   if (!text) return [];
+  const vancouver = vpParseVancouverAuthors(text);
+  if (vancouver.length) return vancouver;
   const re = /(\b(?:(?:van|von|der|de|del|della|di|da|le|la|du|dos|ter|den)\s+)?[A-Z][A-Za-z'’\-]+)\s*,\s*[A-Z](?:\.[-A-Z.]*)?/g;
   const hits = [];
   let m;
@@ -884,9 +927,28 @@ function vpCompareYear(citedYear, recordYear) {
   if (Math.abs(c - r) === 1) return { status: 'off-by-1', label: 'Year off by 1 (preprint vs published)' };
   return { status: 'mismatch', label: 'Year ✗ ' + c + ' vs ' + r };
 }
+function vpParseCitedVenue(text, title) {
+  /* Classic Vancouver: "Title. Nature. 1953;171(4356):737-738." —
+   * the venue is the segment between the title and the year;volume
+   * marker. Anchored on that marker so prose never yields a venue. */
+  const t = String(text || '');
+  let rest = t;
+  if (title) {
+    const idx = t.toLowerCase().indexOf(String(title).toLowerCase());
+    if (idx >= 0) rest = t.slice(idx + String(title).length);
+  }
+  rest = rest.replace(/^[\s.]+/, '');
+  let m = /^([A-Z][^.;]{0,80}?)\.\s+(?:19|20)\d{2}\s*;/.exec(rest)
+       || /^([A-Z][^;]{0,80}?)\s+(?:19|20)\d{2}\s*;/.exec(rest)
+       || /^([A-Z][^.;]{0,80}?)\.\s+(?:19|20)\d{2}\b/.exec(rest);
+  if (!m) return '';
+  const venue = m[1].replace(/\s+/g, ' ').trim();
+  if (!venue || venue.split(/\s+/).length > 8 || /\d/.test(venue)) return '';
+  return venue;
+}
 function vpParseReference(raw) {
-  const text = String(raw || '').replace(/^\[(@?[^\]]+)\]\s*/, '').replace(/\s+/g, ' ').trim();
-  if (!text) return { title: '', authors: [], year: null, raw: '', empty: true };
+  const text = String(raw || '').replace(/^\[(@?[^\]]+)\]\s*/, '').replace(/^\d{1,3}[.)]\s+/, '').replace(/\s+/g, ' ').trim();
+  if (!text) return { title: '', authors: [], venue: '', year: null, raw: '', empty: true };
   const titleGuess = text ? guessEntryTitle(text) : '';
   const title = titleGuess && vpTitleTokens(titleGuess).length >= 2 ? titleGuess : '';
   let authorText = text;
@@ -894,7 +956,7 @@ function vpParseReference(raw) {
     const idx = text.toLowerCase().indexOf(title.toLowerCase());
     if (idx >= 0) authorText = text.slice(0, idx);
   }
-  return { title, authors: vpParseCitedAuthors(authorText), year: vpCitedYear(text), raw: text, empty: false };
+  return { title, authors: vpParseCitedAuthors(authorText), venue: vpParseCitedVenue(text, title), year: vpCitedYear(text), raw: text, empty: false };
 }
 function vpCompareFields(cited, record) {
   const c = cited || { title: '', authors: [], year: null };
@@ -911,10 +973,11 @@ function vpCompareFields(cited, record) {
       line: [title.label, authors.label, year.label].join(' · '),
       detailsMismatch: false,
       overall: 'Found',
-      cited: { title: '', authors: [], year: '' },
+      cited: { title: '', authors: [], venue: '', year: '' },
       record: {
         title: String(r.title || ''),
         authors: vpAuthorList(r.authors),
+        venue: String(r.venue || ''),
         year: vpYearNum(r.year) == null ? '' : String(vpYearNum(r.year)),
       },
     };
@@ -933,11 +996,13 @@ function vpCompareFields(cited, record) {
     cited: {
       title: c.title || '',
       authors: (c.authors || []).slice(),
+      venue: c.venue || '',
       year: c.year == null || c.year === '' ? '' : String(c.year),
     },
     record: {
       title: String(r.title || ''),
       authors: vpAuthorList(r.authors),
+      venue: String(r.venue || ''),
       year: vpYearNum(r.year) == null ? '' : String(vpYearNum(r.year)),
     },
   };
@@ -2081,10 +2146,10 @@ async function groundDraft(text, opts, onStep) {
     const parsedRef = vpParseReference(vpReferenceText(p, refmap));
     let fieldcmp = null;
     if (res.exists) {
-      fieldcmp = vpCompareFields(parsedRef, { title: res.title, authors: res.authors, year: res.year });
+      fieldcmp = vpCompareFields(parsedRef, { title: res.title, authors: res.authors, venue: res.venue, year: res.year });
     } else if (res.titleRecord) {
       fieldcmp = vpCompareFields(parsedRef, {
-        title: res.titleRecord.title, authors: res.titleRecord.authors || [], year: res.titleRecord.year,
+        title: res.titleRecord.title, authors: res.titleRecord.authors || [], venue: res.titleRecord.venue || '', year: res.titleRecord.year,
       });
     }
     let base = 'UNVERIFIED', note = res.note;
@@ -2199,6 +2264,7 @@ async function groundDraft(text, opts, onStep) {
       cited_title: fieldcmp ? fieldcmp.cited.title : '',
       cited_authors: fieldcmp ? fieldcmp.cited.authors : [],
       cited_year: fieldcmp ? fieldcmp.cited.year : '',
+      cited_venue: fieldcmp ? fieldcmp.cited.venue : '',
     };
     done++;
     if (onStep) onStep(`Checking claim ${done}/${pairs.length}…`);
@@ -2376,7 +2442,7 @@ function vpBuildFieldRows(e) {
   }
   const rows = [
     title, authors,
-    { field: 'Venue', cited: 'Not recorded separately in this check', record: e.venue || 'Missing',
+    { field: 'Venue', cited: (fc && fc.cited.venue) || e.cited_venue || 'Not recorded separately in this check', record: e.venue || 'Missing',
       status: e.venue ? 'Not compared' : 'Missing in record' },
     year,
     { field: 'Identifier', cited: citedId || 'Not shown in the claim text', record: recordId || 'Missing', status: idStatus },
