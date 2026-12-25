@@ -3,6 +3,294 @@
     {
       "source": "Europe PMC",
       "kind": "paper",
+      "title_or_case_name": "Alkaline pH enables l-arginine-mediated solubilisation of crystallins' protein aggregates and improvement in &lt;i&gt;ex vivo&lt;/i&gt; human cataractous lens transparency.",
+      "identifier": "10.1515/hsz-2026-0191",
+      "url": "https://europepmc.org/article/MED/43238080",
+      "date": "2026-12-25",
+      "doi": "10.1515/hsz-2026-0191",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Deep learning for gait-based Parkinson's disease identification and severity assessment: a systematic review of data acquisition, representation construction, and model architectures.",
+      "identifier": "10.1515/bmt-2026-0693",
+      "url": "https://europepmc.org/article/MED/43237645",
+      "date": "2026-12-25",
+      "doi": "10.1515/bmt-2026-0693",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "EASIX in preeclampsia: severity, timing of onset, and perinatal outcomes.",
+      "identifier": "10.1515/jpm-2026-0533",
+      "url": "https://europepmc.org/article/MED/43237488",
+      "date": "2026-12-25",
+      "doi": "10.1515/jpm-2026-0533",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Ion-channel coupling of microglial inflammation and dopaminergic vulnerability in Parkinson's disease.",
+      "identifier": "10.1515/revneuro-2026-0202",
+      "url": "https://europepmc.org/article/MED/43237459",
+      "date": "2026-12-25",
+      "doi": "10.1515/revneuro-2026-0202",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Promoting Rehabilitation Services for Persons at Risk of Reduced Work Capacity: A Pragmatic Randomized Controlled Trial in Routine Care (AktiFAME).",
+      "identifier": "10.3238/arztebl.m2026.0177",
+      "url": "https://europepmc.org/article/MED/42865280",
+      "date": "2026-12-25",
+      "doi": "10.3238/arztebl.m2026.0177",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Incidence and Survival Trends in Cancer of Unknown Primary (CUP): An Analysis From the North Rhine-Westphalia Cancer Registry, 2007-2023.",
+      "identifier": "10.3238/arztebl.m2026.0176",
+      "url": "https://europepmc.org/article/MED/42845015",
+      "date": "2026-12-25",
+      "doi": "10.3238/arztebl.m2026.0176",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Classifying transversal non-Clifford gates on quantum LDPC codes via cohomology operation and topology: generating the full diagonal Clifford hierarchies",
+      "identifier": "2612.41411",
+      "url": "https://arxiv.org/abs/2612.41411",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "GeoPlan: Geometric Foundation Model as a Planner",
+      "identifier": "2612.41410",
+      "url": "https://arxiv.org/abs/2612.41410",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+      "identifier": "2612.41409",
+      "url": "https://arxiv.org/abs/2612.41409",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
+      "identifier": "2612.41408",
+      "url": "https://arxiv.org/abs/2612.41408",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "The section conjecture over function fields of powers of curves",
+      "identifier": "2612.41407",
+      "url": "https://arxiv.org/abs/2612.41407",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+      "identifier": "2612.41406",
+      "url": "https://arxiv.org/abs/2612.41406",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Discriminative Flow Matching: A Teacher-Guided Feature Regularize",
+      "identifier": "2612.41405",
+      "url": "https://arxiv.org/abs/2612.41405",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Distance based feature selection for microRNA-cancer classification",
+      "identifier": "2612.41404",
+      "url": "https://arxiv.org/abs/2612.41404",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Multivariable Post-Training Robustness Inheritance Certification for Neural Network Controllers",
+      "identifier": "2612.41403",
+      "url": "https://arxiv.org/abs/2612.41403",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "A Gaussian Hierarchy of Lie Bracket Fluctuations",
+      "identifier": "2612.41402",
+      "url": "https://arxiv.org/abs/2612.41402",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Undecidability of word equations with length constraints via a ternary Euclidean algorithm",
+      "identifier": "2612.41401",
+      "url": "https://arxiv.org/abs/2612.41401",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Improved Analysis of Stein Variational Gradient Descent",
+      "identifier": "2612.41400",
+      "url": "https://arxiv.org/abs/2612.41400",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "The mean-field limit of the log Sobolev constant",
+      "identifier": "2612.41399",
+      "url": "https://arxiv.org/abs/2612.41399",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Possibilities and Actuality",
+      "identifier": "2612.41398",
+      "url": "https://arxiv.org/abs/2612.41398",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+      "identifier": "2612.41397",
+      "url": "https://arxiv.org/abs/2612.41397",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "New scattered pentanomials, quadrinomials, trinomials and maximum $h$-scattered subspaces",
+      "identifier": "2612.41396",
+      "url": "https://arxiv.org/abs/2612.41396",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Kleshchev--Martin conjecture for cyclotomic KLR algebras of affine type A",
+      "identifier": "2612.41395",
+      "url": "https://arxiv.org/abs/2612.41395",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Every Sign Counts: Human-in-the-Loop Mining for Sign Spotting in News Videos",
+      "identifier": "2612.41394",
+      "url": "https://arxiv.org/abs/2612.41394",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Twisted endoscopy for triality and adjoint lifting from $\\mathrm{GL}_3$",
+      "identifier": "2612.41393",
+      "url": "https://arxiv.org/abs/2612.41393",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Waterproof River: An AI Tutor for Waterproof",
+      "identifier": "2612.41392",
+      "url": "https://arxiv.org/abs/2612.41392",
+      "date": "2026-12-24",
+      "doi": "10.4204/EPTCS.460.7",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "CoreCalc: A Core Sequent Calculus Tool",
+      "identifier": "2612.41391",
+      "url": "https://arxiv.org/abs/2612.41391",
+      "date": "2026-12-24",
+      "doi": "10.4204/EPTCS.460.6",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "A criterion for the concentration of zeros of orthogonal polynomials on the unit circle, and random Verblunsky coefficients",
+      "identifier": "2612.41390",
+      "url": "https://arxiv.org/abs/2612.41390",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Analytic Full-Shape Primordial Bispectrum from Fermion Loop at Finite Chemical Potential",
+      "identifier": "2612.41389",
+      "url": "https://arxiv.org/abs/2612.41389",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "MiniHOL: A Minimal Object Logic for Teaching Practical Formalisation Work in Isabelle/HOL",
+      "identifier": "2612.41388",
+      "url": "https://arxiv.org/abs/2612.41388",
+      "date": "2026-12-24",
+      "doi": "10.4204/EPTCS.460.5",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "A Note on Approximate Bayesian Computation for Bayesian Nonparametric Multiple Hypothesis Testing",
+      "identifier": "2612.41387",
+      "url": "https://arxiv.org/abs/2612.41387",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T04:39:54Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
       "title_or_case_name": "Veno-venous extracorporeal membrane oxygenation and impact on hemodynamics",
       "identifier": "europepmc:PMC13897102",
       "url": "https://europepmc.org/article/PMC/PMC13897102",
@@ -14863,66 +15151,6 @@
       "first_seen": "2026-10-31T04:29:18Z"
     },
     {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Epitope-guided optimization improves the protective efficacy of NA-based mRNA vaccines against seasonal influenza A(H3N2) virus.",
-      "identifier": "10.71150/jm.2609004",
-      "url": "https://europepmc.org/article/MED/42958806",
-      "date": "2026-10-31",
-      "doi": "10.71150/jm.2609004",
-      "first_seen": "2026-10-31T04:29:18Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Epidemiology and spillover risk of SFTSV in animals across East Asia.",
-      "identifier": "10.71150/jm.2608006",
-      "url": "https://europepmc.org/article/MED/42958805",
-      "date": "2026-10-31",
-      "doi": "10.71150/jm.2608006",
-      "first_seen": "2026-10-31T04:29:18Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "cAMP receptor proteins in mycobacteria.",
-      "identifier": "10.71150/jm.2607013",
-      "url": "https://europepmc.org/article/MED/42958804",
-      "date": "2026-10-31",
-      "doi": "10.71150/jm.2607013",
-      "first_seen": "2026-10-31T04:29:18Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Shimia rhodophyticola sp. nov., Neomarinovum algicola gen. nov., sp. nov., and Phycorhabdus gracilariae gen. nov., sp. nov., isolated from marine algae, and the taxonomic revision of nineteen taxa within the family Roseobacteraceae.",
-      "identifier": "10.71150/jm.2607010",
-      "url": "https://europepmc.org/article/MED/42958803",
-      "date": "2026-10-31",
-      "doi": "10.71150/jm.2607010",
-      "first_seen": "2026-10-31T04:29:18Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Description of two novel species, Flavobacterium suaedicola sp. nov. and Flavobacterium wonjuense sp. nov.",
-      "identifier": "10.71150/jm.2607006",
-      "url": "https://europepmc.org/article/MED/42958802",
-      "date": "2026-10-31",
-      "doi": "10.71150/jm.2607006",
-      "first_seen": "2026-10-31T04:29:18Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Contribution of ferrous iron transporter FeoB to iron utilization, membrane stability and biofilm formation in Aeromonas hydrophila.",
-      "identifier": "10.71150/jm.2605004",
-      "url": "https://europepmc.org/article/MED/42958801",
-      "date": "2026-10-31",
-      "doi": "10.71150/jm.2605004",
-      "first_seen": "2026-10-31T04:29:18Z"
-    },
-    {
       "source": "Ninth Circuit",
       "kind": "legal",
       "title_or_case_name": "NINTH INNING INC., ET AL. V. NATIONAL FOOTBALL LEAGUE, INC, ET AL.",
@@ -15969,7 +16197,7 @@
     }
   ],
   "meta": {
-    "last_poll": "2026-12-24T22:29:09Z",
+    "last_poll": "2026-12-25T04:39:54Z",
     "sources": [
       {
         "name": "Ninth Circuit",
