@@ -1,6 +1,231 @@
 {
   "items": [
     {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+      "identifier": "2612.41457",
+      "url": "https://arxiv.org/abs/2612.41457",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "identifier": "2612.41456",
+      "url": "https://arxiv.org/abs/2612.41456",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+      "identifier": "2612.41455",
+      "url": "https://arxiv.org/abs/2612.41455",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "identifier": "2612.41454",
+      "url": "https://arxiv.org/abs/2612.41454",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Spherical reduction of five-dimensional torsionless Chern-Simons gravity: eternal and evaporating BTZ black holes",
+      "identifier": "2612.41452",
+      "url": "https://arxiv.org/abs/2612.41452",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "StreamFork: Ultra-Fast Parallel Streaming Video Reasoning",
+      "identifier": "2612.41453",
+      "url": "https://arxiv.org/abs/2612.41453",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Higher rank polar MSW indices on compact Calabi--Yau threefolds through worldsheet construction",
+      "identifier": "2612.41451",
+      "url": "https://arxiv.org/abs/2612.41451",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "identifier": "2612.41450",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "RGBX-SR: RGB-Guided Intrinsic Super-Resolution",
+      "identifier": "2612.41449",
+      "url": "https://arxiv.org/abs/2612.41449",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Motion World Models for Robot Control",
+      "identifier": "2612.41448",
+      "url": "https://arxiv.org/abs/2612.41448",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Strongly Language-Centric Causal World Models",
+      "identifier": "2612.41447",
+      "url": "https://arxiv.org/abs/2612.41447",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Calabi's Conjectures for Hypersurfaces",
+      "identifier": "2612.41446",
+      "url": "https://arxiv.org/abs/2612.41446",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Theory and applications of Hardy-space resultants",
+      "identifier": "2612.41445",
+      "url": "https://arxiv.org/abs/2612.41445",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Nonlinearity-induced active cooling",
+      "identifier": "2612.41444",
+      "url": "https://arxiv.org/abs/2612.41444",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+      "identifier": "2612.41443",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Anti-symplectic involutions, traceless $SU(2)$ character varieties of punctured surfaces, and instanton homology of webs",
+      "identifier": "2612.41442",
+      "url": "https://arxiv.org/abs/2612.41442",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+      "identifier": "2612.41441",
+      "url": "https://arxiv.org/abs/2612.41441",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Near-Minimum Cuts and Minimum Cuts in Weighted Graphs: Structure and Deterministic Linear-Time Algorithms",
+      "identifier": "2612.41440",
+      "url": "https://arxiv.org/abs/2612.41440",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots",
+      "identifier": "2612.41439",
+      "url": "https://arxiv.org/abs/2612.41439",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Quantum optics with native excitations of a quantum magnet",
+      "identifier": "2612.41438",
+      "url": "https://arxiv.org/abs/2612.41438",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "identifier": "2612.41437",
+      "url": "https://arxiv.org/abs/2612.41437",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Sharp nodal length for bounded real potentials on surfaces",
+      "identifier": "2612.41436",
+      "url": "https://arxiv.org/abs/2612.41436",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+      "identifier": "2612.41435",
+      "url": "https://arxiv.org/abs/2612.41435",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies",
+      "identifier": "2612.41434",
+      "url": "https://arxiv.org/abs/2612.41434",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Volume conjecture for the Turaev-Viro invariants of certain nonorientable \\(3\\)-manifolds",
+      "identifier": "2612.41433",
+      "url": "https://arxiv.org/abs/2612.41433",
+      "date": "2026-12-24",
+      "first_seen": "2026-12-25T13:03:21Z"
+    },
+    {
       "source": "Europe PMC",
       "kind": "paper",
       "title_or_case_name": "Alkaline pH enables l-arginine-mediated solubilisation of crystallins' protein aggregates and improvement in &lt;i&gt;ex vivo&lt;/i&gt; human cataractous lens transparency.",
@@ -16197,7 +16422,7 @@
     }
   ],
   "meta": {
-    "last_poll": "2026-12-25T04:39:54Z",
+    "last_poll": "2026-12-25T13:03:21Z",
     "sources": [
       {
         "name": "Ninth Circuit",
