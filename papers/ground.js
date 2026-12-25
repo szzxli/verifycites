@@ -393,6 +393,14 @@ function vpIsReferenceLineStart(line) {
    * initial(s), then a bare year. Without this the line reads as prose,
    * no field comparison runs, and a wrong title/year passes as Matched. */
   if (/^[A-Z][A-Za-z'’\-]+\s+(?:[A-Z]\.?\s*){1,3}(?:,\s*[A-Z][A-Za-z'’\-]+\s+(?:[A-Z]\.?\s*){1,3})*\.?\s+(?:19|20)\d{2}[a-z]?\b/.test(s)) return true;
+  /* Classic Vancouver: "Smith J, Doe A. Title. Nature. 2020;585:100-110."
+   * — year after the journal, not after the authors. Require the
+   * author block to end in a period plus a "year;volume" or DOI marker
+   * later in the line, so ordinary prose stays prose. Without this,
+   * consecutive classic-Vancouver entries glue into one and every
+   * entry after the first is silently dropped. */
+  if (/^[A-Z][A-Za-z'’\-]+\s+(?:[A-Z]\.?\s*){1,3}(?:,\s*[A-Z][A-Za-z'’\-]+\s+(?:[A-Z]\.?\s*){1,3})*\.\s+\S/.test(s)
+      && (/\b(?:19|20)\d{2};\s*\d/.test(s) || /\bdoi:\s*10\./i.test(s))) return true;
   return false;
 }
 function vpSplitProseSentences(text) {
