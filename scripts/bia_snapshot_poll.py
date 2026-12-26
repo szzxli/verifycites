@@ -155,8 +155,10 @@ EXPECTED_IDS = {
     "30": None,
 }
 
+# Name may carry an ", et al." suffix (e.g. "S-D-F-, et al., 30 I&N
+# Dec. 353 (BIA 2026)", first seen 2026-12-26); keep it in the name.
 CITATION_RE = re.compile(
-    r"([A-Z0-9][A-Z0-9\-\.\s&]*?),\s*(\d+)\s+I&N Dec\.\s*(\d+)\s*"
+    r"([A-Z0-9][A-Z0-9\-\.\s&]*?(?:,\s*et al\.)?)\s*,\s*(\d+)\s+I&N Dec\.\s*(\d+)\s*"
     r"\((BIA|A\.G\.)\s*(\d{4})\)"
 )
 ID_TEXT_RE = re.compile(r"ID\s*(\d+)")
@@ -473,12 +475,22 @@ def build_entry(entry, pdf_bytes, now):
     }, (flat if status == "ok" else "")
 
 
-def run_probe(fetcher, limit):
+def run_probe(fetcher, limit, data_dir="data"):
     now = utcnow_iso()
     index_html = fetcher.get(INDEX_URL).decode("utf-8", errors="replace")
     volumes = parse_volume_links(index_html)
     if not volumes:
-        raise RuntimeError("no volume links found on the EOIR index page")
+        # Same index-page outage as poll mode (2026-12-26): fall back
+        # to the highest volume in the existing index, if any.
+        existing = load_json(os.path.join(data_dir, "bia-index.json"), None)
+        known = [e.get("volume") for e in (existing or {}).get("entries", [])
+                 if isinstance(e, dict) and str(e.get("volume", "")).isdigit()]
+        if not known:
+            raise RuntimeError("no volume links found on the EOIR index page")
+        volumes = [max(known, key=int)]
+        print("WARNING: EOIR index page listed no volume links; "
+              "probing highest indexed volume %s" % volumes[-1],
+              file=sys.stderr)
     current = volumes[-1]
     vol_html = fetcher.get(BASE + "/eoir/volume-" + current).decode("utf-8", errors="replace")
     entries, gaps = parse_volume_entries(vol_html, page_volume=int(current))
@@ -519,12 +531,51 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
         for e in existing_index.get("entries", []):
             if isinstance(e, dict) and e.get("pdf_url"):
                 old_entries[e["pdf_url"]] = e
+    run_notes = []
+    prefetched = {}
     if mode == "poll":
         index_html = fetcher.get(INDEX_URL).decode("utf-8", errors="replace")
         volumes = parse_volume_links(index_html)
-        if not volumes:
-            raise RuntimeError("no volume links found on the EOIR index page")
-        todo_vols = [volumes[-1]]
+        if volumes:
+            todo_vols = [volumes[-1]]
+        else:
+            # 2026-12-26: the EOIR index page stopped listing volume
+            # links (body empty) while volume pages stayed intact.
+            # Fall back to the highest volume already in the index
+            # instead of failing the daily poll, and probe the next
+            # volume so a rollover is not missed while the index is
+            # broken. The fallback is recorded in the manifest gaps.
+            known = [e.get("volume") for e in old_entries.values()
+                     if str(e.get("volume", "")).isdigit()]
+            if not known:
+                raise RuntimeError(
+                    "no volume links found on the EOIR index page and "
+                    "no existing index volume to fall back to")
+            current = max(known, key=int)
+            todo_vols = [current]
+            run_notes.append(
+                "EOIR index page listed no volume links; fell back to "
+                "highest indexed volume %s" % current)
+            print("WARNING: %s" % run_notes[-1], file=sys.stderr)
+            nxt = "%02d" % (int(current) + 1)
+            try:
+                nxt_html = fetcher.get(
+                    BASE + "/eoir/volume-" + nxt).decode(
+                        "utf-8", errors="replace")
+                nxt_entries, _nxt_gaps = parse_volume_entries(
+                    nxt_html, page_volume=int(nxt))
+                if nxt_entries:
+                    todo_vols.append(nxt)
+                    prefetched[nxt] = nxt_html
+                    run_notes.append(
+                        "next volume %s already has %d paired entries; "
+                        "included" % (nxt, len(nxt_entries)))
+            except BlockedError:
+                raise
+            except Exception as exc:  # noqa: BLE001 - recorded, poll continues
+                run_notes.append(
+                    "next-volume %s probe failed (%s); not included"
+                    % (nxt, str(exc)[:200]))
     else:
         todo_vols = parse_volume_group(volume_group)
 
@@ -533,7 +584,8 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
     per_volume = {}
     search_updates = {}
     for vol in todo_vols:
-        vol_html = fetcher.get(BASE + "/eoir/volume-" + vol).decode("utf-8", errors="replace")
+        vol_html = prefetched.get(vol) or fetcher.get(
+            BASE + "/eoir/volume-" + vol).decode("utf-8", errors="replace")
         page_entries_all, page_gaps = parse_volume_entries(
             vol_html, page_volume=int(vol))
         page_entries = page_entries_all
@@ -609,7 +661,7 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
         "gaps": [
             "volumes 01-07 not enumerable from volume pages "
             "(cumulative-index PDFs): phase 2, not in this run",
-        ],
+        ] + run_notes,
         "error": None,
     }
     index_payload = {
@@ -643,7 +695,7 @@ def main(argv=None):
     fetcher = Fetcher(insecure=args.insecure)
     try:
         if args.mode == "probe":
-            return run_probe(fetcher, args.limit)
+            return run_probe(fetcher, args.limit, args.data_dir)
         return run_backfill_or_poll(fetcher, args.data_dir, args.mode,
                                     args.volume_group, utcnow_iso())
     except BlockedError as exc:
