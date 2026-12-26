@@ -1,19 +1,19 @@
 {
   "status": "complete",
   "mode": "poll",
-  "updated_utc": "2026-12-25T20:51:21Z",
-  "last_success_utc": "2026-12-25T20:51:21Z",
+  "updated_utc": "2026-12-26T20:39:08Z",
+  "last_success_utc": "2026-12-26T20:39:08Z",
   "volumes": {
     "30": {
-      "found_on_page": 49,
-      "pairing_gaps": 13,
+      "found_on_page": 50,
+      "pairing_gaps": 12,
       "pairing_gap_sample": [
-        "no citation before PDF link: https://www.justice.gov/eoir/media/1478466/dl?inline",
         "no citation before PDF link: https://www.justice.gov/eoir/media/1462221/dl?inline",
-        "citation without a following PDF link: Matter of H-L-S-A- (28 I&N Dec. 228)"
+        "citation without a following PDF link: Matter of H-L-S-A- (28 I&N Dec. 228)",
+        "citation without a following PDF link: Matter of D-K- (25 I&N Dec. 761)"
       ],
       "expected_count": null,
-      "new_downloaded": 0,
+      "new_downloaded": 1,
       "failed": 0,
       "missing_ids": [],
       "extraction_short": 0
@@ -21,7 +21,9 @@
   },
   "failed": [],
   "gaps": [
-    "volumes 01-07 not enumerable from volume pages (cumulative-index PDFs): phase 2, not in this run"
+    "volumes 01-07 not enumerable from volume pages (cumulative-index PDFs): phase 2, not in this run",
+    "EOIR index page listed no volume links; fell back to highest indexed volume 30",
+    "next-volume 31 probe failed (fetch failed after 3 attempts: HTTP Error 404: Not Found); not included"
   ],
   "error": null
 }
