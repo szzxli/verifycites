@@ -16447,7 +16447,7 @@
     }
   ],
   "meta": {
-    "last_poll": "2026-12-26T04:37:19Z",
+    "last_poll": "2026-12-26T12:26:46Z",
     "sources": [
       {
         "name": "Ninth Circuit",
@@ -16463,9 +16463,9 @@
       },
       {
         "name": "arXiv",
-        "status": "error",
-        "items": 0,
-        "last_error": "fetch failed after 3 attempts: HTTP Error 429: Too Many Requests"
+        "status": "ok",
+        "items": 25,
+        "last_error": null
       },
       {
         "name": "Europe PMC",
