@@ -82,7 +82,10 @@ class CompactJsonTests(unittest.TestCase):
         vol = json.load(open(os.path.join(root, "bia-search", "vol30.json"), encoding="utf-8"))
         for e in idx["entries"]:
             self.assertEqual(e["name_key"], name_key(e["name"]))
-            self.assertIn(e["id"], vol["terms"][e["name_key"]])
+            # Short extractions are excluded from the inverted index
+            # by design (recorded as gaps, not silently indexed).
+            if e.get("extraction_status") == "ok":
+                self.assertIn(e["id"], vol["terms"][e["name_key"]])
 
 
 if __name__ == "__main__":

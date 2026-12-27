@@ -129,6 +129,18 @@ EXPECTED_COUNTS = {
     "20": 142, "21": 98, "22": 100, "23": 100, "24": 102, "25": 123,
     "26": 121, "27": 98, "28": 100, "29": 155, "30": None,
 }
+# Auto-backfill plan for poll mode (2026-12-27): the connector cannot
+# write workflow files, so the daily scheduled poll also backfills
+# the next incomplete chunk of volumes 08-29, newest first. Chunks
+# are sized so poll + chunk finishes inside the 6-hour Actions cap
+# at 10s/request (chunk sizes ~1139/1683/480 PDFs). Once every
+# volume 08-29 matches its expected count, poll is poll-only again.
+BACKFILL_PLAN = [
+    ["26", "27", "28", "29", "20", "21", "22", "23", "24", "25"],
+    ["14", "15", "16", "17", "18", "19", "11", "12", "13"],
+    ["08", "09", "10"],
+]
+
 EXPECTED_IDS = {
     "08": set(range(939, 1088)),
     "09": set(range(1088, 1230)),
@@ -576,6 +588,23 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
                 run_notes.append(
                     "next-volume %s probe failed (%s); not included"
                     % (nxt, str(exc)[:200]))
+        # Auto-backfill: append the first plan chunk that still has a
+        # volume below its expected count in the existing index.
+        counts = {}
+        for e in old_entries.values():
+            if e.get("volume"):
+                counts[e["volume"]] = counts.get(e["volume"], 0) + 1
+        for chunk in BACKFILL_PLAN:
+            incomplete = [v for v in chunk
+                          if counts.get(v, 0) < (EXPECTED_COUNTS.get(v) or 0)]
+            if incomplete:
+                todo_vols.extend(v for v in chunk if v not in todo_vols)
+                run_notes.append(
+                    "auto-backfill chunk %s appended to poll "
+                    "(incomplete volumes: %s)"
+                    % (",".join(chunk), ",".join(incomplete)))
+                print("auto-backfill: %s" % run_notes[-1])
+                break
     else:
         todo_vols = parse_volume_group(volume_group)
 
@@ -685,8 +714,18 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
     }
     write_json(index_path, index_payload, compact=True)
     for vol, terms in search_updates.items():
-        write_json(os.path.join(search_dir, "vol%s.json" % vol),
-                   {"volume": vol, "updated_utc": now, "terms": terms},
+        # Merge with any existing per-volume index: a poll-mode
+        # backfill retry downloads only missing decisions, and its
+        # terms must not erase terms indexed by an earlier run.
+        path = os.path.join(search_dir, "vol%s.json" % vol)
+        existing = load_json(path, {}) or {}
+        merged_terms = dict(existing.get("terms") or {})
+        for term, ids in terms.items():
+            merged_terms[term] = sorted(
+                set(merged_terms.get(term, [])) | set(ids),
+                key=lambda x: (isinstance(x, str), x))
+        write_json(path,
+                   {"volume": vol, "updated_utc": now, "terms": merged_terms},
                    compact=True)
     write_json(manifest_path, manifest)
     print("done: mode=%s volumes=%s total_entries=%d new=%d failed=%d status=%s"
