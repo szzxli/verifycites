@@ -4,18 +4,25 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
-const { BIA_ZERO_RESULTS, BIA_RESULT_NOTE, BIA_SCOPE_NOTE, BIA_VOLUMES, biaTokenize, biaHref, biaSearch } = require("../bia.js");
+const { BIA_ZERO_RESULTS, BIA_RESULT_NOTE, BIA_SCOPE_NOTE, BIA_VOLUMES, biaScopeNote, biaTokenize, biaHref, biaSearch } = require("../bia.js");
 
 assert.strictEqual(BIA_RESULT_NOTE, "Keyword matching only. This shows that the decision exists, its citation, and the official link. It does not say whether the decision is still good law. Not legal advice.");
 assert.ok(BIA_SCOPE_NOTE.includes("BIA precedent decisions only"));
-assert.ok(BIA_SCOPE_NOTE.includes("volume 30 only"));
+assert.ok(BIA_SCOPE_NOTE.includes("volumes 08\u201330"));
 assert.ok(BIA_SCOPE_NOTE.includes("01\u201307"));
-assert.deepStrictEqual(BIA_VOLUMES, ["30"]);
+assert.strictEqual(BIA_VOLUMES.length, 23);
+assert.strictEqual(BIA_VOLUMES[0], "08");
+assert.strictEqual(BIA_VOLUMES[BIA_VOLUMES.length - 1], "30");
+// Dynamic scope: count/range from the snapshot, honest during backfill.
+assert.ok(biaScopeNote(50, ["30"]).includes("50 decisions indexed across volume 30 (backfill"));
+assert.ok(biaScopeNote(3352, BIA_VOLUMES).includes("3352 decisions indexed across volumes 08\u201330."));
+assert.ok(!biaScopeNote(3352, BIA_VOLUMES).includes("backfill"));
 
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const sec = html.slice(html.indexOf('id="bia-search"'), html.indexOf("</section>", html.indexOf('id="bia-search"')));
-assert.ok(sec.includes("Volumes 01&#8211;07 are a known gap"), "page states the 01-07 gap");
-assert.ok(sec.includes("Currently volume 30 only"), "page states volume 30 scope");
+assert.ok(sec.includes("Volumes 01–07 are a known gap"), "page states the 01-07 gap");
+assert.ok(sec.includes("volumes 08–30"), "page states volumes 08-30 scope");
+assert.ok(!sec.includes("33 BIA"), "no stale hardcoded count");
 assert.ok(!/data-i18n/.test(sec), "BIA block is English only, not passed through i18n");
 assert.ok(html.indexOf('<script src="bia.js"></script>') > 0, "bia.js loaded");
 assert.ok(!/%|success rate|win rate|pro se|good law\b(?! )/i.test(sec.replace(/still good law/g, "")), "no rates, no pro se targeting");
@@ -73,7 +80,18 @@ for (const q of ["K-Y-V-R", "K-Y-V-R-", "kyvr", "Matter of K-Y-V-R-"]) {
   const ids = biaSearch(realIndex, [realVol], q).results.map((e) => e.id);
   assert.ok(ids.includes(4268), "query finds K-Y-V-R-: " + q);
 }
-assert.ok(BIA_ZERO_RESULTS.includes("Only volume 30 is indexed."));
+assert.ok(!BIA_ZERO_RESULTS.includes("volume 30"), "zero-result text has no stale scope");
+// Cross-volume search: hits from two volume indexes merge, AND still applies.
+const xIndex = { entries: [
+  { id: 939, volume: "08" }, { id: 4085, volume: "29" }, { id: 4240, volume: "30" },
+] };
+const xVols = [
+  { volume: "08", terms: { asylum: [939] } },
+  { volume: "29", terms: { asylum: [4085], particular: [4085] } },
+  { volume: "30", terms: { asylum: [4240] } },
+];
+assert.deepStrictEqual(biaSearch(xIndex, xVols, "asylum").results.map((e) => e.id), [4240, 4085, 939]);
+assert.deepStrictEqual(biaSearch(xIndex, xVols, "asylum particular").results.map((e) => e.id), [4085]);
 assert.ok(src.includes("BIA_ZERO_RESULTS + "), "zero-result status uses the scope reminder");
 assert.ok(/<nav class="primary-nav"[\s\S]*?<a href="#bia-search" data-copy="navBia">BIA precedent search<\/a>[\s\S]*?<\/nav>/.test(html), "sub-nav links to #bia-search");
 

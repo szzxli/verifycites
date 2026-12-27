@@ -651,12 +651,24 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
         merged[built["pdf_url"]] = built
     all_entries = sorted(merged.values(),
                          key=lambda e: (e.get("volume", ""), e.get("id") or 0))
+    # Merge with the previous manifest so a one-group backfill (or a
+    # daily poll of the current volume) never erases the recorded
+    # coverage of volumes it did not touch. total_entries and
+    # volumes_indexed are recomputed from the merged index itself, so
+    # the page scope line can show a count that is always true.
+    old_manifest = load_json(manifest_path, {}) or {}
+    merged_volumes = dict(old_manifest.get("volumes") or {})
+    merged_volumes.update(per_volume)
+    volumes_indexed = sorted({e.get("volume") for e in all_entries
+                              if e.get("volume")})
     manifest = {
         "status": "complete" if not failed else "partial",
         "mode": mode,
         "updated_utc": now,
         "last_success_utc": now,
-        "volumes": per_volume,
+        "total_entries": len(all_entries),
+        "volumes_indexed": volumes_indexed,
+        "volumes": merged_volumes,
         "failed": failed,
         "gaps": [
             "volumes 01-07 not enumerable from volume pages "
