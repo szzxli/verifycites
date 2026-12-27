@@ -1,17 +1,19 @@
 /* BIA precedent search. Reads same-origin
    ../data/bia-index.json (metadata only) and
    ../data/bia-search/volNN.json (term -> decision IDs) for volumes
-   01-30, plus ../data/bia-legacy.json (index-level entries for
-   volumes 01-07 from the EOIR cumulative index, OCR-derived), and only
-   when the user runs a search. The query never leaves this browser:
-   matching happens here, nothing is stored, and the usage event
-   carries only its fixed name. This file does not call justice.gov or
-   any other third party; result links point to the official PDFs.
+   01-30, plus ../data/bia-legacy.json (volumes 01-07 full-text
+   entries segmented from the public-domain bound volumes via the
+   HathiTrust Extracted Features API, topics merged from the EOIR
+   cumulative index), and only when the user runs a search. The query
+   never leaves this browser: matching happens here, nothing is
+   stored, and the usage event carries only its fixed name. This file
+   does not call justice.gov or any other third party; result links
+   point to the official PDFs (08-30) or the HathiTrust scan (01-07).
    The note and scope text are English only and are never passed
    through the language switcher, like the news note. */
 var BIA_RESULT_NOTE = "Keyword matching only. This shows that the decision exists, its citation, and the official link. It does not say whether the decision is still good law. Not legal advice.";
-var BIA_SCOPE_NOTE = "Scope: BIA precedent decisions only \u2014 volumes 08\u201330 full-text keyword index (backfill in progress; the exact indexed count is shown with the results), plus volumes 01\u201307 at index level only (topic entries from the EOIR cumulative index; no case names, no decision PDFs). Circuit decisions are not included in this search.";
-var BIA_LEGACY_NOTE = "Index-level entry from the EOIR cumulative index (volumes 1\u201315), OCR-derived: topic and citation only, no case name and no decision PDF. Verify the citation in the official index before relying on it.";
+var BIA_SCOPE_NOTE = "Scope: BIA precedent decisions only \u2014 volumes 08\u201330 full-text keyword index from EOIR decision PDFs (backfill in progress; the exact indexed count is shown with the results), plus volumes 01\u201307 full-text keyword index from the public-domain bound volumes via HathiTrust (segmented by decision; no case names). Circuit decisions are not included in this search.";
+var BIA_LEGACY_NOTE = "Bound-volume decision (volumes 01\u201307): full-text keyword index from the public-domain scan via HathiTrust, segmented by decision; no case name. Segmentation is heuristic \u2014 verify the citation and text in the scan before relying on it.";
 var BIA_VOLUMES = ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30"];
 var BIA_ZERO_RESULTS = "No decision in the snapshot contains every keyword.";
 
@@ -27,7 +29,7 @@ function biaScopeNote(total, volumesPresent, legacyTotal) {
     : "volumes " + modern[0] + "\u2013" + modern[modern.length - 1];
   return "Scope: BIA precedent decisions only \u2014 " + total + " decisions indexed across " + range +
     (complete ? "" : " (backfill toward volumes 08\u201330 in progress)") +
-    (legacyTotal ? ", plus " + legacyTotal + " index-level citations in volumes 01\u201307 (topic entries only, no case names or PDFs)" : ", plus volumes 01\u201307 at index level only (topic entries only, no case names or PDFs)") +
+    (legacyTotal ? ", plus " + legacyTotal + " bound-volume decisions in volumes 01\u201307 (full-text keyword index via HathiTrust, no case names)" : ", plus volumes 01\u201307 full-text from the bound volumes via HathiTrust (no case names)") +
     ". Circuit decisions are not included in this search.";
 }
 function biaRenderScope(total, volumesPresent, legacyTotal) {
@@ -41,6 +43,7 @@ var BIA_STOPWORDS = ("the and of to in a an is are was were be been being for wi
   "will would can could should may might must shall upon which who whom whose when where under over after before between through during " +
   "also than then them they their his her its our your all any each per via into out").split(" ");
 var BIA_OFFICIAL_PREFIX = "https://www.justice.gov/eoir/";
+var BIA_SCAN_PREFIX = "https://babel.hathitrust.org/cgi/pt?id=";
 
 /* Same tokenizer as scripts/bia_snapshot_poll.py tokenize(): a run of
    single letters joined by hyphens (initials case names such as
@@ -65,7 +68,9 @@ function biaTokenize(text) {
 }
 
 function biaHref(url) {
-  return typeof url === "string" && url.indexOf(BIA_OFFICIAL_PREFIX) === 0 ? url : "";
+  return typeof url === "string" &&
+    (url.indexOf(BIA_OFFICIAL_PREFIX) === 0 ||
+     url.indexOf(BIA_SCAN_PREFIX) === 0) ? url : "";
 }
 
 /* Pure: every query term must appear in a decision's indexed text. */
@@ -88,6 +93,9 @@ function biaSearch(index, volumes, query) {
   });
   var results = (hits || []).map(function (k) { return byKey[k]; }).filter(Boolean);
   results.sort(function (a, b) {
+    var va = parseInt(a.volume, 10) || 0;
+    var vb = parseInt(b.volume, 10) || 0;
+    if (vb !== va) return vb - va;
     var ka = typeof a.id === "number" ? a.id : -1;
     var kb = typeof b.id === "number" ? b.id : -1;
     if (kb !== ka) return kb - ka;
@@ -141,16 +149,16 @@ function renderBiaResults(view, updated) {
     var head = document.createElement("p");
     head.className = "bia-result-head";
     var href = biaHref(e.pdf_url);
-    var isLegacy = e.depth === "index-only";
+    var isLegacy = e.depth === "full-text" || e.depth === "index-only";
     var label = isLegacy
-      ? (e.citation || "") + " \u2014 cumulative-index entry (volumes 01\u201307)"
+      ? (e.citation || "") + " \u2014 bound-volume decision (volumes 01\u201307)"
       : (e.display_name || "") + ", " + (e.citation || "") + " (" + (e.body === "AG" ? "A.G." : "BIA") + " " + (e.year || "") + ")";
     if (href) {
       var a = document.createElement("a");
       a.href = href;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-      a.textContent = label + (isLegacy ? " \u2014 official cumulative index PDF \u2197" : " \u2014 official PDF \u2197");
+      a.textContent = label + (isLegacy ? " \u2014 HathiTrust scan \u2197" : " \u2014 official PDF \u2197");
       head.appendChild(a);
     } else {
       head.appendChild(document.createTextNode(label));

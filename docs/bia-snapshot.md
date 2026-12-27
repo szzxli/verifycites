@@ -79,22 +79,33 @@ citable authority).
   RODRIGUEZ, 30 I&N Dec. 191; ID 4264 MERCADER, 30 I&N Dec. 185.
   Page display omits the "Matter of" prefix; the indexer prepends it.
 - Counts reconciled: volumes 08-29 hold about 3,300 decisions;
-  volumes 01-07 about 900 more; total about 4,250.
+  volumes 01-07 hold 1,108 bound-volume segments (2026-12-27).
 
 ## 4. Honesty limits (must survive into the page)
 
 - Existence + citation + official link only. Never "still good law",
   never "currently in effect", never a validity or support verdict.
-- Volumes 01-07 are NOT enumerable from volume pages and have no
-  official decision PDFs. They are covered at index level only:
-  `data/bia-legacy.json` plus `data/bia-search/vol01.json`-`vol07.json`
-  hold topic entries and citations parsed (OCR) from the EOIR
-  Cumulative Index to Precedent Decisions, Volumes 1-15
-  (Topics A-E / F-Z PDFs). No case names (the index prints none),
-  no full text; every legacy result links to the official index PDF
-  and is labelled index-level and OCR-derived. The poller still
-  refuses volumes 01-07 for backfill; legacy data is regenerated
-  offline by `scripts/bia_legacy_index.py` from OCR output.
+- Volumes 01-07 are NOT enumerable from EOIR volume pages and have no
+  official decision PDFs (EOIR online coverage starts at volume 08;
+  govinfo holds no bound volumes; CourtListener/Internet Archive hold
+  no early I&N Dec. volumes). They are covered at full-text keyword
+  depth from the public-domain bound volumes ("Administrative
+  Decisions Under Immigration & Nationality Laws", U.S. G.P.O.) held
+  by HathiTrust (rights code "pd"), via the HTRC Extracted Features
+  API (open to all users; per-page token counts, no consumptive
+  text). `scripts/bia_legacy_fulltext.py` segments each volume by
+  decision from caption layout in the page features (heuristic:
+  an occasional split/merge is possible; the citation is the
+  segment's first printed page), merges topic entries from the EOIR
+  Cumulative Index (volumes 1-15), and writes `data/bia-legacy.json`
+  plus `data/bia-search/vol01.json`-`vol07.json`. 2026-12-27 build:
+  1,108 segments across volumes 01-07; of 1,422 cumulative-index
+  cited pages, 1,413 fall inside the decision ranges and 9 are OCR
+  page numbers beyond the volume end (listed per volume in the data
+  file). No case names (features carry no word order); every legacy
+  result links to the HathiTrust scan page and is labelled
+  bound-volume / heuristic segmentation. The poller still refuses
+  volumes 01-07 for EOIR backfill.
 - Short extractions (under 500 characters, often scanned PDFs) are
   gaps, not index entries. Per-PDF failures are listed in
   manifest.failed and re-attempted by the next daily poll.
@@ -168,7 +179,7 @@ workflow is NOT moved to main before a merge decision. Until then:
 - Poll mode merges new decisions into the existing volume index
   instead of replacing it. Volumes 08-29 are deferred and
   backfilled on demand, one group at a time, not all at once.
-  Volumes 01-07 are index-level only (see honesty limits).
+  Volumes 01-07 are bound-volume full-text (see honesty limits).
 - The /legal page on this branch reads `data/bia-index.json` and
   `data/bia-search/vol30.json` (same origin, browser-local search,
   keyword matching only). Not merged, not deployed.

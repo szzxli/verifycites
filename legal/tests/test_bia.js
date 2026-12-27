@@ -15,13 +15,13 @@ assert.strictEqual(BIA_VOLUMES[0], "01");
 assert.strictEqual(BIA_VOLUMES[BIA_VOLUMES.length - 1], "30");
 // Dynamic scope: count/range from the snapshot, honest during backfill.
 assert.ok(biaScopeNote(50, ["30"], 900).includes("50 decisions indexed across volume 30 (backfill"));
-assert.ok(biaScopeNote(50, ["30"], 900).includes("900 index-level citations in volumes 01\u201307"));
+assert.ok(biaScopeNote(50, ["30"], 900).includes("900 bound-volume decisions in volumes 01\u201307"));
 assert.ok(biaScopeNote(3352, BIA_VOLUMES, 900).includes("3352 decisions indexed across volumes 08\u201330 (") === false);
 assert.ok(!biaScopeNote(3352, BIA_VOLUMES, 900).includes("backfill"));
 
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const sec = html.slice(html.indexOf('id="bia-search"'), html.indexOf("</section>", html.indexOf('id="bia-search"')));
-assert.ok(sec.includes("volumes 01–07 at index level only"), "page states the 01-07 index-level depth");
+assert.ok(sec.includes("volumes 01–07 full-text"), "page states the 01-07 full-text depth");
 assert.ok(sec.includes("volumes 08–30"), "page states volumes 08-30 scope");
 assert.ok(!sec.includes("33 BIA"), "no stale hardcoded count");
 assert.ok(!/data-i18n/.test(sec), "BIA block is English only, not passed through i18n");
@@ -51,6 +51,7 @@ assert.deepStrictEqual(biaSearch(index, vols, "asylum unknownword").results, [])
 assert.deepStrictEqual(biaSearch(index, vols, "of the").results, []);
 
 assert.strictEqual(biaHref("https://www.justice.gov/eoir/media/1/dl?inline"), "https://www.justice.gov/eoir/media/1/dl?inline");
+assert.strictEqual(biaHref("https://babel.hathitrust.org/cgi/pt?id=mdp.39015025344816&seq=45"), "https://babel.hathitrust.org/cgi/pt?id=mdp.39015025344816&seq=45");
 assert.strictEqual(biaHref("https://evil.example/x"), "");
 assert.strictEqual(biaHref("javascript:alert(1)"), "");
 
@@ -96,23 +97,25 @@ assert.deepStrictEqual(biaSearch(xIndex, xVols, "asylum particular").results.map
 assert.ok(src.includes("BIA_ZERO_RESULTS + "), "zero-result status uses the scope reminder");
 assert.ok(/<nav class="primary-nav"[\s\S]*?<a href="#bia-search" data-copy="navBia">BIA precedent search<\/a>[\s\S]*?<\/nav>/.test(html), "sub-nav links to #bia-search");
 
-// Legacy index-level entries (volumes 01-07) search and sort after
-// full-text hits, and the committed legacy file is well-formed.
+// Legacy bound-volume full-text entries (volumes 01-07) search and
+// sort after modern hits, and the committed legacy file is well-formed.
 const legacyIndex = { entries: [
-  { id: "legacy-03-704", volume: "03", citation: "3 I&N Dec. 704", depth: "index-only", topics: ["adjacent island preexamination"], pdf_url: "https://www.justice.gov/eoir/vll/intdec/chart/Index_vol1_15_ae.pdf" },
+  { id: 300704, volume: "03", citation: "3 I&N Dec. 704", depth: "full-text", topics: ["adjacent island preexamination"], pdf_url: "https://babel.hathitrust.org/cgi/pt?id=mdp.39015047779643&seq=728" },
   { id: 4240, volume: "30", citation: "30 I&N Dec. 1" },
 ] };
 const legacyVols = [
-  { volume: "03", terms: { adjacent: ["legacy-03-704"], island: ["legacy-03-704"] } },
+  { volume: "03", terms: { adjacent: [300704], island: [300704] } },
   { volume: "30", terms: { adjacent: [4240] } },
 ];
-assert.deepStrictEqual(biaSearch(legacyIndex, legacyVols, "adjacent island").results.map((e) => e.id), ["legacy-03-704"]);
-assert.deepStrictEqual(biaSearch(legacyIndex, legacyVols, "adjacent").results.map((e) => e.id), [4240, "legacy-03-704"]);
+assert.deepStrictEqual(biaSearch(legacyIndex, legacyVols, "adjacent island").results.map((e) => e.id), [300704]);
+assert.deepStrictEqual(biaSearch(legacyIndex, legacyVols, "adjacent").results.map((e) => e.id), [4240, 300704]);
 const realLegacy = JSON.parse(fs.readFileSync(path.join(dataDir, "bia-legacy.json"), "utf8"));
-assert.ok(realLegacy.entries.length > 100, "legacy entries present: " + realLegacy.entries.length);
-assert.ok(realLegacy.entries.every((e) => e.depth === "index-only" && e.volume >= "01" && e.volume <= "07"));
-assert.ok(realLegacy.entries.every((e) => biaHref(e.pdf_url)), "legacy entries link to the official cumulative index PDF");
+assert.ok(realLegacy.entries.length > 1000, "legacy full-text entries present: " + realLegacy.entries.length);
+assert.ok(realLegacy.entries.every((e) => e.depth === "full-text" && e.volume >= "01" && e.volume <= "07"));
+assert.ok(realLegacy.entries.every((e) => biaHref(e.pdf_url)), "legacy entries link to the HathiTrust scan");
+assert.ok(realLegacy.entries.every((e) => !("text" in e)), "no full text in the legacy index");
 const legacyVol = JSON.parse(fs.readFileSync(path.join(dataDir, "bia-search", "vol03.json"), "utf8"));
 assert.ok(biaSearch(realLegacy, [legacyVol], "citizenship").results.length > 0, "legacy snapshot returns hits");
+assert.ok(biaSearch(realLegacy, [legacyVol], "adjacent island").results.length > 0, "legacy full-text AND returns hits");
 
 console.log("legal BIA search tests passed");
