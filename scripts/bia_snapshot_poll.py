@@ -130,15 +130,18 @@ EXPECTED_COUNTS = {
     "26": 121, "27": 98, "28": 100, "29": 155, "30": None,
 }
 # Auto-backfill plan for poll mode (2026-12-27): the connector cannot
-# write workflow files, so the daily scheduled poll also backfills
-# the next incomplete chunk of volumes 08-29, newest first. Chunks
-# are sized so poll + chunk finishes inside the 6-hour Actions cap
-# at 10s/request (chunk sizes ~1139/1683/480 PDFs). Once every
-# volume 08-29 matches its expected count, poll is poll-only again.
+# write workflow files and has no workflow_dispatch route, so the
+# daily scheduled poll also backfills the next incomplete chunk of
+# volumes 08-29, newest first. Two chunks (~1714/~1588 PDFs at
+# 10s/request plus transfer) instead of three: the run checkpoints
+# after every volume (see write_snapshot), so hitting the 6-hour
+# Actions cap loses at most the volume in flight and the next daily
+# poll resumes with only the missing decisions. Once every volume
+# 08-29 matches its expected count, poll is poll-only again.
 BACKFILL_PLAN = [
-    ["26", "27", "28", "29", "20", "21", "22", "23", "24", "25"],
-    ["14", "15", "16", "17", "18", "19", "11", "12", "13"],
-    ["08", "09", "10"],
+    ["26", "27", "28", "29", "20", "21", "22", "23", "24", "25",
+     "17", "18", "19", "16"],
+    ["14", "15", "11", "12", "13", "08", "09", "10"],
 ]
 
 EXPECTED_IDS = {
@@ -612,6 +615,66 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
     failed = []
     per_volume = {}
     search_updates = {}
+    def write_snapshot():
+        """Checkpoint: merge everything downloaded so far and write
+        index, search files, and manifest. Called after every volume
+        and once at the end, so an Actions timeout mid-chunk keeps
+        finished volumes and the next poll resumes the rest."""
+        merged = dict(old_entries)
+        for built in new_entries:
+            merged[built["pdf_url"]] = built
+        all_entries = sorted(merged.values(),
+                             key=lambda e: (e.get("volume", ""), e.get("id") or 0))
+        # Merge with the previous manifest so a one-group backfill (or a
+        # daily poll of the current volume) never erases the recorded
+        # coverage of volumes it did not touch. total_entries and
+        # volumes_indexed are recomputed from the merged index itself, so
+        # the page scope line can show a count that is always true.
+        old_manifest = load_json(manifest_path, {}) or {}
+        merged_volumes = dict(old_manifest.get("volumes") or {})
+        merged_volumes.update(per_volume)
+        volumes_indexed = sorted({e.get("volume") for e in all_entries
+                                  if e.get("volume")})
+        manifest = {
+            "status": "complete" if not failed else "partial",
+            "mode": mode,
+            "updated_utc": now,
+            "last_success_utc": now,
+            "total_entries": len(all_entries),
+            "volumes_indexed": volumes_indexed,
+            "volumes": merged_volumes,
+            "failed": failed,
+            "gaps": [
+                "volumes 01-07 not enumerable from volume pages "
+                "(cumulative-index PDFs): phase 2, not in this run",
+            ] + run_notes,
+            "error": None,
+        }
+        index_payload = {
+            "status": manifest["status"],
+            "updated_utc": now,
+            "last_success_utc": now,
+            "source": "EOIR AG/BIA precedent decisions (justice.gov)",
+            "entries": all_entries,
+        }
+        write_json(index_path, index_payload, compact=True)
+        for vol, terms in search_updates.items():
+            # Merge with any existing per-volume index: a poll-mode
+            # backfill retry downloads only missing decisions, and its
+            # terms must not erase terms indexed by an earlier run.
+            path = os.path.join(search_dir, "vol%s.json" % vol)
+            existing = load_json(path, {}) or {}
+            merged_terms = dict(existing.get("terms") or {})
+            for term, ids in terms.items():
+                merged_terms[term] = sorted(
+                    set(merged_terms.get(term, [])) | set(ids),
+                    key=lambda x: (isinstance(x, str), x))
+            write_json(path,
+                       {"volume": vol, "updated_utc": now, "terms": merged_terms},
+                       compact=True)
+        write_json(manifest_path, manifest)
+        return manifest, all_entries
+
     for vol in todo_vols:
         vol_html = prefetched.get(vol) or fetcher.get(
             BASE + "/eoir/volume-" + vol).decode("utf-8", errors="replace")
@@ -674,60 +737,9 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
             search_updates[vol] = vol_terms
         print("volume %s: page=%d new=%d failed=%d missing_ids=%d"
               % (vol, len(page_entries_all), len(vol_new), len(vol_failed), len(missing)))
+        write_snapshot()
 
-    merged = dict(old_entries)
-    for built in new_entries:
-        merged[built["pdf_url"]] = built
-    all_entries = sorted(merged.values(),
-                         key=lambda e: (e.get("volume", ""), e.get("id") or 0))
-    # Merge with the previous manifest so a one-group backfill (or a
-    # daily poll of the current volume) never erases the recorded
-    # coverage of volumes it did not touch. total_entries and
-    # volumes_indexed are recomputed from the merged index itself, so
-    # the page scope line can show a count that is always true.
-    old_manifest = load_json(manifest_path, {}) or {}
-    merged_volumes = dict(old_manifest.get("volumes") or {})
-    merged_volumes.update(per_volume)
-    volumes_indexed = sorted({e.get("volume") for e in all_entries
-                              if e.get("volume")})
-    manifest = {
-        "status": "complete" if not failed else "partial",
-        "mode": mode,
-        "updated_utc": now,
-        "last_success_utc": now,
-        "total_entries": len(all_entries),
-        "volumes_indexed": volumes_indexed,
-        "volumes": merged_volumes,
-        "failed": failed,
-        "gaps": [
-            "volumes 01-07 not enumerable from volume pages "
-            "(cumulative-index PDFs): phase 2, not in this run",
-        ] + run_notes,
-        "error": None,
-    }
-    index_payload = {
-        "status": manifest["status"],
-        "updated_utc": now,
-        "last_success_utc": now,
-        "source": "EOIR AG/BIA precedent decisions (justice.gov)",
-        "entries": all_entries,
-    }
-    write_json(index_path, index_payload, compact=True)
-    for vol, terms in search_updates.items():
-        # Merge with any existing per-volume index: a poll-mode
-        # backfill retry downloads only missing decisions, and its
-        # terms must not erase terms indexed by an earlier run.
-        path = os.path.join(search_dir, "vol%s.json" % vol)
-        existing = load_json(path, {}) or {}
-        merged_terms = dict(existing.get("terms") or {})
-        for term, ids in terms.items():
-            merged_terms[term] = sorted(
-                set(merged_terms.get(term, [])) | set(ids),
-                key=lambda x: (isinstance(x, str), x))
-        write_json(path,
-                   {"volume": vol, "updated_utc": now, "terms": merged_terms},
-                   compact=True)
-    write_json(manifest_path, manifest)
+    manifest, all_entries = write_snapshot()
     print("done: mode=%s volumes=%s total_entries=%d new=%d failed=%d status=%s"
           % (mode, ",".join(todo_vols), len(all_entries),
              len(new_entries), len(failed), manifest["status"]))

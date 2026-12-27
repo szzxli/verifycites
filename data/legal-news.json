@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "updated_utc": "2026-12-27T18:32:58Z",
-  "last_success_utc": "2026-12-27T18:32:58Z",
+  "updated_utc": "2026-12-27T21:07:46Z",
+  "last_success_utc": "2026-12-27T21:07:46Z",
   "query": "(\"fabricated citation\" OR \"fabricated citations\" OR \"fabricated case\" OR \"fabricated cases\" OR \"fictitious citation\" OR \"fictitious citations\" OR \"fictitious case\" OR \"fictitious cases\" OR \"hallucinated citation\" OR \"hallucinated citations\" OR \"hallucinated case\" OR \"hallucinated cases\" OR \"nonexistent citation\" OR \"nonexistent citations\" OR \"nonexistent case\" OR \"non-existent citation\" OR \"non-existent case\" OR \"AI-generated citation\" OR \"AI-generated citations\" OR \"artificial intelligence hallucination\" OR \"artificial intelligence hallucinations\") AND (\"artificial intelligence\" OR \"AI-generated\" OR ChatGPT OR \"generative AI\" OR \"generative artificial intelligence\" OR \"large language model\" OR GPT)",
   "error": null,
   "items": [
@@ -125,5 +125,129 @@
       "case_name": "R. M. v. Mohr",
       "url": "https://www.courtlistener.com/opinion/10980744/r-m-v-mohr/"
     }
-  ]
+  ],
+  "circuit_immigration": {
+    "status": "ok",
+    "updated_utc": "2026-12-27T21:07:46Z",
+    "last_success_utc": "2026-12-27T21:07:46Z",
+    "query": "\"petition for review\" AND \"Board of Immigration Appeals\"",
+    "courts": "ca1 ca2 ca3 ca4 ca5 ca6 ca7 ca8 ca9 ca10 ca11 cadc",
+    "error": null,
+    "items": [
+      {
+        "date": "2026-12-23",
+        "court": "Court of Appeals for the Fourth Circuit",
+        "case_name": "Ricardo Hernandez-Mendez v. Todd Blanche",
+        "url": "https://www.courtlistener.com/opinion/11456239/ricardo-hernandez-mendez-v-todd-blanche/"
+      },
+      {
+        "date": "2026-12-22",
+        "court": "Court of Appeals for the Sixth Circuit",
+        "case_name": "Xiu Qing Wang v. Todd Blanche",
+        "url": "https://www.courtlistener.com/opinion/11453044/xiu-qing-wang-v-todd-blanche/"
+      },
+      {
+        "date": "2026-12-22",
+        "court": "Court of Appeals for the Ninth Circuit",
+        "case_name": "Singh v. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11452861/singh-v-blanche/"
+      },
+      {
+        "date": "2026-12-16",
+        "court": "Court of Appeals for the Second Circuit",
+        "case_name": "Hossain v. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11436424/hossain-v-blanche/"
+      },
+      {
+        "date": "2026-12-15",
+        "court": "Court of Appeals for the Fifth Circuit",
+        "case_name": "Olivarez Arreaga v. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11435459/olivarez-arreaga-v-blanche/"
+      },
+      {
+        "date": "2026-12-15",
+        "court": "Court of Appeals for the First Circuit",
+        "case_name": "Lopez Belloza v. Hyde",
+        "url": "https://www.courtlistener.com/opinion/11435735/lopez-belloza-v-hyde/"
+      },
+      {
+        "date": "2026-12-10",
+        "court": "Court of Appeals for the Ninth Circuit",
+        "case_name": "Aberha v. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11431063/aberha-v-blanche/"
+      },
+      {
+        "date": "2026-12-10",
+        "court": "Court of Appeals for the Third Circuit",
+        "case_name": "Guadalupe Garcia v. Attorney General United States of America",
+        "url": "https://www.courtlistener.com/opinion/11431224/guadalupe-garcia-v-attorney-general-united-states-of-america/"
+      },
+      {
+        "date": "2026-12-09",
+        "court": "Court of Appeals for the Ninth Circuit",
+        "case_name": "Rodriguez-Colorado v. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11425684/rodriguez-colorado-v-blanche/"
+      },
+      {
+        "date": "2026-12-08",
+        "court": "Court of Appeals for the Fourth Circuit",
+        "case_name": "Edgar Padilla-Chaves v. Todd Blanche",
+        "url": "https://www.courtlistener.com/opinion/11425893/edgar-padilla-chaves-v-todd-blanche/"
+      },
+      {
+        "date": "2026-12-04",
+        "court": "Court of Appeals for the Eighth Circuit",
+        "case_name": "Mercedes Choc-Macz v. Todd Blanche",
+        "url": "https://www.courtlistener.com/opinion/11237551/mercedes-choc-macz-v-todd-blanche/"
+      },
+      {
+        "date": "2026-12-04",
+        "court": "Court of Appeals for the Third Circuit",
+        "case_name": "D.V.R. v. Attorney General United States of America",
+        "url": "https://www.courtlistener.com/opinion/11238976/dvr-v-attorney-general-united-states-of-america/"
+      },
+      {
+        "date": "2026-12-03",
+        "court": "Court of Appeals for the Third Circuit",
+        "case_name": "Jonnathan Alvarez-Lituma v. Attorney General United States of America",
+        "url": "https://www.courtlistener.com/opinion/11217531/jonnathan-alvarez-lituma-v-attorney-general-united-states-of-america/"
+      },
+      {
+        "date": "2026-12-02",
+        "court": "Court of Appeals for the Fourth Circuit",
+        "case_name": "Juan Moreno Colindres v. Todd Blanche",
+        "url": "https://www.courtlistener.com/opinion/11225575/juan-moreno-colindres-v-todd-blanche/"
+      },
+      {
+        "date": "2026-12-02",
+        "court": "Court of Appeals for the Fourth Circuit",
+        "case_name": "Yeni Reyes Vasquez v. Todd Blanche",
+        "url": "https://www.courtlistener.com/opinion/11225565/yeni-reyes-vasquez-v-todd-blanche/"
+      },
+      {
+        "date": "2026-12-01",
+        "court": "Court of Appeals for the Fifth Circuit",
+        "case_name": "Duarte-Cardozo v. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11187175/duarte-cardozo-v-blanche/"
+      },
+      {
+        "date": "2026-11-30",
+        "court": "Court of Appeals for the Seventh Circuit",
+        "case_name": "Robert Berisa v. Todd W. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11142732/robert-berisa-v-todd-w-blanche/"
+      },
+      {
+        "date": "2026-11-30",
+        "court": "Court of Appeals for the First Circuit",
+        "case_name": "Costa Dondoni v. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11147242/costa-dondoni-v-blanche/"
+      },
+      {
+        "date": "2026-11-24",
+        "court": "Court of Appeals for the Second Circuit",
+        "case_name": "Ali v. Blanche",
+        "url": "https://www.courtlistener.com/opinion/11070332/ali-v-blanche/"
+      }
+    ]
+  }
 }

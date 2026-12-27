@@ -48,3 +48,14 @@ update and does not present it as a new fetch.
 
 Marks and preferences are not in this file. Nothing about a user is
 stored on the server. Hand-check marks stay in browser `localStorage`.
+
+## Circuit immigration list
+
+The same file carries `circuit_immigration`: recent federal circuit
+opinions (ca1-ca11, cadc) matching the fixed CourtListener feed query
+`"petition for review" AND "Board of Immigration Appeals"`, latest 20,
+deduplicated by date/court/case name. It rides in this file because
+the scheduled workflow commits only `data/legal-news.json`. Scope is
+existence only: a listing never says the BIA decision below was
+affirmed, vacated, or is still good law. On feed failure the previous
+circuit list is kept with its own `last_success_utc`.

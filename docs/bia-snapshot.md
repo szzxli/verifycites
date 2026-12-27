@@ -85,9 +85,16 @@ citable authority).
 
 - Existence + citation + official link only. Never "still good law",
   never "currently in effect", never a validity or support verdict.
-- Volumes 01-07 are NOT enumerable from volume pages (they live in
-  cumulative-index PDFs). They are a recorded phase-2 gap; the script
-  refuses them upfront rather than silently skipping them.
+- Volumes 01-07 are NOT enumerable from volume pages and have no
+  official decision PDFs. They are covered at index level only:
+  `data/bia-legacy.json` plus `data/bia-search/vol01.json`-`vol07.json`
+  hold topic entries and citations parsed (OCR) from the EOIR
+  Cumulative Index to Precedent Decisions, Volumes 1-15
+  (Topics A-E / F-Z PDFs). No case names (the index prints none),
+  no full text; every legacy result links to the official index PDF
+  and is labelled index-level and OCR-derived. The poller still
+  refuses volumes 01-07 for backfill; legacy data is regenerated
+  offline by `scripts/bia_legacy_index.py` from OCR output.
 - Short extractions (under 500 characters, often scanned PDFs) are
   gaps, not index entries. Per-PDF failures are listed in
   manifest.failed and re-attempted by the next daily poll.
@@ -161,7 +168,16 @@ workflow is NOT moved to main before a merge decision. Until then:
 - Poll mode merges new decisions into the existing volume index
   instead of replacing it. Volumes 08-29 are deferred and
   backfilled on demand, one group at a time, not all at once.
-  Volumes 01-07 remain the phase-2 gap.
+  Volumes 01-07 are index-level only (see honesty limits).
 - The /legal page on this branch reads `data/bia-index.json` and
   `data/bia-search/vol30.json` (same origin, browser-local search,
   keyword matching only). Not merged, not deployed.
+
+## 6. Backfill acceleration (2026-12-27)
+
+The connector has no workflow_dispatch route and cannot write
+workflow files, so backfill rides inside the daily scheduled poll.
+The plan is two chunks (newest first, ~1714/~1588 PDFs) and the
+poller checkpoints index/search/manifest after every volume, so an
+Actions 6-hour timeout loses at most the volume in flight; the next
+daily poll downloads only missing decisions and resumes.

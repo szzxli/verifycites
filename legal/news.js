@@ -67,14 +67,47 @@ function renderLegalNews(data) {
   return view;
 }
 
+var CIRCUIT_NOTE = "Recent federal circuit-court opinions matching a fixed CourtListener search for petitions for review of Board of Immigration Appeals orders. A listing shows the opinion exists; it does not say the BIA decision below was affirmed, vacated, or is still good law. Not legal advice.";
+
+function renderCircuitImmigration(data) {
+  var circuit = (data && data.circuit_immigration) || {};
+  var note = document.getElementById("circuit-note");
+  if (note) note.textContent = CIRCUIT_NOTE;
+  var updated = document.getElementById("circuit-updated");
+  if (updated) {
+    updated.textContent = circuit.last_success_utc
+      ? "Last successful update: " + circuit.last_success_utc + (circuit.status === "error" ? " (latest attempt failed; list is from the last successful update)" : "")
+      : "Last successful update: (none yet)";
+  }
+  var list = document.getElementById("circuit-list");
+  if (!list) return;
+  list.textContent = "";
+  (Array.isArray(circuit.items) ? circuit.items.slice(0, 10) : []).forEach(function (item) {
+    var li = document.createElement("li");
+    li.appendChild(document.createTextNode((item.date || "") + " \u00b7 " + (item.court || "") + " \u00b7 "));
+    var href = legalNewsHref(item.url);
+    if (href) {
+      var a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = item.case_name || href;
+      li.appendChild(a);
+    } else {
+      li.appendChild(document.createTextNode(item.case_name || ""));
+    }
+    list.appendChild(li);
+  });
+}
+
 function loadLegalNews() {
   var list = document.getElementById("legal-news-list");
   if (!list || typeof fetch !== "function") return;
   fetch("../data/legal-news.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("news fetch " + r.status); return r.json(); })
-    .then(function (data) { renderLegalNews(data); })
+    .then(function (data) { renderLegalNews(data); renderCircuitImmigration(data); })
     .catch(function () {
-      renderLegalNews({ status: "error", updated_utc: "", last_success_utc: "", items: [] });
+      renderLegalNews({ status: "error", updated_utc: "", last_success_utc: "", items: [] }); renderCircuitImmigration(null);
     });
 }
 
@@ -84,5 +117,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { LEGAL_NEWS_NOTE, LEGAL_NEWS_DISPLAY_MAX, legalNewsView, legalNewsHref, renderLegalNews };
+  module.exports = { LEGAL_NEWS_NOTE, CIRCUIT_NOTE, LEGAL_NEWS_DISPLAY_MAX, legalNewsView, legalNewsHref, renderLegalNews, renderCircuitImmigration };
 }

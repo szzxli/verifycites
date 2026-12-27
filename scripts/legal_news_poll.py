@@ -42,6 +42,15 @@ LEGAL_NEWS_QUERY = (
 )
 
 FEED_BASE = "https://www.courtlistener.com/feed/search/"
+# Circuit immigration list (2026-12-27): recent federal circuit
+# opinions on petitions for review of BIA orders. It rides in the
+# same published file because the scheduled workflow commits only
+# data/legal-news.json and workflow files cannot be changed through
+# the connector. Scope is deliberately narrow: circuit courts only
+# (ca1-ca11, cadc), phrase-level BIA petition language, latest 20.
+# A listing proves the opinion exists; never affirm/vacate/good-law.
+CIRCUIT_COURTS = "ca1 ca2 ca3 ca4 ca5 ca6 ca7 ca8 ca9 ca10 ca11 cadc"
+CIRCUIT_QUERY = '"petition for review" AND "Board of Immigration Appeals"' 
 USER_AGENT = "verifycites-legal-news-poller/1.0 (+https://verifycites.com/)"
 REQUEST_TIMEOUT = 40
 MAX_RETRIES = 3
@@ -59,6 +68,16 @@ def feed_url():
         "type": "o",
         "order_by": "dateFiled desc",
         "q": LEGAL_NEWS_QUERY,
+    })
+    return FEED_BASE + "?" + params
+
+
+def circuit_feed_url():
+    params = urllib.parse.urlencode({
+        "type": "o",
+        "order_by": "dateFiled desc",
+        "court": CIRCUIT_COURTS,
+        "q": CIRCUIT_QUERY,
     })
     return FEED_BASE + "?" + params
 
@@ -94,6 +113,8 @@ def load_payload(path):
         "query": LEGAL_NEWS_QUERY,
         "error": data.get("error"),
         "items": [it for it in items if isinstance(it, dict)],
+        "circuit_immigration": data.get("circuit_immigration")
+        if isinstance(data.get("circuit_immigration"), dict) else None,
     }
 
 
@@ -146,6 +167,8 @@ def apply_poll(existing, outcome, now):
             "query": LEGAL_NEWS_QUERY,
             "error": None,
             "items": outcome.get("items") or [],
+            "circuit_immigration": outcome.get("circuit_immigration")
+            or existing.get("circuit_immigration"),
         }
     return {
         "status": "error",
@@ -154,6 +177,7 @@ def apply_poll(existing, outcome, now):
         "query": LEGAL_NEWS_QUERY,
         "error": outcome.get("error") or "fetch failed",
         "items": previous_items,
+        "circuit_immigration": existing.get("circuit_immigration"),
     }
 
 
@@ -185,9 +209,42 @@ def poll_once(existing, fetcher, now):
     try:
         raw = fetcher.get(feed_url())
         items = parse_feed(raw)
-        return apply_poll(existing, {"ok": True, "items": items}, now)
     except Exception as exc:  # noqa: BLE001 - status error, items preserved
         return apply_poll(existing, {"ok": False, "error": str(exc)}, now)
+    circuit = None
+    try:
+        circuit_items = parse_feed(fetcher.get(circuit_feed_url()))
+        seen = set()
+        deduped = []
+        for it in circuit_items:
+            key = (it.get("date"), it.get("court"), it.get("case_name"))
+            if key in seen:
+                continue
+            seen.add(key)
+            deduped.append(it)
+        circuit_items = deduped
+        circuit = {
+            "status": "ok",
+            "updated_utc": now,
+            "last_success_utc": now,
+            "query": CIRCUIT_QUERY,
+            "courts": CIRCUIT_COURTS,
+            "error": None,
+            "items": circuit_items,
+        }
+    except Exception as exc:  # noqa: BLE001 - keep previous circuit list
+        prev = existing.get("circuit_immigration") or {}
+        circuit = {
+            "status": "error",
+            "updated_utc": now,
+            "last_success_utc": prev.get("last_success_utc"),
+            "query": CIRCUIT_QUERY,
+            "courts": CIRCUIT_COURTS,
+            "error": str(exc),
+            "items": prev.get("items") or [],
+        }
+    return apply_poll(existing, {"ok": True, "items": items,
+                                 "circuit_immigration": circuit}, now)
 
 
 def write_payload(path, payload):
