@@ -3112,7 +3112,7 @@
       "part": "214",
       "section": "214.1",
       "title": "Requirements for admission, extension, and maintenance of status.",
-      "received_on": "2026-09-16T17:00:05-0400",
+      "received_on": "2026-12-23T17:20:14-0500",
       "first_seen": "2026-10-27T22:54:35Z"
     },
     {
@@ -3147,7 +3147,7 @@
       "part": "214",
       "section": "214.2",
       "title": "Special requirements for admission, extension, and maintenance of status.",
-      "received_on": "2026-12-14T17:20:07-0500",
+      "received_on": "2026-12-23T17:20:14-0500",
       "first_seen": "2026-10-27T22:54:35Z"
     },
     {
@@ -6435,12 +6435,12 @@
     }
   ],
   "meta": {
-    "last_poll": "2026-12-23T22:09:04Z",
+    "last_poll": "2026-12-27T19:30:24Z",
     "source": "eCFR API (versioner)",
     "status": "ok",
     "last_error": null,
-    "up_to_date_as_of": "2026-12-21",
-    "title_latest_amended_on": "2026-12-17",
+    "up_to_date_as_of": "2026-12-22",
+    "title_latest_amended_on": "2026-12-22",
     "sections": 919
   }
 }
