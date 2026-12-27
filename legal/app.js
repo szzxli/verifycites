@@ -16,7 +16,7 @@ function esc(s) {
    blocked or absent, and it never throws. The full event dictionary
    lives in docs/analytics.md; this list is the single enforcement
    point for the legal app. */
-var VC_EVENTS = ["legal-extract", "legal-report-download", "legal-human-review-set", "legal-reverify", "legal-news-click", "legal-review-complete", "legal-bia-search", "legal-verify"];
+var VC_EVENTS = ["legal-extract", "legal-report-download", "legal-human-review-set", "legal-reverify", "legal-news-click", "legal-review-complete", "legal-bia-search", "legal-verify", "legal-check-complete", "legal-subscribe-submit"];
 function vcCount(name) {
   try {
     if (VC_EVENTS.indexOf(name) < 0) return;
@@ -134,6 +134,7 @@ function startVerification(results) {
   if (!pending.length) {
     if (progress) progress.textContent = "";
     document.getElementById("count").textContent = vfCountText(results);
+    if (results.length) vcCount("legal-check-complete");
     return;
   }
   vcCount("legal-verify");
@@ -149,6 +150,7 @@ function startVerification(results) {
     vfUpdateCells(results);
     document.getElementById("count").textContent = vfCountText(results);
     renderReport(results);
+    vcCount("legal-check-complete");
   });
 }
 

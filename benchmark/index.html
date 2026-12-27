@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18324b">
+<meta name="description" content="VerifyCites citation-checker accuracy benchmark: every rate with its counts, method, datasets, run dates and caveats. Flagged 28 of 33 problem references (85%) on the Badalova &amp; Mayr third-party set, with 15 false alarms among 71 real references (21%).">
+<title>Citation Checker Accuracy Benchmark | VerifyCites</title>
+<link rel="canonical" href="https://verifycites.com/benchmark/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VerifyCites">
+<meta property="og:title" content="Citation Checker Accuracy Benchmark | VerifyCites">
+<meta property="og:description" content="Every rate with its counts: 28/33 problem references flagged (85%), 15/71 false alarms (21%) on a third-party labelled set. Method, datasets and caveats included.">
+<meta property="og:url" content="https://verifycites.com/benchmark/">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/szzxli/verifycites">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Citation Checker Accuracy Benchmark | VerifyCites">
+<meta name="twitter:description" content="Every rate with its counts: 28/33 problem references flagged (85%), 15/71 false alarms (21%) on a third-party labelled set.">
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/szzxli/verifycites">
+<meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="../site-nav.css">
+<style>
+  body{font-family:Georgia,'Times New Roman',serif;color:#1c2733;background:#f7f5f0;margin:0;line-height:1.55}
+  main{max-width:860px;margin:0 auto;padding:28px 20px 56px}
+  h1{font-size:32px;line-height:1.2;margin:18px 0 10px}
+  h2{font-size:22px;margin:34px 0 8px}
+  .lede{font-size:18px;color:#3c4a59}
+  table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff}
+  th,td{border:1px solid #d8d2c4;padding:8px 10px;text-align:left;font-size:15px}
+  th{background:#18324b;color:#fff}
+  .note{font-size:14.5px;color:#4a5866}
+  .cta{display:inline-block;background:#18324b;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;margin:6px 8px 6px 0}
+  a{color:#14508c}
+  .wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="vc-nav">
+  <div class="vc-nav-inner">
+    <a class="vc-nav-brand" href="/">VerifyCites</a>
+    <nav class="vc-nav-links" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/papers/">Papers</a>
+      <a href="/legal/">Legal</a>
+      <a href="https://case.verifycites.com/index-en?ref=vc-hub">Case</a>
+    </nav>
+  </div>
+</header>
+<main>
+<h1>Accuracy benchmark</h1>
+<p class="lede">Measured, not promised. Every rate below is shown with the counts it came from, the dataset, and the run date, so you can recompute it. Misses and false alarms are included, not hidden.</p>
+<p><a class="cta" href="/papers/">Check paper citations</a><a class="cta" href="/legal/">Check legal citations</a></p>
+
+<h2>Headline: third-party labelled set</h2>
+<p>The Badalova &amp; Mayr (2026) manual verification set: 104 references labelled by hand (71 verified real, 33 problematic — invented works, wrong DOI, title, authors, venue or year), CC BY 4.0, <a href="https://doi.org/10.5281/zenodo.21457492">Zenodo 10.5281/zenodo.21457492</a>. It is the dataset of the July 2026 five-tool study; VerifyCites was not one of the tools that study tested.</p>
+<div class="wrap"><table>
+<thead><tr><th>Run</th><th>Problem references flagged</th><th>Missed</th><th>False alarms on real references</th></tr></thead>
+<tbody>
+<tr><td>2026-12-05 self-test, current checker (gold v1.0.0)</td><td>28 / 33 (85%)</td><td>5</td><td>15 / 71 (21%)</td></tr>
+<tr><td>2026-10-22 run, earlier checker</td><td>22 / 33 (67%, 95% CI 50–80%)</td><td>11</td><td>15 / 71 (21%, 95% CI 13–32%)</td></tr>
+</tbody>
+</table></div>
+<p class="note">“Flagged” means the checker told the user to check the reference by hand (not found in any registry, no confident match, author mismatch, or retracted). Web pages, software and standards have no scholarly record, so they count as false alarms here. That is the honest cost of the label.</p>
+
+<h2>Other public datasets (existence / metadata level, run 2026-10-21–22)</h2>
+<div class="wrap"><table>
+<thead><tr><th>Dataset</th><th>Recall on problem references</th><th>False alarms on real references</th></tr></thead>
+<tbody>
+<tr><td>CiteMe Citation Verification Benchmark v1, sample (CC BY 4.0)</td><td>22 / 25 (88%, 95% CI 70–96%)</td><td>0 / 25 (0%, 95% CI 0–13%)</td></tr>
+<tr><td>CiteTracer synthetic set, sample (MIT)</td><td>42 / 90 (47%, 95% CI 37–57%)</td><td>0 / 45 (0%, 95% CI 0–8%)</td></tr>
+<tr><td>ICLR 2026 desk-rejected references, sample (MIT)</td><td>39 / 50 (78%, 95% CI 65–87%)</td><td>n/a — every reference in the set is a problem reference</td></tr>
+</tbody>
+</table></div>
+<p class="note">These runs exercised existence and metadata checks only, not claim support. Inconclusive items (rate-limited or unreachable registries, after retries) are left out of the rates and counted in the full report.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li>Existence is not support: a found source may not support the claim made for it, and a found case may no longer be good law.</li>
+<li>Venue and pages are not compared. A reference wrong only in those fields is counted as a miss above.</li>
+<li>The samples are small. Read the rates as signals with the confidence intervals shown, not as guarantees for your document.</li>
+<li>Registries change and rate limits vary; results drift between runs. Re-run before quoting.</li>
+<li>First-party runs of third-party data: we chose the datasets, the input rendering and the flag mapping, fixed in the method before scoring.</li>
+</ul>
+
+<h2>Reproduce it</h2>
+<p>Full method, per-sample results, raw result files and the comparison against RefExists, citegate and refchecker: <a href="https://github.com/szzxli/veripaper/blob/main/benchmark/COMPARISON.md">benchmark/COMPARISON.md</a> in the open-source veripaper repository. Every number on this page is taken from that file's generated tables; none is typed from memory.</p>
+<p class="note">Privacy: GoatCounter records page views only on this page. License: MIT. VerifyCites is not a law firm and does not provide legal advice. Contact: <a href="mailto:info@verifycites.com">info@verifycites.com</a></p>
+</main>
+<script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. */
+(function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+</body>
+</html>

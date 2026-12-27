@@ -52,6 +52,9 @@ a quoted literal from the list, and no direct
 | `papers-claim-mark` | User toggles Checked by hand on a claim in the papers report (`bindPapersHandcheck()`). | One toggle. | Claim text, project id, the checked value. |
 | `papers-review-complete` | Every claim in the current papers report is marked checked by hand (the toggle that moves the count from below N to N, N > 0). | One completion of that report. | Claim text, project id. |
 | `papers-tool-link` | User clicks a hero tool link on the papers page (`a.hero-tool-link` in `initGround()`). | One hero-link click. | Which section, draft text. |
+| `legal-check-complete` | A legal verification run finishes and results are rendered (`startVerification()` in `legal/app.js`, after `renderReport()`; also the all-rows-already-checked path when rows exist). This is the legal completed-check event, paired with `legal-verify` (start). | One completed verification run. | Citation text, counts, labels, which sources answered. |
+| `legal-subscribe-submit` | Brevo accepts a court-alert subscription submitted from the legal page form (success response in the `sib-form` handler in `legal/index.html`). | One accepted subscription submission (double opt-in confirmation is separate and not counted). | The email address, form fields, Pro-waitlist choice. Failed submissions are not counted. |
+| `papers-subscribe-submit` | Brevo accepts a subscription submitted from the papers page form shown after a completed check (success response in the `papers-sib-form` handler in `papers/index.html`). | One accepted subscription submission (double opt-in confirmation is separate and not counted). | The email address, form fields, Pro-waitlist choice, draft or check results. Failed submissions are not counted. |
 
 ### Local history (no events)
 

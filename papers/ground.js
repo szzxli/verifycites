@@ -13,7 +13,7 @@
    absent, and it never throws. The full event dictionary lives in
    docs/analytics.md; this list is the single enforcement point for
    the papers app. */
-const VP_EVENTS = ["papers-check", "papers-check-complete", "papers-references-export", "papers-report-download", "papers-claim-mark", "papers-review-complete", "papers-tool-link"];
+const VP_EVENTS = ["papers-check", "papers-check-complete", "papers-references-export", "papers-report-download", "papers-claim-mark", "papers-review-complete", "papers-tool-link", "papers-subscribe-submit"];
 function handcheckHash(str) {
   let h = 0x811c9dc5;
   const s = String(str == null ? "" : str);
@@ -2841,7 +2841,11 @@ function initGround() {
       out.appendChild(rep);
       bindPapersHandcheck(rep, evidence);
       vpCount("papers-check");
-      if (evidence.length) vpCount("papers-check-complete");
+      if (evidence.length) {
+        vpCount("papers-check-complete");
+        const _sub = document.getElementById("papers-subscribe");
+        if (_sub) _sub.style.display = "";
+      }
       if (typeof vpHistorySave === 'function') { try { vpHistorySave(evidence, { unit: unit }); } catch (e) { /* history is best-effort */ } }
       if (window.VP) {
         let countedRun = false;
