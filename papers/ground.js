@@ -164,7 +164,7 @@ function findInvalidDois(text) {
  * usually have no registry record. When no record is found and the
  * reference text looks like one of these, the label is NOT_A_SCHOLARLY_RECORD
  * (check by hand) instead of UNVERIFIED. Heuristic on the reference text only. */
-const VP_NON_SCHOLARLY_RE = /github\.com|gitlab\.com|huggingface\.co|pypi\.org|npmjs\.com|\bRFC\s?\d{3,5}\b|\bISO(?:\/IEC)?\s?\d{3,5}|\bANSI\/NISO\b|\bNISO\b|\bNIST\s+(?:SP|FIPS|IR)\b|\bW3C\b|model card|\[(?:software|online|computer software|dataset)\]|\b(?:Accessed|Retrieved)\b/i;
+const VP_NON_SCHOLARLY_RE = /github\.com|gitlab\.com|huggingface\.co|pypi\.org|npmjs\.com|\bRFC\s?\d{3,5}\b|\bISO(?:\/IEC)?\s?\d{3,5}|\bANSI\/NISO\b|\bNISO\b|\bNIST\s+(?:SP|FIPS|IR)\b|\bW3C\b|model card|\[(?:software|online|computer software|dataset)\]|\b(?:Accessed|Retrieved)\b|\bISBN(?:-1[03])?[:\s]|\b(?:doctoral dissertation|master'?s thesis|ph\.?d\.? (?:dissertation|thesis))\b|\bU\.?S\.? Patent\b|\btechnical report\b|\bAvailable at:/i;
 function vpLooksNonScholarly(raw) {
   return !!raw && VP_NON_SCHOLARLY_RE.test(String(raw));
 }

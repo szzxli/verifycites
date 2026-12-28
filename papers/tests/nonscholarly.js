@@ -44,6 +44,13 @@ console.log('— engine: only no-record references with web/software/standard te
   const badId = await run('Nobody, A. A title no database knows. 2020. doi:10.9999/nothing.here');
   ok('unresolved DOI reference stays notFound', badId.s.vpDisplayCategory(badId.e) === 'notFound', badId.e.base);
 
+  const book = await run('Knuth, D. E. The Art of Computer Programming. Addison-Wesley, 1968. ISBN 978-0-201-89683-1.');
+  ok('ISBN book -> nonScholarly', book.s.vpDisplayCategory(book.e) === 'nonScholarly', book.e.base);
+  const thesis = await run('Doe, J. A study of things. Doctoral dissertation, State University, 2019.');
+  ok('dissertation -> nonScholarly', thesis.s.vpDisplayCategory(thesis.e) === 'nonScholarly', thesis.e.base);
+  const patent = await run('Smith, A. Widget. U.S. Patent 9,123,456, 2015.');
+  ok('patent -> nonScholarly', patent.s.vpDisplayCategory(patent.e) === 'nonScholarly', patent.e.base);
+
   console.log('— report output —');
   const items = [mk('CITED'), mk('UNVERIFIED'), mk('NOT_A_SCHOLARLY_RECORD'), mk('NOT_A_SCHOLARLY_RECORD'), mk('ID_NOT_FOUND')];
   const html = sb.renderReport(items);
