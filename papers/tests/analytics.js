@@ -9,7 +9,7 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const src = fs.readFileSync(path.join(__dirname, "..", "ground.js"), "utf8");
-const EXPECTED = ["papers-check", "papers-check-complete", "papers-references-export", "papers-report-download", "papers-claim-mark", "papers-review-complete", "papers-tool-link"];
+const EXPECTED = ["papers-check", "papers-check-complete", "papers-references-export", "papers-report-download", "papers-claim-mark", "papers-review-complete", "papers-tool-link", "papers-subscribe-submit"];
 const analyticsDoc = fs.readFileSync(path.join(__dirname, "..", "..", "docs", "analytics.md"), "utf8");
 for (const name of EXPECTED) {
   assert.ok(analyticsDoc.includes("`" + name + "`"), "docs/analytics.md missing " + name);

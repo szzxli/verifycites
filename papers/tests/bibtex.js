@@ -192,7 +192,7 @@ const BIB = String.raw`% exported from a reference manager
   ok('Ground detects pasted BibTeX', /looksLikeBibTeX\(text\)/.test(groundSrc));
   const html2 = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   ok('index.html loads bibtex.js before ground.js',
-    html2.indexOf('src="bibtex.js"') > 0 && html2.indexOf('src="bibtex.js"') < html2.indexOf('src="ground.js"'));
+    html2.indexOf('src="bibtex.js"') > 0 && html2.indexOf('src="bibtex.js"') < html2.search(/src="ground\.js(\?[^"]*)?"/));
   ok('file input accepts .bib', /accept="[^"]*\.bib/.test(html2));
   ok('service worker caches bibtex.js', /'bibtex\.js'/.test(fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8')));
 

@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. ALEXANDER",
+      "identifier": "24-5052",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/28/24-5052.pdf",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-28T17:52:56Z"
+    },
+    {
+      "source": "Supreme Court",
+      "kind": "legal",
+      "title_or_case_name": "Salazar v. Paramount Global",
+      "identifier": "25-459",
+      "url": "https://www.supremecourt.gov/opinions/26pdf/25-459diff_k5fm.pdf",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-28T17:52:56Z"
+    },
+    {
+      "source": "Supreme Court",
+      "kind": "legal",
+      "title_or_case_name": "Mullin v. Friends of the Ruidosa Church",
+      "identifier": "26A560",
+      "url": "https://www.supremecourt.gov/opinions/26pdf/610us1r02_g3bi.pdf",
+      "date": "2026-11-09",
+      "first_seen": "2026-12-28T17:52:56Z"
+    },
+    {
       "source": "Europe PMC",
       "kind": "paper",
       "title_or_case_name": "Reward–risk decision dynamics in subthreshold depression: Behavioral alterations and task-evoked neural responses",
@@ -16482,13 +16509,13 @@
       "kind": "legal",
       "title_or_case_name": "FCC v. Brown",
       "identifier": "26A476",
-      "url": "https://www.supremecourt.gov/opinions/26pdf/26a476_k537.pdf",
+      "url": "https://www.supremecourt.gov/opinions/26pdf/610us1r01_gebh.pdf",
       "date": "2026-10-14",
       "first_seen": "2026-10-27T21:53:40Z"
     }
   ],
   "meta": {
-    "last_poll": "2026-12-28T15:35:37Z",
+    "last_poll": "2026-12-28T17:52:56Z",
     "sources": [
       {
         "name": "Ninth Circuit",
@@ -16498,9 +16525,9 @@
       },
       {
         "name": "Supreme Court",
-        "status": "error",
-        "items": 0,
-        "last_error": "no usable rows on current or previous Term pages: None"
+        "status": "ok",
+        "items": 3,
+        "last_error": null
       },
       {
         "name": "arXiv",

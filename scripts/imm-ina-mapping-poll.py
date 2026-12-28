@@ -118,8 +118,13 @@ INA_ACT_RE = re.compile(r"June 27, 1952,\s*ch\.\s*477")
 INA_SECTION_RE = re.compile(r"\u00a7\s*([0-9]+[A-Za-z]?)")
 CURRENT_THROUGH_RE = re.compile(
     r"current through Public Law ([0-9]+-[0-9]+) \(([A-Za-z]+ [0-9]{1,2}, [0-9]{4})\)")
+# The release-point directory may carry an exception suffix when a
+# Public Law is not yet incorporated, e.g. pl/119/162not155/
+# xml_usc08@119-162not155.zip for "current through Public Law 119-162
+# (December 17, 2026), except for Public Law 119-155".
 ZIP_LINK_RE = re.compile(
-    r"download/releasepoints/us/pl/([0-9]+)/([0-9]+)/xml_usc08@\1-\2\.zip")
+    r"download/releasepoints/us/pl/([0-9]+)/([0-9]+(?:not[0-9]+)?)"
+    r"/xml_usc08@\1-\2\.zip")
 
 
 def utcnow_iso():
@@ -175,10 +180,14 @@ def parse_download_page(html):
     if not zm:
         raise RuntimeError("download page has no Title 8 XML zip link")
     zip_pl = "%s-%s" % (zm.group(1), zm.group(2))
-    if zip_pl != pl:
+    if zip_pl.split("not")[0] != pl:
         raise RuntimeError("zip release point %s != current-through %s" % (zip_pl, pl))
+    except_pl = None
+    if "not" in zm.group(2):
+        except_pl = "%s-%s" % (zm.group(1), zm.group(2).split("not", 1)[1])
     return {
-        "release_point": "Public Law %s" % pl,
+        "release_point": "Public Law %s" % pl + (
+            " (except Public Law %s)" % except_pl if except_pl else ""),
         "current_through_pl": pl,
         "current_through_date": date_iso,
         "zip_url": OLRC_BASE + zm.group(0),

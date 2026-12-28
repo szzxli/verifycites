@@ -72,7 +72,7 @@ def parse_date_to_iso(raw):
     if not raw:
         return None
     raw = raw.strip()
-    for fmt in ("%m/%d/%Y", "%Y-%m-%d", "%Y-%m-%dT%H:%M:%SZ",
+    for fmt in ("%m/%d/%Y", "%m/%d/%y", "%Y-%m-%d", "%Y-%m-%dT%H:%M:%SZ",
                 "%a, %d %b %Y %H:%M:%S %Z", "%a, %d %b %Y %H:%M:%S GMT"):
         try:
             return datetime.strptime(raw, fmt).strftime("%Y-%m-%d")
@@ -208,11 +208,12 @@ def fetch_scotus(fetcher):
                 skipped += 1
                 continue
             date_raw, docket, name_cell = row[1][0], row[2][0], row[3]
-            name = htmlmod.unescape(name_cell[0]).strip()
+            name = " ".join(htmlmod.unescape(name_cell[0]).split())
+            name = re.sub(r"\s*Revisions:.*$", "", name)
             href = name_cell[1]
             date = parse_date_to_iso(date_raw)
             if not name or not docket or not date \
-                    or not re.match(r"^\d+[A-Za-z]+\d+$", docket):
+                    or not re.match(r"^\d+(?:[-A-Za-z])\d+$", docket):
                 skipped += 1
                 continue
             items.append({

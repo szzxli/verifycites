@@ -12,7 +12,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from tier1_poll import INDEX_CAP_PER_SOURCE, merge_index
+from tier1_poll import INDEX_CAP_PER_SOURCE, fetch_scotus, merge_index, parse_date_to_iso
 
 
 def item(source, identifier, title="T", first_seen=None):
@@ -78,3 +78,35 @@ class MergeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScotusParsingTests(unittest.TestCase):
+    """Live slip-opinion rows use two-digit years (12/09/26) and both
+    hyphen dockets (25-459) and application dockets (26A560); a parser
+    that only accepts four-digit years / letter dockets silently drops
+    every row and the source reports error forever."""
+
+    def test_two_digit_year_date(self):
+        self.assertEqual(parse_date_to_iso("12/09/26"), "2026-12-09")
+        self.assertEqual(parse_date_to_iso("9/04/26"), "2026-09-04")
+        self.assertEqual(parse_date_to_iso("10/14/2026"), "2026-10-14")
+
+    def test_fetch_scotus_hyphen_and_application_dockets(self):
+        page = b"""<table>
+        <tr><td>3</td><td>12/09/26</td><td>25-459</td>
+        <td><a href="../26pdf/25-459_x.pdf">Salazar v. Paramount Global
+        Revisions: 12/10/26</a></td><td>NG</td><td>610/1</td></tr>
+        <tr><td>2</td><td>11/09/26</td><td>26A560</td>
+        <td><a href="../26pdf/26a560_y.pdf">Mullin v. Friends</a></td>
+        <td>PC</td><td>610 U.S. 7</td></tr>
+        </table>"""
+
+        class FakeFetcher:
+            def get(self, url):
+                return page
+
+        items = fetch_scotus(FakeFetcher())
+        self.assertEqual([i["identifier"] for i in items], ["25-459", "26A560"])
+        self.assertEqual(items[0]["date"], "2026-12-09")
+        self.assertEqual(items[0]["title_or_case_name"],
+                         "Salazar v. Paramount Global")

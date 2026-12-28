@@ -129,6 +129,24 @@ class TestDownloadPage(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             poll.parse_download_page(page.encode("utf-8"))
 
+    def test_excepted_public_law_suffix_is_accepted(self):
+        # OLRC form when a law is not yet incorporated:
+        # "current through Public Law 119-162 (December 17, 2026),
+        # except for Public Law 119-155" with a 162not155 zip path.
+        page = SAMPLE_PAGE.replace(
+            "current through Public Law 119-134\n(October 20, 2026)",
+            "current through Public Law 119-162 (December 17, 2026), "
+            "except for Public Law 119-155").replace(
+            "pl/119/134/xml_usc08@119-134.zip",
+            "pl/119/162not155/xml_usc08@119-162not155.zip")
+        rel = poll.parse_download_page(page.encode("utf-8"))
+        self.assertEqual(rel["current_through_pl"], "119-162")
+        self.assertEqual(rel["release_point"],
+                         "Public Law 119-162 (except Public Law 119-155)")
+        self.assertEqual(rel["current_through_date"], "2026-12-17")
+        self.assertTrue(rel["zip_url"].endswith(
+            "pl/119/162not155/xml_usc08@119-162not155.zip"))
+
     def test_missing_marker_is_rejected(self):
         with self.assertRaises(RuntimeError):
             poll.parse_download_page(b"<html></html>")
