@@ -265,6 +265,109 @@ def parse_volume_links(index_html):
     return sorted(set(volumes))
 
 
+HIST_PDF_RE = re.compile(
+    r"^(?:/eoir/media/\d+/dl(?:\?inline)?"
+    r"|/media/\d+/dl(?:\?inline)?"
+    r"|/file/\d+pdf/download"
+    r"|/d9/[^?#]+\.pdf"
+    r"|/sites/default/files/(?:eoir/)?[^?#]+\.pdf"
+    r"|/eoir/vll/intdec/vol\d+/[^?#]+\.pdf)$"
+)
+HIST_HEADER_RE = re.compile(
+    r"^(.+?)\s*,\s*(\d+)\s+I&N(?:\s+Dec\.\s*|\s+)(\d+)\s*"
+    r"\((BIA|A\.G\.)\s+(\d{4})\)"
+)
+
+
+def volume_url(vol):
+    """EOIR index (2026-12-30): 08-26 now use the interim-decision lists.
+    The former /eoir/volume-26 page returns HTTP 404."""
+    if 8 <= int(vol) <= 26:
+        return BASE + "/eoir/vll/intdec/nfvol%02d.html" % int(vol)
+    return BASE + "/eoir/volume-" + str(vol)
+
+
+def historical_pdf_path(href):
+    href = (href or "").strip()
+    if href.startswith(BASE + "/"):
+        href = href[len(BASE):]
+    if not HIST_PDF_RE.fullmatch(href):
+        return None
+    low = href.lower()
+    if any(x in low for x in ("..", "%2e", "%2f", "%5c", "\\")):
+        return None
+    return href
+
+
+def parse_historical_rows(volume_html, page_volume):
+    """Pair only a citation and an identified PDF in the same table row."""
+    entries, gaps = [], []
+    seen_ids = set()
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr\s*>", volume_html,
+                          flags=re.S | re.I):
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td\s*>", row,
+                           flags=re.S | re.I)
+        if len(cells) != 2:
+            continue
+        header = LinkParser()
+        header.feed(cells[0])
+        text = re.sub(r"\s+", " ", " ".join(header.text_parts)).strip()
+        links = LinkParser()
+        links.feed(cells[1])
+        grouped = {}
+        for href, label in links.anchors:
+            label = (label or "").strip()
+            if not label:
+                continue  # empty duplicate anchors on the source page
+            path = historical_pdf_path(href) or (href or "").strip()
+            grouped.setdefault(path, []).append(label)
+        if not grouped:
+            continue
+        m = HIST_HEADER_RE.search(text)
+        if not m:
+            gaps.append({"kind": "citation",
+                         "detail": "historical row without a recognized BIA/AG "
+                                   "citation: " + text})
+            continue
+        if int(m.group(2)) != page_volume or len(grouped) != 1:
+            gaps.append({"kind": "link",
+                         "detail": "historical row has a different volume or "
+                                   "ambiguous PDF links: " + text})
+            continue
+        path, labels = next(iter(grouped.items()))
+        id_m = re.fullmatch(r"ID\s*(\d+)", " ".join(labels))
+        if not historical_pdf_path(path) or not id_m:
+            gaps.append({"kind": "link",
+                         "detail": "historical row without a supported official "
+                                   "PDF link: " + text})
+            continue
+        decision_id = int(id_m.group(1))
+        expected = EXPECTED_IDS.get("%02d" % page_volume)
+        if expected is not None and decision_id not in expected:
+            gaps.append({"kind": "link",
+                         "detail": "historical decision ID outside volume %d: %s"
+                                   % (page_volume, decision_id)})
+            continue
+        if decision_id in seen_ids:
+            gaps.append({"kind": "link",
+                         "detail": "additional historical row for decision ID %s; "
+                                   "not paired: %s" % (decision_id, text)})
+            continue
+        seen_ids.add(decision_id)
+        name = m.group(1).strip()
+        entries.append({
+            "name": name,
+            "display_name": "Matter of " + name,
+            "cite_vol": int(m.group(2)),
+            "cite_page": int(m.group(3)),
+            "body": "AG" if m.group(4) == "A.G." else "BIA",
+            "year": int(m.group(5)),
+            "pdf_url": BASE + path,
+            "id": decision_id,
+        })
+    return entries, gaps
+
+
 def parse_volume_entries(volume_html, page_volume=None):
     """Pair each PDF link with its own entry's header citation.
 
@@ -273,6 +376,8 @@ def parse_volume_entries(volume_html, page_volume=None):
     older precedent, so whole-page citation counts always exceed
     PDF-link counts on real volume pages.
     """
+    if page_volume is not None and 8 <= page_volume <= 26:
+        return parse_historical_rows(volume_html, page_volume)
     parser = LinkParser()
     parser.feed(volume_html)
     page_text = " ".join(parser.text_parts)
@@ -507,7 +612,7 @@ def run_probe(fetcher, limit, data_dir="data"):
               "probing highest indexed volume %s" % volumes[-1],
               file=sys.stderr)
     current = volumes[-1]
-    vol_html = fetcher.get(BASE + "/eoir/volume-" + current).decode("utf-8", errors="replace")
+    vol_html = fetcher.get(volume_url(current)).decode("utf-8", errors="replace")
     entries, gaps = parse_volume_entries(vol_html, page_volume=int(current))
     if not entries:
         raise RuntimeError("probe failed: no entries paired on current "
@@ -548,6 +653,8 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
                 old_entries[e["pdf_url"]] = e
     run_notes = []
     prefetched = {}
+    backfill_chunk = None
+    current_vols = []
     if mode == "poll":
         index_html = fetcher.get(INDEX_URL).decode("utf-8", errors="replace")
         volumes = parse_volume_links(index_html)
@@ -591,13 +698,30 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
                 run_notes.append(
                     "next-volume %s probe failed (%s); not included"
                     % (nxt, str(exc)[:200]))
+        current_vols = list(todo_vols)
         # Auto-backfill: append the first plan chunk that still has a
         # volume below its expected count in the existing index.
         counts = {}
         for e in old_entries.values():
             if e.get("volume"):
                 counts[e["volume"]] = counts.get(e["volume"], 0) + 1
-        for chunk in BACKFILL_PLAN:
+        # Historical volumes include decisions by other bodies and
+        # scanned PDFs, so a count may never reach the source total.
+        # Rotate between incomplete chunks instead of starving the second.
+        candidates = []
+        for chunk_no, chunk in enumerate(BACKFILL_PLAN):
+            incomplete = [v for v in chunk
+                          if counts.get(v, 0) < (EXPECTED_COUNTS.get(v) or 0)]
+            if incomplete:
+                candidates.append(chunk_no)
+        previous_chunk = (load_json(manifest_path, {}) or {}).get("backfill_chunk")
+        if candidates:
+            later = [i for i in candidates
+                     if isinstance(previous_chunk, int) and i > previous_chunk]
+            backfill_chunk = later[0] if later else candidates[0]
+
+        for chunk_no in ([backfill_chunk] if backfill_chunk is not None else []):
+            chunk = BACKFILL_PLAN[chunk_no]
             incomplete = [v for v in chunk
                           if counts.get(v, 0) < (EXPECTED_COUNTS.get(v) or 0)]
             if incomplete:
@@ -649,6 +773,8 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
                 "(cumulative-index PDFs): phase 2, not in this run",
             ] + run_notes,
             "error": None,
+            "backfill_chunk": (backfill_chunk if mode == "poll"
+                               else old_manifest.get("backfill_chunk")),
         }
         index_payload = {
             "status": manifest["status"],
@@ -676,10 +802,27 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
         return manifest, all_entries
 
     for vol in todo_vols:
-        vol_html = prefetched.get(vol) or fetcher.get(
-            BASE + "/eoir/volume-" + vol).decode("utf-8", errors="replace")
-        page_entries_all, page_gaps = parse_volume_entries(
-            vol_html, page_volume=int(vol))
+        is_auto_backfill = mode == "poll" and vol not in current_vols
+        try:
+            vol_html = prefetched.get(vol) or fetcher.get(
+                volume_url(vol)).decode("utf-8", errors="replace")
+            page_entries_all, page_gaps = parse_volume_entries(
+                vol_html, page_volume=int(vol))
+            if mode == "poll" and not page_entries_all:
+                raise RuntimeError("volume %s: no decision entries paired" % vol)
+        except BlockedError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            if not is_auto_backfill:
+                raise
+            # A historical listing failure must not discard the daily
+            # update or completed volumes. Keep its old data and retry later.
+            error = "historical volume %s: %s" % (vol, str(exc)[:250])
+            failed.append({"volume": vol, "error": error})
+            run_notes.append(error)
+            print("WARNING: " + error, file=sys.stderr)
+            write_snapshot()
+            continue
         page_entries = page_entries_all
         if mode == "poll":
             page_entries = [e for e in page_entries if e["pdf_url"] not in old_entries]
@@ -690,6 +833,8 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
             try:
                 pdf = fetcher.get(entry["pdf_url"])
                 built, flat = build_entry(entry, pdf, now)
+            except BlockedError:
+                raise
             except Exception as exc:  # noqa: BLE001 - recorded, run continues
                 vol_failed.append({"id": entry["id"], "pdf_url": entry["pdf_url"],
                                    "error": str(exc)[:300]})

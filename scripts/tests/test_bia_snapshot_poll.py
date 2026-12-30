@@ -88,5 +88,113 @@ class CompactJsonTests(unittest.TestCase):
                 self.assertIn(e["id"], vol["terms"][e["name_key"]])
 
 
+
+import contextlib
+import io
+import bia_snapshot_poll as poll
+
+
+HISTORICAL = """
+<table>
+<tr><td>FLORES-ABARCA, 26 I&amp;N Dec. 922 (BIA 2017)</td>
+<td><a href="/media/883421/dl?inline">ID 3886</a> (PDF)</td></tr>
+<tr><td>Holding cites KIM, 26 I&amp;N Dec. 912 (BIA 2017)</td><td>none</td></tr>
+<tr><td>FITZPATRICK, 26 I&amp;N Dec. 559 (BIA 2015)</td>
+<td><a href="/file/3835pdf/download">ID</a><a href="/file/3835pdf/download">3835</a></td></tr>
+<tr><td>TIMA, 26 I&amp;N Dec. 839 (BIA 2016)</td>
+<td><a href="/d9/2023-11/3876.pdf">ID 3876</a><a href="/media/636646/dl?inline"> </a></td></tr>
+<tr><td>DHANASAR, 26 I&amp;N Dec. 884 (AAO 2016)</td>
+<td><a href="/media/871246/dl?inline">ID 3882</a></td></tr>
+<tr><td>OTHER, 25 I&amp;N Dec. 1 (BIA 2010)</td>
+<td><a href="/media/1/dl?inline">ID 3766</a></td></tr>
+<tr><td>EXTERNAL, 26 I&amp;N Dec. 2 (BIA 2010)</td>
+<td><a href="https://evil.example/media/1/dl?inline">ID 3767</a></td></tr>
+</table>
+"""
+
+
+class HistoricalTests(unittest.TestCase):
+    def test_historical_rows(self):
+        entries, _ = poll.parse_volume_entries(HISTORICAL, 26)
+        self.assertEqual([e["id"] for e in entries], [3886, 3835, 3876])
+        self.assertEqual(entries[0]["pdf_url"], "https://www.justice.gov/media/883421/dl?inline")
+        self.assertEqual(poll.volume_url("26"), "https://www.justice.gov/eoir/vll/intdec/nfvol26.html")
+        self.assertEqual(poll.volume_url("30"), "https://www.justice.gov/eoir/volume-30")
+
+    def run_poll(self, directory, failure=None, current=PAGE):
+        class Fake:
+            def get(inner, url):
+                if url == poll.INDEX_URL:
+                    return b'<a href="/eoir/volume-30">Volume 30</a>'
+                if url == poll.volume_url("30"):
+                    return current.encode()
+                if "/eoir/media/" in url:
+                    return b"pdf"
+                if failure:
+                    raise failure
+                if url == poll.volume_url("26"):
+                    return HISTORICAL.encode()
+                if poll.historical_pdf_path(url):
+                    return b"pdf"
+                raise RuntimeError("HTTP 404")
+        original = poll.extract_text
+        poll.extract_text = lambda _: "asylum " * 100
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                return poll.run_backfill_or_poll(Fake(), directory, "poll", "26-30", "2026-12-30T00:00:00Z")
+        finally:
+            poll.extract_text = original
+
+    def test_historical_failure_preserves_current_and_rotates(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.run_poll(d, RuntimeError("HTTP 404"))
+            index = poll.load_json(os.path.join(d, "bia-index.json"), {})
+            manifest = poll.load_json(os.path.join(d, "bia-manifest.json"), {})
+            self.assertEqual({e["id"] for e in index["entries"]}, {4268, 4267})
+            self.assertEqual(manifest["status"], "partial")
+            self.assertEqual(manifest["backfill_chunk"], 0)
+            self.run_poll(d)
+            manifest = poll.load_json(os.path.join(d, "bia-manifest.json"), {})
+            self.assertEqual(manifest["backfill_chunk"], 1)
+            self.run_poll(d)
+            index = poll.load_json(os.path.join(d, "bia-index.json"), {})
+            self.assertTrue({3886, 3835, 3876}.issubset({e["id"] for e in index["entries"]}))
+
+    def test_block_stops_and_empty_current_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(poll.BlockedError):
+                self.run_poll(d, poll.BlockedError("blocked"))
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(RuntimeError):
+                self.run_poll(d, current="<div>empty</div>")
+            self.assertFalse(os.path.exists(os.path.join(d, "bia-index.json")))
+
+        class BlockedPdf:
+            def __init__(self):
+                self.pdfs = 0
+            def get(inner, url):
+                if url == poll.INDEX_URL:
+                    return b'<a href="/eoir/volume-30">Volume 30</a>'
+                if url == poll.volume_url("30"):
+                    return PAGE.encode()
+                inner.pdfs += 1
+                raise poll.BlockedError("blocked")
+        with tempfile.TemporaryDirectory() as d:
+            f = BlockedPdf()
+            with contextlib.redirect_stdout(io.StringIO()):
+                with self.assertRaises(poll.BlockedError):
+                    poll.run_backfill_or_poll(f, d, "poll", "26-30", "2026-12-30T00:00:00Z")
+            self.assertEqual(f.pdfs, 1)
+
+
+class HistoricalCitationSpacingTests(unittest.TestCase):
+    def test_historical_citation_without_space_after_reporter(self):
+        page = ('<table><tr><td>BUTT, 26 I&amp;N Dec.108 (BIA 2013)</td>'
+                '<td><a href="/media/123/dl?inline">ID 3800</a></td></tr></table>')
+        entries, gaps = parse_volume_entries(page, page_volume=26)
+        self.assertEqual([(e["id"], e["cite_page"]) for e in entries], [(3800, 108)])
+        self.assertEqual(gaps, [])
+
+
 if __name__ == "__main__":
     unittest.main()
