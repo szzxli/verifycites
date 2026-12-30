@@ -274,7 +274,7 @@ HIST_PDF_RE = re.compile(
     r"|/eoir/vll/intdec/vol\d+/[^?#]+\.pdf)$"
 )
 HIST_HEADER_RE = re.compile(
-    r"^(.+?)\s*,\s*(\d+)\s+I&N(?:\s+Dec\.)?\s+(\d+)\s*"
+    r"^(.+?)\s*,\s*(\d+)\s+I&N(?:\s+Dec\.\s*|\s+)(\d+)\s*"
     r"\((BIA|A\.G\.)\s+(\d{4})\)"
 )
 

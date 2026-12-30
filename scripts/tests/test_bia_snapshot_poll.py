@@ -187,5 +187,14 @@ class HistoricalTests(unittest.TestCase):
             self.assertEqual(f.pdfs, 1)
 
 
+class HistoricalCitationSpacingTests(unittest.TestCase):
+    def test_historical_citation_without_space_after_reporter(self):
+        page = ('<table><tr><td>BUTT, 26 I&amp;N Dec.108 (BIA 2013)</td>'
+                '<td><a href="/media/123/dl?inline">ID 3800</a></td></tr></table>')
+        entries, gaps = parse_volume_entries(page, page_volume=26)
+        self.assertEqual([(e["id"], e["cite_page"]) for e in entries], [(3800, 108)])
+        self.assertEqual(gaps, [])
+
+
 if __name__ == "__main__":
     unittest.main()
