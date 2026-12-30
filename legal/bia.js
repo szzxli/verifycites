@@ -68,9 +68,18 @@ function biaTokenize(text) {
 }
 
 function biaHref(url) {
-  return typeof url === "string" &&
-    (url.indexOf(BIA_OFFICIAL_PREFIX) === 0 ||
-     url.indexOf(BIA_SCAN_PREFIX) === 0) ? url : "";
+  if (typeof url !== "string") return "";
+  if (url.indexOf(BIA_OFFICIAL_PREFIX) === 0 ||
+      url.indexOf(BIA_SCAN_PREFIX) === 0) return url;
+  var prefix = "https://www.justice.gov";
+  if (url.indexOf(prefix + "/") !== 0) return "";
+  var path = url.slice(prefix.length);
+  if (/(?:\.\.|%2e|%2f|%5c|\\)/i.test(path)) return "";
+  return (/^\/media\/\d+\/dl(?:\?inline)?$/.test(path) ||
+          /^\/file\/\d+pdf\/download$/.test(path) ||
+          /^\/d9\/[^?#]+\.pdf$/.test(path) ||
+          /^\/sites\/default\/files\/(?:eoir\/)?[^?#]+\.pdf$/.test(path))
+    ? url : "";
 }
 
 /* Pure: every query term must appear in a decision's indexed text. */

@@ -68,6 +68,7 @@ jobs:
       - name: Install PDF extraction library
         run: pip install pypdf
       - name: Run BIA snapshot poller
+        id: poll
         env:
           MODE: ${{ github.event.inputs.mode || 'poll' }}
           GROUP: ${{ github.event.inputs.volume_group || '26-30' }}
@@ -80,8 +81,11 @@ jobs:
           else
             python3 scripts/bia_snapshot_poll.py --mode poll
           fi
+      # Preserve completed-volume checkpoints if a later volume fails
+      # or the job times out. A failure before the first checkpoint
+      # writes no snapshot files.
       - name: Commit snapshot files if changed
-        if: ${{ github.event.inputs.mode != 'probe' }}
+        if: ${{ always() && github.event.inputs.mode != 'probe' && (steps.poll.outcome == 'success' || steps.poll.outcome == 'failure' || steps.poll.outcome == 'cancelled') }}
         run: |
           git config user.name "bia-snapshot-poller"
           git config user.email "bia-snapshot-poller@users.noreply.github.com"

@@ -53,6 +53,18 @@ assert.deepStrictEqual(biaSearch(index, vols, "of the").results, []);
 assert.strictEqual(biaHref("https://www.justice.gov/eoir/media/1/dl?inline"), "https://www.justice.gov/eoir/media/1/dl?inline");
 assert.strictEqual(biaHref("https://babel.hathitrust.org/cgi/pt?id=mdp.39015025344816&seq=45"), "https://babel.hathitrust.org/cgi/pt?id=mdp.39015025344816&seq=45");
 assert.strictEqual(biaHref("https://evil.example/x"), "");
+for (const u of [
+  "https://www.justice.gov/media/883421/dl?inline",
+  "https://www.justice.gov/file/3835pdf/download",
+  "https://www.justice.gov/d9/2023-11/3876.pdf",
+  "https://www.justice.gov/sites/default/files/pages/attachments/2016/03/10/3858.pdf"
+]) assert.strictEqual(biaHref(u), u);
+for (const u of [
+  "https://www.justice.gov.evil.example/media/1/dl?inline",
+  "https://www.justice.gov/media/1/other",
+  "https://www.justice.gov/sites/default/files/../evil.pdf",
+  "https://www.justice.gov/jmd/media/1/dl?inline"
+]) assert.strictEqual(biaHref(u), "");
 assert.strictEqual(biaHref("javascript:alert(1)"), "");
 
 // The committed snapshot loads and matches through the same function.
