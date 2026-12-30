@@ -12,8 +12,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import json
 import tempfile
 
-from bia_snapshot_poll import (name_key, name_terms, parse_volume_entries,
-                               tokenize, write_json)
+from bia_snapshot_poll import (BACKFILL_PLAN, EXPECTED_COUNTS, name_key,
+                               name_terms, parse_volume_entries, tokenize,
+                               volume_page_url, write_json)
 
 PAGE = """
 <div><p>ZETA, 30 I&N Dec. 203 (BIA 2026) <a href="/eoir/media/1/dl?inline">ID 4268</a></p>
@@ -28,6 +29,36 @@ class PairingTests(unittest.TestCase):
         entries, _gaps = parse_volume_entries(PAGE, page_volume=30)
         self.assertEqual([e["id"] for e in entries], [4268, 4267])
         self.assertEqual(entries[1]["display_name"], "Matter of YANG")
+
+    def test_older_volume_link_shapes_and_bodies(self):
+        # Shapes verified live 2026-12-30: bare-number anchors,
+        # /media/ and .pdf decision links, non-BIA deciding bodies.
+        page = """
+        <p>T-, 8 I&N Dec. 96 (A.C. 1958) <a href="/eoir/vll/intdec/vol08/Pg96.pdf">ID 0943</a> (PDF)</p>
+        <p>RABBANI, 12 I&N Dec. 15 (D.D. 1966) <a href="/eoir/vll/intdec/vol12/1679.pdf">1679</a> (PDF)</p>
+        <p>P. SINGH, 27 I&N Dec. 598 (BIA 2019) ID <a href="/media/1022166/dl?inline">3960</a> (PDF)</p>
+        <p>W-E-R-B-, 27 I&N Dec. 795 (BIA 2020) <a href="/d9/2023-11/3979.pdf">ID 3979</a><a href="/media/1053541/dl?inline"> </a> (PDF)</p>
+        """
+        entries, _gaps = parse_volume_entries(page)
+        self.assertEqual([e["id"] for e in entries], [943, 1679, 3960, 3979])
+        self.assertEqual([e["body"] for e in entries],
+                         ["A.C.", "D.D.", "BIA", "BIA"])
+
+    def test_volume_page_urls(self):
+        self.assertTrue(volume_page_url("26").endswith(
+            "/eoir/precedent-decisions-volume-26"))
+        self.assertTrue(volume_page_url("08").endswith(
+            "/eoir/precedent-decisions-volume-08"))
+        self.assertTrue(volume_page_url("30").endswith("/eoir/volume-30"))
+
+    def test_backfill_chunks_fit_one_run(self):
+        flat = [v for chunk in BACKFILL_PLAN for v in chunk]
+        self.assertEqual(sorted(flat),
+                         ["%02d" % v for v in range(8, 30)])
+        for chunk in BACKFILL_PLAN:
+            # 10s/request: keep each chunk well under the 6h cap so
+            # the workflow commit step still runs.
+            self.assertLess(sum(EXPECTED_COUNTS[v] for v in chunk), 1300)
 
     def test_gap_citations_deduped(self):
         _entries, gaps = parse_volume_entries(PAGE, page_volume=30)

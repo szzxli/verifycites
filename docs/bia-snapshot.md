@@ -72,9 +72,14 @@ citable authority).
   House terms likewise state government-produced materials are not
   copyright protected. eCFR programmatic access is limited to the
   developer APIs (this package does not touch eCFR at all).
-- Link shapes verified live: volume pages at /eoir/volume-NN;
-  decision PDFs at /eoir/media/<number>/dl?inline (legacy PDFs under
-  /sites/default/files/eoir/legacy/). Latest volume-30 entries seen
+- Link shapes verified live 2026-12-30: volume pages at
+  /eoir/volume-NN for volumes 27+ and
+  /eoir/precedent-decisions-volume-NN for volumes 08-26 (constructing
+  /eoir/volume-26 404s — that killed the 2026-12-28/29/30 backfill
+  runs); decision PDFs at /eoir/media/<number>/dl?inline and
+  /media/<number>/dl?inline, plus plain .pdf files under
+  /eoir/vll/intdec/, /sites/default/files/ and /d9/. Older volumes
+  also carry A.C./D.D./Reg. Comm. deciding bodies, recorded verbatim. Latest volume-30 entries seen
   live: ID 4266 N-L-U-, 30 I&N Dec. 195 (BIA 2026); ID 4265 MATA
   RODRIGUEZ, 30 I&N Dec. 191; ID 4264 MERCADER, 30 I&N Dec. 185.
   Page display omits the "Matter of" prefix; the indexer prepends it.
@@ -188,7 +193,11 @@ workflow is NOT moved to main before a merge decision. Until then:
 
 The connector has no workflow_dispatch route and cannot write
 workflow files, so backfill rides inside the daily scheduled poll.
-The plan is two chunks (newest first, ~1714/~1588 PDFs) and the
-poller checkpoints index/search/manifest after every volume, so an
-Actions 6-hour timeout loses at most the volume in flight; the next
-daily poll downloads only missing decisions and resumes.
+The plan is four chunks (newest first, at most ~1,140 PDFs each,
+roughly 3.5 hours at 10s/request) because the workflow commit step
+only runs when the poller exits 0 — a 6-hour timeout would discard
+the per-volume checkpoints inside the runner. A volume recorded in
+the manifest with no download failures counts as backfilled even
+below its expected count (pairing gaps are documented there); a
+volume with failures stays in the chunk and the next daily poll
+retries only its missing decisions.

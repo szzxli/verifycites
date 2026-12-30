@@ -42,7 +42,10 @@ function biaRenderScope(total, volumesPresent, legacyTotal) {
 var BIA_STOPWORDS = ("the and of to in a an is are was were be been being for with on at by from that this it as or not no has have had " +
   "will would can could should may might must shall upon which who whom whose when where under over after before between through during " +
   "also than then them they their his her its our your all any each per via into out").split(" ");
-var BIA_OFFICIAL_PREFIX = "https://www.justice.gov/eoir/";
+/* Older-volume decision PDFs live outside /eoir/ (e.g. /media/,
+   /sites/default/files/, /d9/ on justice.gov), so the official-link
+   check is the justice.gov origin, not the /eoir/ path. */
+var BIA_OFFICIAL_PREFIX = "https://www.justice.gov/";
 var BIA_SCAN_PREFIX = "https://babel.hathitrust.org/cgi/pt?id=";
 
 /* Same tokenizer as scripts/bia_snapshot_poll.py tokenize(): a run of
@@ -152,7 +155,7 @@ function renderBiaResults(view, updated) {
     var isLegacy = e.depth === "full-text" || e.depth === "index-only";
     var label = isLegacy
       ? (e.citation || "") + " \u2014 bound-volume decision (volumes 01\u201307)"
-      : (e.display_name || "") + ", " + (e.citation || "") + " (" + (e.body === "AG" ? "A.G." : "BIA") + " " + (e.year || "") + ")";
+      : (e.display_name || "") + ", " + (e.citation || "") + " (" + (e.body === "AG" ? "A.G." : (e.body || "BIA")) + " " + (e.year || "") + ")";
     if (href) {
       var a = document.createElement("a");
       a.href = href;

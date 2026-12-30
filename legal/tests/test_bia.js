@@ -52,6 +52,8 @@ assert.deepStrictEqual(biaSearch(index, vols, "of the").results, []);
 
 assert.strictEqual(biaHref("https://www.justice.gov/eoir/media/1/dl?inline"), "https://www.justice.gov/eoir/media/1/dl?inline");
 assert.strictEqual(biaHref("https://babel.hathitrust.org/cgi/pt?id=mdp.39015025344816&seq=45"), "https://babel.hathitrust.org/cgi/pt?id=mdp.39015025344816&seq=45");
+assert.strictEqual(biaHref("https://www.justice.gov/media/1022166/dl?inline"), "https://www.justice.gov/media/1022166/dl?inline");
+assert.strictEqual(biaHref("https://www.justice.gov/eoir/vll/intdec/vol12/1679.pdf"), "https://www.justice.gov/eoir/vll/intdec/vol12/1679.pdf");
 assert.strictEqual(biaHref("https://evil.example/x"), "");
 assert.strictEqual(biaHref("javascript:alert(1)"), "");
 

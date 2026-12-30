@@ -1,5 +1,6 @@
 Backfill of volumes 08-29 runs automatically inside the daily bia-snapshot-poll
 (poll mode appends the next incomplete chunk; see BACKFILL_PLAN in
-scripts/bia_snapshot_poll.py). Two chunks, newest first, with a checkpoint
-write after every volume. Requested 2026-12-27; expected complete after two
-daily runs. This file is documentation only.
+scripts/bia_snapshot_poll.py). Four chunks, newest first, with a checkpoint
+write after every volume. Requested 2026-12-27; chunking revised 2026-12-30
+after the first three runs failed on wrong volume-page URLs. This file is
+documentation only.
