@@ -64,9 +64,11 @@ Design rules (do not weaken them without recording why):
     the next poll diff picks it up again).
   * Run status. Exit 0 means the run completed enumeration; the
     manifest says "complete" only when failed[] is empty, otherwise
-    "partial" with the failed list. Exit 1 means enumeration failed
-    or the run was blocked: nothing is written. A backfill group that
-    exits 1 must be re-run whole (no mid-group checkpoint in v1).
+    "partial" with the failed list; a single volume page failing is
+    recorded the same way and the run continues with the remaining
+    volumes, so checkpointed volumes still commit. Exit 1 means the
+    run was blocked (403/429) or enumeration failed before any
+    volume completed.
   * No user data, no credentials, no secrets anywhere in this script,
     its output, or its logs. Certificates are verified by default.
     ``--insecure`` exists ONLY for local debugging and must never be
@@ -88,12 +90,13 @@ Modes:
     cumulative-index PDFs) and are a recorded phase-2 gap, not
     silently skipped: requesting them exits 2 upfront.
   * poll — daily freshness: index page plus the current (highest)
-    volume page only; downloads PDFs only for decisions absent from
-    the existing index. Older volumes are static and not re-fetched.
+    volume page, plus the next incomplete auto-backfill chunk of
+    volumes 08-29 (see BACKFILL_PLAN); downloads PDFs only for
+    decisions absent from the existing index.
 
-GitHub Actions job time is capped at 6 hours, so backfill is chunked
-into groups sized to finish inside one run at 10s/request
-(08-10, 11-13, 14-19, 20-25, 26-30). Dispatch one group per run.
+GitHub Actions job time is capped at 6 hours and the workflow commit
+step only runs when this script exits 0, so backfill chunks are
+sized to finish well inside one run at 10s/request.
 """
 
 import argparse
@@ -129,19 +132,25 @@ EXPECTED_COUNTS = {
     "20": 142, "21": 98, "22": 100, "23": 100, "24": 102, "25": 123,
     "26": 121, "27": 98, "28": 100, "29": 155, "30": None,
 }
-# Auto-backfill plan for poll mode (2026-12-27): the connector cannot
-# write workflow files and has no workflow_dispatch route, so the
-# daily scheduled poll also backfills the next incomplete chunk of
-# volumes 08-29, newest first. Two chunks (~1714/~1588 PDFs at
-# 10s/request plus transfer) instead of three: the run checkpoints
-# after every volume (see write_snapshot), so hitting the 6-hour
-# Actions cap loses at most the volume in flight and the next daily
-# poll resumes with only the missing decisions. Once every volume
-# 08-29 matches its expected count, poll is poll-only again.
+# Auto-backfill plan for poll mode (2026-12-27, revised 2026-12-30):
+# the connector cannot write workflow files and has no
+# workflow_dispatch route, so the daily scheduled poll also backfills
+# the next incomplete chunk of volumes 08-29, newest first. Four
+# chunks of at most ~1,140 PDFs: at 10s/request plus transfer each
+# chunk finishes in roughly 3.5 hours, well inside the 6-hour Actions
+# cap. That margin matters because the workflow's commit step only
+# runs when the poller step succeeds, so a timeout would discard the
+# per-volume checkpoints written inside the runner. A volume counts
+# as backfilled once a run has recorded it in the manifest with no
+# download failures; pairing gaps and IDs absent from the volume page
+# are documented in the manifest and do not block later chunks (the
+# page counts never reach EXPECTED_COUNTS for several volumes).
+# Once every volume 08-29 is recorded, poll is poll-only again.
 BACKFILL_PLAN = [
-    ["26", "27", "28", "29", "20", "21", "22", "23", "24", "25",
-     "17", "18", "19", "16"],
-    ["14", "15", "11", "12", "13", "08", "09", "10"],
+    ["29", "28", "27", "26", "25", "24", "23", "22", "21", "20"],
+    ["19", "18", "17", "16", "15", "14"],
+    ["13", "12", "11", "10"],
+    ["09", "08"],
 ]
 
 EXPECTED_IDS = {
@@ -172,14 +181,44 @@ EXPECTED_IDS = {
 
 # Name may carry an ", et al." suffix (e.g. "S-D-F-, et al., 30 I&N
 # Dec. 353 (BIA 2026)", first seen 2026-12-26); keep it in the name.
+# The deciding body is BIA/A.G. in recent volumes but A.C., D.D.,
+# Reg. Comm. and similar in older ones (verified live 2026-12-30 on
+# volumes 08/12/20/26); accept any short body label before the year
+# and record it verbatim instead of dropping those decisions.
 CITATION_RE = re.compile(
     r"([A-Z0-9][A-Z0-9\-\.\s&]*?(?:,\s*et al\.)?)\s*,\s*(\d+)\s+I&N Dec\.\s*(\d+)\s*"
-    r"\((BIA|A\.G\.)\s*(\d{4})\)"
+    r"\(([A-Z][A-Za-z. ]{0,24}?)\s*(\d{4})\)"
 )
 ID_TEXT_RE = re.compile(r"ID\s*(\d+)")
-PDF_HREF_RE = re.compile(r"^/eoir/media/\d+/dl(\?inline)?$")
+# Decision PDF link shapes verified live 2026-12-30 across volumes
+# 08-30: /eoir/media/<n>/dl and /media/<n>/dl (newer), plus plain
+# .pdf files under the EOIR virtual law library, the legacy
+# attachments tree, and /d9/ (older). The /jmd/media site-chrome
+# link is deliberately not matched.
+PDF_HREF_RE = re.compile(
+    r"^(?:https://www\.justice\.gov)?/(?:"
+    r"(?:eoir/)?media/\d+/dl(?:\?inline)?"
+    r"|eoir/vll/intdec/vol\d+/[^/]+\.pdf"
+    r"|sites/default/files/(?:eoir/)?(?:legacy|pages)/.*\.pdf"
+    r"|d\d+/.*\.pdf)$")
 LEGACY_HREF_RE = re.compile(r"^/sites/default/files/eoir/legacy/.*\.pdf$")
-VOLUME_HREF_RE = re.compile(r"^/eoir/volume-(\d+)$")
+VOLUME_HREF_RE = re.compile(
+    r"^(?:https://www\.justice\.gov)?/eoir/(?:volume-(\d+)"
+    r"|precedent-decisions-volume-(\d+)"
+    r"|listing-volume-(\d+)-decisions)$")
+
+
+def volume_page_url(vol):
+    """EOIR volume page URL. Only volumes 27+ live at
+    /eoir/volume-NN; volumes 08-26 live at
+    /eoir/precedent-decisions-volume-NN (the old nfvolNN.html pages
+    redirect there). Constructing /eoir/volume-26 404s, which is
+    what killed the 2026-12-28/29/30 backfill runs."""
+    if int(vol) >= 27:
+        return BASE + "/eoir/volume-" + vol
+    return BASE + "/eoir/precedent-decisions-volume-" + vol
+
+
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 STOPWORDS = {
     "the", "and", "of", "to", "in", "a", "an", "is", "are", "was", "were",
@@ -261,7 +300,7 @@ def parse_volume_links(index_html):
     for href, _text in parser.anchors:
         m = VOLUME_HREF_RE.match((href or "").strip())
         if m:
-            volumes.append(m.group(1).zfill(2))
+            volumes.append(next(g for g in m.groups() if g).zfill(2))
     return sorted(set(volumes))
 
 
@@ -286,7 +325,8 @@ def parse_volume_entries(volume_html, page_volume=None):
             "display_name": "Matter of " + name,
             "cite_vol": int(m.group(2)),
             "cite_page": int(m.group(3)),
-            "body": "AG" if m.group(4) == "A.G." else "BIA",
+            "body": "AG" if m.group(4).strip() == "A.G."
+                    else m.group(4).strip(),
             "year": int(m.group(5)),
         })
     pdf_links = []
@@ -295,8 +335,22 @@ def parse_volume_entries(volume_html, page_volume=None):
         href = (href or "").strip()
         if not (PDF_HREF_RE.match(href) or LEGACY_HREF_RE.match(href)):
             continue
-        id_m = ID_TEXT_RE.search(text or "")
         anchor_text = re.sub(r"\s+", " ", text or "").strip()
+        if not anchor_text:
+            # Empty-text duplicate links sit next to the real ID link
+            # on some volume pages; they carry no pairing signal.
+            continue
+        id_m = ID_TEXT_RE.search(text or "")
+        entry_id = int(id_m.group(1)) if id_m else None
+        if entry_id is None and anchor_text.isdigit():
+            # Older pages use a bare number as the anchor text, with
+            # "ID" outside the link or absent entirely.
+            entry_id = int(anchor_text)
+        if entry_id is None:
+            # ...or the interim decision number is the PDF filename.
+            stem = re.search(r"/(\d+)(?:_[a-z]+)?\.pdf$", href)
+            if stem:
+                entry_id = int(stem.group(1))
         anchor_start = None
         anchor_end = None
         if anchor_text:
@@ -307,7 +361,7 @@ def parse_volume_entries(volume_html, page_volume=None):
                 search_from = anchor_end
         pdf_links.append({
             "pdf_url": urllib.parse.urljoin(BASE, href),
-            "id": int(id_m.group(1)) if id_m else None,
+            "id": entry_id,
             "anchor_start": anchor_start,
             "anchor_end": anchor_end,
         })
@@ -507,7 +561,7 @@ def run_probe(fetcher, limit, data_dir="data"):
               "probing highest indexed volume %s" % volumes[-1],
               file=sys.stderr)
     current = volumes[-1]
-    vol_html = fetcher.get(BASE + "/eoir/volume-" + current).decode("utf-8", errors="replace")
+    vol_html = fetcher.get(volume_page_url(current)).decode("utf-8", errors="replace")
     entries, gaps = parse_volume_entries(vol_html, page_volume=int(current))
     if not entries:
         raise RuntimeError("probe failed: no entries paired on current "
@@ -575,7 +629,7 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
             nxt = "%02d" % (int(current) + 1)
             try:
                 nxt_html = fetcher.get(
-                    BASE + "/eoir/volume-" + nxt).decode(
+                    volume_page_url(nxt)).decode(
                         "utf-8", errors="replace")
                 nxt_entries, _nxt_gaps = parse_volume_entries(
                     nxt_html, page_volume=int(nxt))
@@ -591,15 +645,19 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
                 run_notes.append(
                     "next-volume %s probe failed (%s); not included"
                     % (nxt, str(exc)[:200]))
-        # Auto-backfill: append the first plan chunk that still has a
-        # volume below its expected count in the existing index.
-        counts = {}
-        for e in old_entries.values():
-            if e.get("volume"):
-                counts[e["volume"]] = counts.get(e["volume"], 0) + 1
+        # Auto-backfill: append the first plan chunk with a volume
+        # not yet recorded as backfilled in the manifest. A recorded
+        # volume with no download failures is done even when its
+        # paired count is below EXPECTED_COUNTS (pairing gaps and
+        # IDs absent from the page are in the manifest); a volume
+        # with recorded failures is retried, downloading only the
+        # decisions still missing from the index.
+        recorded = (load_json(manifest_path, {}) or {}).get("volumes") or {}
         for chunk in BACKFILL_PLAN:
-            incomplete = [v for v in chunk
-                          if counts.get(v, 0) < (EXPECTED_COUNTS.get(v) or 0)]
+            incomplete = [
+                v for v in chunk
+                if not (recorded.get(v, {}).get("found_on_page")
+                        and not recorded.get(v, {}).get("failed"))]
             if incomplete:
                 todo_vols.extend(v for v in chunk if v not in todo_vols)
                 run_notes.append(
@@ -676,8 +734,33 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
         return manifest, all_entries
 
     for vol in todo_vols:
-        vol_html = prefetched.get(vol) or fetcher.get(
-            BASE + "/eoir/volume-" + vol).decode("utf-8", errors="replace")
+        try:
+            vol_html = prefetched.get(vol) or fetcher.get(
+                volume_page_url(vol)).decode("utf-8", errors="replace")
+        except BlockedError:
+            raise
+        except Exception as exc:  # noqa: BLE001 - recorded, run continues
+            # One volume page failing must not discard the volumes
+            # already checkpointed in this run (the workflow commit
+            # step is skipped when the poller exits non-zero, which
+            # is how the 2026-12-28/29/30 runs lost even the new
+            # volume-30 decision). Record it and move on; the chunk
+            # stays incomplete, so the next daily poll retries it.
+            per_volume[vol] = {
+                "found_on_page": 0,
+                "pairing_gaps": 0,
+                "pairing_gap_sample": [],
+                "expected_count": EXPECTED_COUNTS.get(vol),
+                "new_downloaded": 0,
+                "failed": 1,
+                "missing_ids": [],
+                "extraction_short": 0,
+            }
+            failed.append({"volume": vol, "error": str(exc)[:300]})
+            print("volume %s: page fetch failed: %s" % (vol, exc),
+                  file=sys.stderr)
+            write_snapshot()
+            continue
         page_entries_all, page_gaps = parse_volume_entries(
             vol_html, page_volume=int(vol))
         page_entries = page_entries_all
@@ -690,6 +773,8 @@ def run_backfill_or_poll(fetcher, data_dir, mode, volume_group, now):
             try:
                 pdf = fetcher.get(entry["pdf_url"])
                 built, flat = build_entry(entry, pdf, now)
+            except BlockedError:
+                raise
             except Exception as exc:  # noqa: BLE001 - recorded, run continues
                 vol_failed.append({"id": entry["id"], "pdf_url": entry["pdf_url"],
                                    "error": str(exc)[:300]})
