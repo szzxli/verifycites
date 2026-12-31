@@ -3,6 +3,474 @@
     {
       "source": "Europe PMC",
       "kind": "paper",
+      "title_or_case_name": "Benchmarking Large Language Models against Human Norms for Chinese Lexical-Semantic Properties",
+      "identifier": "10.31234/zcda9_v1",
+      "url": "https://europepmc.org/article/PPR/PPR1405322",
+      "date": "2026-12-31",
+      "doi": "10.31234/zcda9_v1",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Benchmarking Large Language Models against Human Norms for Chinese Lexical-Semantic Properties",
+      "identifier": "10.31234/zcda9",
+      "url": "https://europepmc.org/article/PPR/PPR1405321",
+      "date": "2026-12-31",
+      "doi": "10.31234/zcda9",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Sculpting the spiral: a third-year clinical reasoning curriculum.",
+      "identifier": "10.1515/dx-2026-0118",
+      "url": "https://europepmc.org/article/MED/43257566",
+      "date": "2026-12-31",
+      "doi": "10.1515/dx-2026-0118",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Kolmogorov-Arnold Network-Driven Dynamic Multiscale Time-Frequency Network for Explainable Seizure Prediction.",
+      "identifier": "10.1142/s0129065727500432",
+      "url": "https://europepmc.org/article/MED/43257525",
+      "date": "2026-12-31",
+      "doi": "10.1142/s0129065727500432",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Efficacy of Nonenzymatic Stromal Vascular Fraction for the Treatment of Androgenetic Alopecia: A Split-Scalp Randomized Controlled Trial With Trichoscopic Assessment.",
+      "identifier": "10.1097/dss.0000000000005527",
+      "url": "https://europepmc.org/article/MED/43257027",
+      "date": "2026-12-31",
+      "doi": "10.1097/dss.0000000000005527",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Pharmacovigilance Analysis of Adverse Events Reported With Injectable Deoxycholic Acid.",
+      "identifier": "10.1097/dss.0000000000005506",
+      "url": "https://europepmc.org/article/MED/43257021",
+      "date": "2026-12-31",
+      "doi": "10.1097/dss.0000000000005506",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Diagnostic teamwork between primary care providers and clinical pathologists: a work system analysis.",
+      "identifier": "10.1515/dx-2026-0180",
+      "url": "https://europepmc.org/article/MED/43256929",
+      "date": "2026-12-31",
+      "doi": "10.1515/dx-2026-0180",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Neural coupling reorganization after stroke: from multi-scale decoupling to neuromodulator-oscillation constrained recovery.",
+      "identifier": "10.1515/revneuro-2026-0242",
+      "url": "https://europepmc.org/article/MED/43256814",
+      "date": "2026-12-31",
+      "doi": "10.1515/revneuro-2026-0242",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Practical tools for improving hemoglobinopathy screening interpretations: a three-year retrospective study of rare hemoglobin variants in Alberta, Canada.",
+      "identifier": "10.1515/cclm-2026-1689",
+      "url": "https://europepmc.org/article/MED/43256762",
+      "date": "2026-12-31",
+      "doi": "10.1515/cclm-2026-1689",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Implementing a care bundle to prevent ventilator-associated pneumonia in an adult intensive care unit: a best practice implementation project.",
+      "identifier": "10.1097/xeb.0000000000000685",
+      "url": "https://europepmc.org/article/MED/43256679",
+      "date": "2026-12-31",
+      "doi": "10.1097/xeb.0000000000000685",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Bone health in pediatric congenital adrenal hyperplasia: the potential impact of glucocorticoid exposure and other associated factors.",
+      "identifier": "10.1515/jpem-2026-0382",
+      "url": "https://europepmc.org/article/MED/43256656",
+      "date": "2026-12-31",
+      "doi": "10.1515/jpem-2026-0382",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Presentation characteristics and limited biochemical prediction of permanent vs. transient hypothyroidism in infants referred from newborn TSH screening: a single-center cohort.",
+      "identifier": "10.1515/jpem-2026-0773",
+      "url": "https://europepmc.org/article/MED/43254619",
+      "date": "2026-12-31",
+      "doi": "10.1515/jpem-2026-0773",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "January 2027 Translations.",
+      "identifier": "10.1097/dcr.0000000000004574",
+      "url": "https://europepmc.org/article/MED/43253558",
+      "date": "2026-12-31",
+      "doi": "10.1097/dcr.0000000000004574",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Incomplete Linear Staple Excision in Modified Single-Stapled Technique: Mechanical Implications.",
+      "identifier": "10.1097/dcr.0000000000004420",
+      "url": "https://europepmc.org/article/MED/43253557",
+      "date": "2026-12-31",
+      "doi": "10.1097/dcr.0000000000004420",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "We Change.",
+      "identifier": "10.1097/dcr.0000000000004506",
+      "url": "https://europepmc.org/article/MED/43253556",
+      "date": "2026-12-31",
+      "doi": "10.1097/dcr.0000000000004506",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Emergency Department Visits Related to Anxiety and Depression - United States, 2022-2025.",
+      "identifier": "10.15585/mmwr.mm7550a2",
+      "url": "https://europepmc.org/article/MED/43253319",
+      "date": "2026-12-31",
+      "doi": "10.15585/mmwr.mm7550a2",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "QuickStats: Percentage* of Adults Aged ≥18 Years with Any Difficulty Seeing Even When Wearing Glasses or Contact Lenses, by Age Group - United States, 2025.",
+      "identifier": "10.15585/mmwr.mm7550a3",
+      "url": "https://europepmc.org/article/MED/43253313",
+      "date": "2026-12-31",
+      "doi": "10.15585/mmwr.mm7550a3",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Injuries and Deaths Related to Pedal Bicycles, Electric Bicycles, and Electric Scooters - Washington, 2020-2025.",
+      "identifier": "10.15585/mmwr.mm7550a1",
+      "url": "https://europepmc.org/article/MED/43253298",
+      "date": "2026-12-31",
+      "doi": "10.15585/mmwr.mm7550a1",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "MBC Report.",
+      "identifier": "europepmc:43163682",
+      "url": "https://europepmc.org/article/MED/43163682",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Urine Output may be Sufficient, Yet Lactate Trends Better Reflect Recovery in Burn Resuscitation.",
+      "identifier": "europepmc:43163693",
+      "url": "https://europepmc.org/article/MED/43163693",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Acute Management of Electrical Scalp Burns with Calvarial Involvement: Case Reports.",
+      "identifier": "europepmc:43163686",
+      "url": "https://europepmc.org/article/MED/43163686",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Epidemiological Analysis of Burns-Related Mortality and Morbidity in Pakistan (2001-2021): Findings from the Global Burden of Disease Database.",
+      "identifier": "europepmc:43163684",
+      "url": "https://europepmc.org/article/MED/43163684",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Acute Kidney Injury in Severely Burned Patients: Incidence, Risk Factors and Outcomes. A Mono-Centric Study from Morocco.",
+      "identifier": "europepmc:43163678",
+      "url": "https://europepmc.org/article/MED/43163678",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "[Prevention of Psychological Disorders in Burn Patients].",
+      "identifier": "europepmc:43163674",
+      "url": "https://europepmc.org/article/MED/43163674",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Clarification Regarding Two Related Publications.",
+      "identifier": "europepmc:43163670",
+      "url": "https://europepmc.org/article/MED/43163670",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Solvable Lie algebras satisfying the standard identity of degree five",
+      "identifier": "2612.48930",
+      "url": "https://arxiv.org/abs/2612.48930",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Jump-induced quantum exceptional points in the dissipative Jaynes-Cummings model",
+      "identifier": "2612.48929",
+      "url": "https://arxiv.org/abs/2612.48929",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Density of Vertex-Transitive Graphs in the Homomorphism Order",
+      "identifier": "2612.48928",
+      "url": "https://arxiv.org/abs/2612.48928",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "AI Agents Replacing Human Players: Application in Game Balancing",
+      "identifier": "2612.48927",
+      "url": "https://arxiv.org/abs/2612.48927",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Recursive Integration-By-Parts Reduction and Differential Equations for Schwarzschild Perturbations at Arbitrary Order",
+      "identifier": "2612.48926",
+      "url": "https://arxiv.org/abs/2612.48926",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts",
+      "identifier": "2612.48925",
+      "url": "https://arxiv.org/abs/2612.48925",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Bifurcation of quasilinear overdetermined problems from cylinders",
+      "identifier": "2612.48924",
+      "url": "https://arxiv.org/abs/2612.48924",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "ECHO-TRUST: Cross-Fitted Intervention-Aware Evidence Routing for Robust Breast Ultrasound Recognition",
+      "identifier": "2612.48923",
+      "url": "https://arxiv.org/abs/2612.48923",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Lepton Number Violation in the Type-II Seesaw Model at a Muon Collider",
+      "identifier": "2612.48922",
+      "url": "https://arxiv.org/abs/2612.48922",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "The Finite Model Property for IKt4 and IKtS4",
+      "identifier": "2612.48921",
+      "url": "https://arxiv.org/abs/2612.48921",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Frobenius deformations of Ramanujan's $\\frac1π$-series",
+      "identifier": "2612.48920",
+      "url": "https://arxiv.org/abs/2612.48920",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "SAVSEN: Multi-channel Audio-Visual Speech Enhancement for Spatial Audio with Wearable Arrays",
+      "identifier": "2612.48919",
+      "url": "https://arxiv.org/abs/2612.48919",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "The Frobenius homomorphism for hyper Yangians",
+      "identifier": "2612.48918",
+      "url": "https://arxiv.org/abs/2612.48918",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala",
+      "identifier": "2612.48917",
+      "url": "https://arxiv.org/abs/2612.48917",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "On sets with many determined $(d+1)$-rich hyperplanes",
+      "identifier": "2612.48916",
+      "url": "https://arxiv.org/abs/2612.48916",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+      "identifier": "2612.48915",
+      "url": "https://arxiv.org/abs/2612.48915",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Sparsity and Microscopic Uniqueness in Divergence-Regularized Quadratic Optimal Transport",
+      "identifier": "2612.48914",
+      "url": "https://arxiv.org/abs/2612.48914",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Combinatorial transference theorems with sharp thresholds",
+      "identifier": "2612.48913",
+      "url": "https://arxiv.org/abs/2612.48913",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Harish-Chandra theorem for two-parameter quantum groups: II. Centers in all ranks and a non-isomorphism theorem",
+      "identifier": "2612.48912",
+      "url": "https://arxiv.org/abs/2612.48912",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Degree sets for fields with small extensions",
+      "identifier": "2612.48911",
+      "url": "https://arxiv.org/abs/2612.48911",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "One Nanomagnet, Four Lattices: Programming the Microwave Response of Artificial Spin Ice",
+      "identifier": "2612.48910",
+      "url": "https://arxiv.org/abs/2612.48910",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "NIP and distality of enriched structures, and tame expansions of $(\\mathbb{N},<)$ and the real field",
+      "identifier": "2612.48909",
+      "url": "https://arxiv.org/abs/2612.48909",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Complex geometric optics and the local Calderón problem",
+      "identifier": "2612.48908",
+      "url": "https://arxiv.org/abs/2612.48908",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Sharp stability thresholds for sinusoidal $n$-jets on the $β$-plane",
+      "identifier": "2612.48907",
+      "url": "https://arxiv.org/abs/2612.48907",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Entropy and dynamical aspects of subfactors",
+      "identifier": "2612.48906",
+      "url": "https://arxiv.org/abs/2612.48906",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T04:59:31Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
       "title_or_case_name": "Resistance training on bioelectrical impedance parameters in postmenopausal women",
       "identifier": "europepmc:PMC13893310",
       "url": "https://europepmc.org/article/PMC/PMC13893310",
@@ -4613,6 +5081,222 @@
       "first_seen": "2026-12-23T22:06:32Z"
     },
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NATIONAL FEDERATION OF FEDERAL EMPLOYEES, IAM, AFL-CIO, ET AL. V. UNITED STATES DEPARTMENT OF AGRICU",
+      "identifier": "26-8113",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/23/26-8113.pdf",
+      "date": "2026-12-23",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "IXTA, ET AL. V. ARNETT, ET AL.",
+      "identifier": "24-4549",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/22/24-4549.pdf",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SINGH V. BLANCHE",
+      "identifier": "25-5867",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/22/25-5867.pdf",
+      "date": "2026-12-22",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",
+      "identifier": "26-187",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/26-187.pdf",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NABATMAMA V. ROSS MORGAN AND COMPANY, INC., ET AL.",
+      "identifier": "25-2755",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-2755.pdf",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",
+      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724_order.pdf",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724_order.pdf",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ERWINE V. WESTBROOK, ET AL.",
+      "identifier": "25-3136",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-3136.pdf",
+      "date": "2026-12-21",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. LEMUS-LARA",
+      "identifier": "24-1011",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/18/24-1011.pdf",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "COUNTY OF KING, ET AL. V. TURNER, ET AL.",
+      "identifier": "25-3664",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/18/25-3664.pdf",
+      "date": "2026-12-18",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "STATE OF ARIZONA V. UNITED STATES INTERNAL REVENUE SERVICE, ET AL.",
+      "identifier": "25-273",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-273.pdf",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "CENTER FOR FOOD SAFETY, ET AL. V. UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, ET AL.",
+      "identifier": "25-437",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-437.pdf",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SANCHEZ V. BONTA",
+      "identifier": "24-5566",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/24-5566.pdf",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "Q.M., ET AL. V. COUNTY OF LOS ANGELES, ET AL.",
+      "identifier": "25-2520",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-2520.pdf",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ABERHA V. BLANCHE",
+      "identifier": "24-3126",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/10/24-3126.pdf",
+      "date": "2026-12-10",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "STATE OF WASHINGTON, ET AL. V. TRUMP, ET AL.",
+      "identifier": "25-1922",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/25-1922.pdf",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "RODRIGUEZ-COLORADO V. BLANCHE",
+      "identifier": "25-1160",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/25-1160.pdf",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "MARCH FOR OUR LIVES IDAHO, ET AL. V. MCGRANE",
+      "identifier": "24-6376",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/24-6376.pdf",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "J. H., ET AL. V. SEATTLE PUBLIC SCHOOLS",
+      "identifier": "24-1882",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/24-1882.pdf",
+      "date": "2026-12-08",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BAIRD V. BONTA",
+      "identifier": "24-565",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/24-565.pdf",
+      "date": "2026-12-08",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "AFFINITY CREDIT UNION, ET AL. V. APPLE INC.",
+      "identifier": "26-6623",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/01/26-6623.pdf",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "CITY OF BUFFALO, ET AL. V. HYUNDAI MOTOR AMERICA, INC., ET AL.",
+      "identifier": "24-2350",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/01/24-2350.pdf",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "CENTER FOR BIOLOGICAL DIVERSITY V. UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, ET AL.",
+      "identifier": "23-2946",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/23-2946.pdf",
+      "date": "2026-11-30",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "DONAHUE, ET AL. V. UNION PACIFIC RAILROAD COMPANY",
+      "identifier": "25-3767",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/25-3767.pdf",
+      "date": "2026-11-30",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BLANKINSHIP V. UNION PACIFIC RAILROAD COMPANY",
+      "identifier": "25-432",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/25-432.pdf",
+      "date": "2026-11-30",
+      "first_seen": "2026-12-23T22:06:32Z"
+    },
+    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
@@ -4835,222 +5519,6 @@
       "identifier": "2612.37731",
       "url": "https://arxiv.org/abs/2612.37731",
       "date": "2026-12-22",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NATIONAL FEDERATION OF FEDERAL EMPLOYEES, IAM, AFL-CIO, ET AL. V. UNITED STATES DEPARTMENT OF AGRICU",
-      "identifier": "26-8113",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/23/26-8113.pdf",
-      "date": "2026-12-23",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "IXTA, ET AL. V. ARNETT, ET AL.",
-      "identifier": "24-4549",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/22/24-4549.pdf",
-      "date": "2026-12-22",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SINGH V. BLANCHE",
-      "identifier": "25-5867",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/22/25-5867.pdf",
-      "date": "2026-12-22",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",
-      "identifier": "26-187",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/26-187.pdf",
-      "date": "2026-12-21",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NABATMAMA V. ROSS MORGAN AND COMPANY, INC., ET AL.",
-      "identifier": "25-2755",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-2755.pdf",
-      "date": "2026-12-21",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "NATIONAL TPS ALLIANCE, ET AL. V. MULLIN, ET AL.",
-      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724_order.pdf",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-5724_order.pdf",
-      "date": "2026-12-21",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ERWINE V. WESTBROOK, ET AL.",
-      "identifier": "25-3136",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/21/25-3136.pdf",
-      "date": "2026-12-21",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. LEMUS-LARA",
-      "identifier": "24-1011",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/18/24-1011.pdf",
-      "date": "2026-12-18",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "COUNTY OF KING, ET AL. V. TURNER, ET AL.",
-      "identifier": "25-3664",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/18/25-3664.pdf",
-      "date": "2026-12-18",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "STATE OF ARIZONA V. UNITED STATES INTERNAL REVENUE SERVICE, ET AL.",
-      "identifier": "25-273",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-273.pdf",
-      "date": "2026-12-11",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "CENTER FOR FOOD SAFETY, ET AL. V. UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, ET AL.",
-      "identifier": "25-437",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-437.pdf",
-      "date": "2026-12-11",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SANCHEZ V. BONTA",
-      "identifier": "24-5566",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/24-5566.pdf",
-      "date": "2026-12-11",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "Q.M., ET AL. V. COUNTY OF LOS ANGELES, ET AL.",
-      "identifier": "25-2520",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/11/25-2520.pdf",
-      "date": "2026-12-11",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ABERHA V. BLANCHE",
-      "identifier": "24-3126",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/10/24-3126.pdf",
-      "date": "2026-12-10",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "STATE OF WASHINGTON, ET AL. V. TRUMP, ET AL.",
-      "identifier": "25-1922",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/25-1922.pdf",
-      "date": "2026-12-09",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "RODRIGUEZ-COLORADO V. BLANCHE",
-      "identifier": "25-1160",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/25-1160.pdf",
-      "date": "2026-12-09",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "MARCH FOR OUR LIVES IDAHO, ET AL. V. MCGRANE",
-      "identifier": "24-6376",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/09/24-6376.pdf",
-      "date": "2026-12-09",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "J. H., ET AL. V. SEATTLE PUBLIC SCHOOLS",
-      "identifier": "24-1882",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/24-1882.pdf",
-      "date": "2026-12-08",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BAIRD V. BONTA",
-      "identifier": "24-565",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/24-565.pdf",
-      "date": "2026-12-08",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "AFFINITY CREDIT UNION, ET AL. V. APPLE INC.",
-      "identifier": "26-6623",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/01/26-6623.pdf",
-      "date": "2026-12-01",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "CITY OF BUFFALO, ET AL. V. HYUNDAI MOTOR AMERICA, INC., ET AL.",
-      "identifier": "24-2350",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/01/24-2350.pdf",
-      "date": "2026-12-01",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "CENTER FOR BIOLOGICAL DIVERSITY V. UNITED STATES ENVIRONMENTAL PROTECTION AGENCY, ET AL.",
-      "identifier": "23-2946",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/23-2946.pdf",
-      "date": "2026-11-30",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "DONAHUE, ET AL. V. UNION PACIFIC RAILROAD COMPANY",
-      "identifier": "25-3767",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/25-3767.pdf",
-      "date": "2026-11-30",
-      "first_seen": "2026-12-23T22:06:32Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BLANKINSHIP V. UNION PACIFIC RAILROAD COMPANY",
-      "identifier": "25-432",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/30/25-432.pdf",
-      "date": "2026-11-30",
       "first_seen": "2026-12-23T22:06:32Z"
     },
     {
@@ -5970,6 +6438,24 @@
       "first_seen": "2026-11-26T07:12:03Z"
     },
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. TRAN",
+      "identifier": "26-7372",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/25/26-7372.pdf",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-26T07:12:03Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. RAMIREZ",
+      "identifier": "26-7369",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/25/26-7369.pdf",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-26T07:12:03Z"
+    },
+    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "MidasTUI: Instant Tangible User Interfaces for Wearable Displays using Everyday Objects",
@@ -6191,24 +6677,6 @@
       "title_or_case_name": "Bound Entanglement with Negative Partial Transpose Exists",
       "identifier": "2611.34921",
       "url": "https://arxiv.org/abs/2611.34921",
-      "date": "2026-11-25",
-      "first_seen": "2026-11-26T07:12:03Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. TRAN",
-      "identifier": "26-7372",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/25/26-7372.pdf",
-      "date": "2026-11-25",
-      "first_seen": "2026-11-26T07:12:03Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "USA V. RAMIREZ",
-      "identifier": "26-7369",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/25/26-7369.pdf",
       "date": "2026-11-25",
       "first_seen": "2026-11-26T07:12:03Z"
     },
@@ -7466,6 +7934,33 @@
       "first_seen": "2026-11-23T23:29:49Z"
     },
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ESTATE OF JOSEPH H. DAHER V. LSH CO., ET AL.",
+      "identifier": "24-5398",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/24-5398.pdf",
+      "date": "2026-11-23",
+      "first_seen": "2026-11-23T23:29:49Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "HONOLULU CIVIL BEAT, INC. V. FEDERAL BUREAU OF INVESTIGATION",
+      "identifier": "25-2383",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/25-2383.pdf",
+      "date": "2026-11-23",
+      "first_seen": "2026-11-23T23:29:49Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "ASHLOCK V. ASHLOCK, ET AL.",
+      "identifier": "25-3759",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/25-3759.pdf",
+      "date": "2026-11-23",
+      "first_seen": "2026-11-23T23:29:49Z"
+    },
+    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "Ohmic warm inflation",
@@ -7688,33 +8183,6 @@
       "identifier": "2611.27962",
       "url": "https://arxiv.org/abs/2611.27962",
       "date": "2026-11-20",
-      "first_seen": "2026-11-23T23:29:49Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ESTATE OF JOSEPH H. DAHER V. LSH CO., ET AL.",
-      "identifier": "24-5398",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/24-5398.pdf",
-      "date": "2026-11-23",
-      "first_seen": "2026-11-23T23:29:49Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "HONOLULU CIVIL BEAT, INC. V. FEDERAL BUREAU OF INVESTIGATION",
-      "identifier": "25-2383",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/25-2383.pdf",
-      "date": "2026-11-23",
-      "first_seen": "2026-11-23T23:29:49Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "ASHLOCK V. ASHLOCK, ET AL.",
-      "identifier": "25-3759",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/23/25-3759.pdf",
-      "date": "2026-11-23",
       "first_seen": "2026-11-23T23:29:49Z"
     },
     {
@@ -9039,6 +9507,24 @@
       "first_seen": "2026-11-20T19:41:05Z"
     },
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "BROWN V. ADAMSON, ET AL.",
+      "identifier": "25-730",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-730.pdf",
+      "date": "2026-11-20",
+      "first_seen": "2026-11-20T19:41:05Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SHILLING V. COUNTY OF SAN DIEGO, ET AL.",
+      "identifier": "25-291",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-291.pdf",
+      "date": "2026-11-20",
+      "first_seen": "2026-11-20T19:41:05Z"
+    },
+    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "Entropy Products and the Extremal Limit That Never Comes",
@@ -9261,24 +9747,6 @@
       "identifier": "2611.26605",
       "url": "https://arxiv.org/abs/2611.26605",
       "date": "2026-11-19",
-      "first_seen": "2026-11-20T19:41:05Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "BROWN V. ADAMSON, ET AL.",
-      "identifier": "25-730",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-730.pdf",
-      "date": "2026-11-20",
-      "first_seen": "2026-11-20T19:41:05Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SHILLING V. COUNTY OF SAN DIEGO, ET AL.",
-      "identifier": "25-291",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/20/25-291.pdf",
-      "date": "2026-11-20",
       "first_seen": "2026-11-20T19:41:05Z"
     },
     {
@@ -13446,136 +13914,6 @@
       "first_seen": "2026-11-13T14:03:45Z"
     },
     {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Adverse Childhood Experiences and the Occupational Performance of U.S. Service Members-A Cross-Sectional Study.",
-      "identifier": "10.1093/milmed/usag487",
-      "url": "https://europepmc.org/article/MED/43021724",
-      "date": "2026-11-13",
-      "doi": "10.1093/milmed/usag487",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Influence of sex, puberty, and childhood psychopathology on developmental trajectories of the visual P300 across adolescence.",
-      "identifier": "10.1093/chidev/aacag213",
-      "url": "https://europepmc.org/article/MED/43021723",
-      "date": "2026-11-13",
-      "doi": "10.1093/chidev/aacag213",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Pharmacogenomics of antidiabetic agents: current evidence and implications for precision medicine.",
-      "identifier": "10.1515/dmpt-2025-0091",
-      "url": "https://europepmc.org/article/MED/43021722",
-      "date": "2026-11-13",
-      "doi": "10.1515/dmpt-2025-0091",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "An effective approach for the management of men's sexual dysfunction via local administration of Sildenafil/cyclodextrin-loaded hydrogels.",
-      "identifier": "10.1080/03639045.2026.2760406",
-      "url": "https://europepmc.org/article/MED/43021721",
-      "date": "2026-11-13",
-      "doi": "10.1080/03639045.2026.2760406",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Threshold-triggered microneedle applicators: converting user-applied force into reproducible dissolving microneedle insertion for global vaccination.",
-      "identifier": "10.1080/17425247.2026.2764429",
-      "url": "https://europepmc.org/article/MED/43021720",
-      "date": "2026-11-13",
-      "doi": "10.1080/17425247.2026.2764429",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Thermal tolerance and life history responses of Eupeodes corollae (Diptera: Syrphidae) to elevated temperatures.",
-      "identifier": "10.1093/jee/toag341",
-      "url": "https://europepmc.org/article/MED/43021719",
-      "date": "2026-11-13",
-      "doi": "10.1093/jee/toag341",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "A brief intervention highlighting counter-stereotypical role models changes children's gender stereotypes about values and careers.",
-      "identifier": "10.1093/chidev/aacag192",
-      "url": "https://europepmc.org/article/MED/43021718",
-      "date": "2026-11-13",
-      "doi": "10.1093/chidev/aacag192",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Halochromic composite materials for self-indicating wound-healing textiles: a review.",
-      "identifier": "10.1515/znc-2026-0215",
-      "url": "https://europepmc.org/article/MED/43021717",
-      "date": "2026-11-13",
-      "doi": "10.1515/znc-2026-0215",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Readability and quality of online information on GLP-1 receptor agonists in inflammatory bowel disease.",
-      "identifier": "10.1093/ibd/izag239",
-      "url": "https://europepmc.org/article/MED/43021714",
-      "date": "2026-11-13",
-      "doi": "10.1093/ibd/izag239",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Comment on \"Identification of DCS risk factors in recreational diving: multifactorial model based on the DAN DSL Database 2024\".",
-      "identifier": "10.5603/imh.112295",
-      "url": "https://europepmc.org/article/MED/43021713",
-      "date": "2026-11-13",
-      "doi": "10.5603/imh.112295",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "RIPK2 influences bone metastasis in prostate cancer through macrophage-tumor cell interaction: a mechanistic study.",
-      "identifier": "10.23736/s2724-6051.26.07040-0",
-      "url": "https://europepmc.org/article/MED/43021712",
-      "date": "2026-11-13",
-      "doi": "10.23736/s2724-6051.26.07040-0",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "BAP1 Promotes Apoptosis in Glioblastoma by Stabilizing IP3 Receptor 3 to Modulate Calcium Signaling.",
-      "identifier": "10.1177/15330338261508174",
-      "url": "https://europepmc.org/article/MED/43021711",
-      "date": "2026-11-13",
-      "doi": "10.1177/15330338261508174",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "From Paper to Pixels: The Final Print Issue of Clinical Chemistry.",
-      "identifier": "10.1093/clinchem/hvag159",
-      "url": "https://europepmc.org/article/MED/43021710",
-      "date": "2026-11-13",
-      "doi": "10.1093/clinchem/hvag159",
-      "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "The full Gaia colour-magnitude diagram with white dwarfs reveals a declining Milky Way star formation history",
@@ -13799,126 +14137,6 @@
       "url": "https://arxiv.org/abs/2611.17313",
       "date": "2026-11-12",
       "first_seen": "2026-11-13T14:03:45Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "ENPP1 deficiency in siblings with apparently discordant phenotypes: case report and a review of the literature.",
-      "identifier": "10.1515/jpem-2026-0664",
-      "url": "https://europepmc.org/article/MED/43018541",
-      "date": "2026-11-13",
-      "doi": "10.1515/jpem-2026-0664",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Somatic Symptom Disorder Improved With Lamotrigine.",
-      "identifier": "10.1097/jcp.0000000000002287",
-      "url": "https://europepmc.org/article/MED/43018468",
-      "date": "2026-11-13",
-      "doi": "10.1097/jcp.0000000000002287",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Concurrent Urticaria/Angioedema and Acute Accommodation Dysfunction With Visual Acuity Loss Associated With Oral Methylphenidate in a Child With ADHD: Case Report.",
-      "identifier": "10.1097/jcp.0000000000002289",
-      "url": "https://europepmc.org/article/MED/43018460",
-      "date": "2026-11-13",
-      "doi": "10.1097/jcp.0000000000002289",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Optimization of PEG precipitation for macroprolactinemia screening.",
-      "identifier": "10.1515/cclm-2026-1812",
-      "url": "https://europepmc.org/article/MED/43018388",
-      "date": "2026-11-13",
-      "doi": "10.1515/cclm-2026-1812",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Predictors of cervical lymphatic spread in papillary thyroid microcarcinoma: clinical and pathological determinants.",
-      "identifier": "10.1097/cad.0000000000001853",
-      "url": "https://europepmc.org/article/MED/43018248",
-      "date": "2026-11-13",
-      "doi": "10.1097/cad.0000000000001853",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Maternal psychological distress and child psychosocial functioning in girls with central precocious puberty: a prospective study before and after GnRH analogue treatment.",
-      "identifier": "10.1515/jpem-2026-0428",
-      "url": "https://europepmc.org/article/MED/43018165",
-      "date": "2026-11-13",
-      "doi": "10.1515/jpem-2026-0428",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Long-term outcomes of biodegradable- versus durable-polymer drug-eluting stents in patients with advanced chronic kidney disease undergoing percutaneous coronary intervention: a 7-year retrospective cohort study.",
-      "identifier": "10.1097/mca.0000000000001691",
-      "url": "https://europepmc.org/article/MED/43017910",
-      "date": "2026-11-13",
-      "doi": "10.1097/mca.0000000000001691",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Age-adjusted baseline D-dimer predicts thrombotic events during readmission in anticoagulated patients with non-valvular atrial fibrillation",
-      "identifier": "10.21203/rs.3.rs-11220651/v1",
-      "url": "https://europepmc.org/article/PPR/PPR1365149",
-      "date": "2026-11-13",
-      "doi": "10.21203/rs.3.rs-11220651/v1",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Automated Intracranial Aneurysm Detection and Size Extraction from Imaging Reports Using a Dual-Model Transformer Framework",
-      "identifier": "10.21203/rs.3.rs-11435195/v1",
-      "url": "https://europepmc.org/article/PPR/PPR1365148",
-      "date": "2026-11-13",
-      "doi": "10.21203/rs.3.rs-11435195/v1",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Performance evaluation and microstructural characterization of multi-scale hybrid fiber-reinforced high-content solid waste-based repair materials",
-      "identifier": "10.21203/rs.3.rs-11412626/v1",
-      "url": "https://europepmc.org/article/PPR/PPR1365147",
-      "date": "2026-11-13",
-      "doi": "10.21203/rs.3.rs-11412626/v1",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Development and acceptability of a structured postoperative feedback tool for cataract surgery training (cataRANT)",
-      "identifier": "10.21203/rs.3.rs-11451209/v1",
-      "url": "https://europepmc.org/article/PPR/PPR1365146",
-      "date": "2026-11-13",
-      "doi": "10.21203/rs.3.rs-11451209/v1",
-      "first_seen": "2026-11-13T05:29:05Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Calcium Signaling Enhances Bostrycin Biosynthesis in Nigrospora sphaerica HCH285: Transcriptomic Insights into Metabolic Regulation",
-      "identifier": "10.21203/rs.3.rs-11147586/v1",
-      "url": "https://europepmc.org/article/PPR/PPR1365145",
-      "date": "2026-11-13",
-      "doi": "10.21203/rs.3.rs-11147586/v1",
-      "first_seen": "2026-11-13T05:29:05Z"
     },
     {
       "source": "arXiv",
@@ -14931,6 +15149,24 @@
       "first_seen": "2026-11-06T22:46:50Z"
     },
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "LINDSAY HECOX, ET AL V. MADISON KENYON, ET AL",
+      "identifier": "20-35815",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/05/20-35815.pdf",
+      "date": "2026-11-05",
+      "first_seen": "2026-11-06T05:30:03Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "LINDSAY HECOX, ET AL V. BRADLEY LITTLE, ET AL",
+      "identifier": "20-35813",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/05/20-35813.pdf",
+      "date": "2026-11-05",
+      "first_seen": "2026-11-06T05:30:03Z"
+    },
+    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "BeAR: The Bern Atmospheric Retrieval code - A GPU-accelerated framework for low-resolution, high-resolution, and joint retrievals of exoplanet atmospheres",
@@ -15152,24 +15388,6 @@
       "title_or_case_name": "Towards interpreting any residual stream direction by scaling activation inversion",
       "identifier": "2611.08465",
       "url": "https://arxiv.org/abs/2611.08465",
-      "date": "2026-11-05",
-      "first_seen": "2026-11-06T05:30:03Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "LINDSAY HECOX, ET AL V. MADISON KENYON, ET AL",
-      "identifier": "20-35815",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/05/20-35815.pdf",
-      "date": "2026-11-05",
-      "first_seen": "2026-11-06T05:30:03Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "LINDSAY HECOX, ET AL V. BRADLEY LITTLE, ET AL",
-      "identifier": "20-35813",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/05/20-35813.pdf",
       "date": "2026-11-05",
       "first_seen": "2026-11-06T05:30:03Z"
     },
@@ -15435,6 +15653,15 @@
       "first_seen": "2026-11-04T23:18:35Z"
     },
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
+      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/03/26-7303_order_en_banc.pdf",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/03/26-7303_order_en_banc.pdf",
+      "date": "2026-11-03",
+      "first_seen": "2026-11-04T05:10:48Z"
+    },
+    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "Boundary $c\\leq1$ Liouville CFT from the Bootstrap",
@@ -15663,10 +15890,19 @@
       "source": "Ninth Circuit",
       "kind": "legal",
       "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
-      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/03/26-7303_order_en_banc.pdf",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/03/26-7303_order_en_banc.pdf",
-      "date": "2026-11-03",
-      "first_seen": "2026-11-04T05:10:48Z"
+      "identifier": "26-7303",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303.pdf",
+      "date": "2026-11-02",
+      "first_seen": "2026-11-03T13:45:12Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
+      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303_31_order.pdf",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303_31_order.pdf",
+      "date": "2026-11-02",
+      "first_seen": "2026-11-03T13:45:12Z"
     },
     {
       "source": "arXiv",
@@ -15890,24 +16126,6 @@
       "title_or_case_name": "Lee-Yang theorems for $q$-deformed oscillators and doubly-scaled SYK",
       "identifier": "2611.03624",
       "url": "https://arxiv.org/abs/2611.03624",
-      "date": "2026-11-02",
-      "first_seen": "2026-11-03T13:45:12Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
-      "identifier": "26-7303",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303.pdf",
-      "date": "2026-11-02",
-      "first_seen": "2026-11-03T13:45:12Z"
-    },
-    {
-      "source": "Ninth Circuit",
-      "kind": "legal",
-      "title_or_case_name": "SERVICE EMPLOYEES INTERNATIONAL UNION, ET AL. V. DOJ - UNITED STATES DEPARTMENT OF JUSTICE, ET AL.",
-      "identifier": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303_31_order.pdf",
-      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/11/02/26-7303_31_order.pdf",
       "date": "2026-11-02",
       "first_seen": "2026-11-03T13:45:12Z"
     },
@@ -16769,231 +16987,6 @@
       "first_seen": "2026-10-28T04:28:13Z"
     },
     {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Retriever-Free Retrieval: Navigating Documents with Decision Models",
-      "identifier": "2610.35868",
-      "url": "https://arxiv.org/abs/2610.35868",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Quantum dynamics on the sparse Erdős-Rényi graph",
-      "identifier": "2610.35867",
-      "url": "https://arxiv.org/abs/2610.35867",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Center-of-Mass Interpretation of Evolution Strategies",
-      "identifier": "2610.35865",
-      "url": "https://arxiv.org/abs/2610.35865",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Auto-Research Arena: Benchmarking and Advancing Auto-Research in Language Modeling",
-      "identifier": "2610.35866",
-      "url": "https://arxiv.org/abs/2610.35866",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "VibeVideoBench:Evaluating Multimodal Agents on Code-Driven Video Generation",
-      "identifier": "2610.35864",
-      "url": "https://arxiv.org/abs/2610.35864",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Complete entropy contraction from conditional hyperboundedness",
-      "identifier": "2610.35863",
-      "url": "https://arxiv.org/abs/2610.35863",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Learning Force-Reactive Humanoid Loco-Manipulation",
-      "identifier": "2610.35862",
-      "url": "https://arxiv.org/abs/2610.35862",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Stable homotopy theory of higher categories with adjoints",
-      "identifier": "2610.35861",
-      "url": "https://arxiv.org/abs/2610.35861",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Direct measurement of the ${}^{23}\\mathrm{Mg}(p, γ){}^{24}\\mathrm{Al}$ reaction using the DRAGON recoil separator and a hybrid array of $γ$-ray detectors",
-      "identifier": "2610.35860",
-      "url": "https://arxiv.org/abs/2610.35860",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "An $O(n^{0.1537})$-Coloring Algorithm for 3-Colorable Graphs",
-      "identifier": "2610.35859",
-      "url": "https://arxiv.org/abs/2610.35859",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Optimal tradeoffs between variance and sensitivity, via Hellinger-Kantorovich geometry",
-      "identifier": "2610.35858",
-      "url": "https://arxiv.org/abs/2610.35858",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Do vision models know that three is three?",
-      "identifier": "2610.35857",
-      "url": "https://arxiv.org/abs/2610.35857",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "On the stability of learning",
-      "identifier": "2610.35856",
-      "url": "https://arxiv.org/abs/2610.35856",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Collinear and Coplanar Altermagnetism in a Penrose Quasicrystal",
-      "identifier": "2610.35855",
-      "url": "https://arxiv.org/abs/2610.35855",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "FL4N: Feed-forward Latent Model for 4D Novel View Synthesis",
-      "identifier": "2610.35854",
-      "url": "https://arxiv.org/abs/2610.35854",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Adequacy radii for stepped-wedge trials with time-varying effects",
-      "identifier": "2610.35853",
-      "url": "https://arxiv.org/abs/2610.35853",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Differentiable Contact Dynamics for Legged Locomotion: Policy Learning and Contact-Implicit Trajectory Optimization",
-      "identifier": "2610.35852",
-      "url": "https://arxiv.org/abs/2610.35852",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Nonprehensile Robotic Catching Using Virtual Constraints",
-      "identifier": "2610.35851",
-      "url": "https://arxiv.org/abs/2610.35851",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "OSWAM: An Effective World Action Model with One-Step Action Generation",
-      "identifier": "2610.35850",
-      "url": "https://arxiv.org/abs/2610.35850",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Interaction of Strong X-mode Waves with Magnetized Pair Plasmas",
-      "identifier": "2610.35849",
-      "url": "https://arxiv.org/abs/2610.35849",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Exploring the Tractability Frontier of Hylland-Zeckhauser Models",
-      "identifier": "2610.35848",
-      "url": "https://arxiv.org/abs/2610.35848",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Patient-specific rubric-based evaluation of large language models across longitudinal cancer care",
-      "identifier": "2610.35847",
-      "url": "https://arxiv.org/abs/2610.35847",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Preserve to Expand: Source-Aware Adaptation and Model Merging for Multilingual LLM-Based ASR",
-      "identifier": "2610.35846",
-      "url": "https://arxiv.org/abs/2610.35846",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Work Agents: Systems, Capabilities, and Optimization",
-      "identifier": "2610.35845",
-      "url": "https://arxiv.org/abs/2610.35845",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
-      "source": "arXiv",
-      "kind": "paper",
-      "title_or_case_name": "Bodyseismography (BSG): Theoretical Foundation and Numerical Modeling",
-      "identifier": "2610.35844",
-      "url": "https://arxiv.org/abs/2610.35844",
-      "date": "2026-10-26",
-      "first_seen": "2026-10-27T21:53:40Z"
-    },
-    {
       "source": "Ninth Circuit",
       "kind": "legal",
       "title_or_case_name": "BERKELEY HOMELESS UNION, ET AL. V. CITY OF BERKELEY, ET AL.",
@@ -17219,6 +17212,231 @@
       "first_seen": "2026-10-27T21:53:40Z"
     },
     {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Retriever-Free Retrieval: Navigating Documents with Decision Models",
+      "identifier": "2610.35868",
+      "url": "https://arxiv.org/abs/2610.35868",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Quantum dynamics on the sparse Erdős-Rényi graph",
+      "identifier": "2610.35867",
+      "url": "https://arxiv.org/abs/2610.35867",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Center-of-Mass Interpretation of Evolution Strategies",
+      "identifier": "2610.35865",
+      "url": "https://arxiv.org/abs/2610.35865",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Auto-Research Arena: Benchmarking and Advancing Auto-Research in Language Modeling",
+      "identifier": "2610.35866",
+      "url": "https://arxiv.org/abs/2610.35866",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "VibeVideoBench:Evaluating Multimodal Agents on Code-Driven Video Generation",
+      "identifier": "2610.35864",
+      "url": "https://arxiv.org/abs/2610.35864",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Complete entropy contraction from conditional hyperboundedness",
+      "identifier": "2610.35863",
+      "url": "https://arxiv.org/abs/2610.35863",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Learning Force-Reactive Humanoid Loco-Manipulation",
+      "identifier": "2610.35862",
+      "url": "https://arxiv.org/abs/2610.35862",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Stable homotopy theory of higher categories with adjoints",
+      "identifier": "2610.35861",
+      "url": "https://arxiv.org/abs/2610.35861",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Direct measurement of the ${}^{23}\\mathrm{Mg}(p, γ){}^{24}\\mathrm{Al}$ reaction using the DRAGON recoil separator and a hybrid array of $γ$-ray detectors",
+      "identifier": "2610.35860",
+      "url": "https://arxiv.org/abs/2610.35860",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "An $O(n^{0.1537})$-Coloring Algorithm for 3-Colorable Graphs",
+      "identifier": "2610.35859",
+      "url": "https://arxiv.org/abs/2610.35859",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Optimal tradeoffs between variance and sensitivity, via Hellinger-Kantorovich geometry",
+      "identifier": "2610.35858",
+      "url": "https://arxiv.org/abs/2610.35858",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Do vision models know that three is three?",
+      "identifier": "2610.35857",
+      "url": "https://arxiv.org/abs/2610.35857",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "On the stability of learning",
+      "identifier": "2610.35856",
+      "url": "https://arxiv.org/abs/2610.35856",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Collinear and Coplanar Altermagnetism in a Penrose Quasicrystal",
+      "identifier": "2610.35855",
+      "url": "https://arxiv.org/abs/2610.35855",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "FL4N: Feed-forward Latent Model for 4D Novel View Synthesis",
+      "identifier": "2610.35854",
+      "url": "https://arxiv.org/abs/2610.35854",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Adequacy radii for stepped-wedge trials with time-varying effects",
+      "identifier": "2610.35853",
+      "url": "https://arxiv.org/abs/2610.35853",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Differentiable Contact Dynamics for Legged Locomotion: Policy Learning and Contact-Implicit Trajectory Optimization",
+      "identifier": "2610.35852",
+      "url": "https://arxiv.org/abs/2610.35852",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Nonprehensile Robotic Catching Using Virtual Constraints",
+      "identifier": "2610.35851",
+      "url": "https://arxiv.org/abs/2610.35851",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "OSWAM: An Effective World Action Model with One-Step Action Generation",
+      "identifier": "2610.35850",
+      "url": "https://arxiv.org/abs/2610.35850",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Interaction of Strong X-mode Waves with Magnetized Pair Plasmas",
+      "identifier": "2610.35849",
+      "url": "https://arxiv.org/abs/2610.35849",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Exploring the Tractability Frontier of Hylland-Zeckhauser Models",
+      "identifier": "2610.35848",
+      "url": "https://arxiv.org/abs/2610.35848",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Patient-specific rubric-based evaluation of large language models across longitudinal cancer care",
+      "identifier": "2610.35847",
+      "url": "https://arxiv.org/abs/2610.35847",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Preserve to Expand: Source-Aware Adaptation and Model Merging for Multilingual LLM-Based ASR",
+      "identifier": "2610.35846",
+      "url": "https://arxiv.org/abs/2610.35846",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Work Agents: Systems, Capabilities, and Optimization",
+      "identifier": "2610.35845",
+      "url": "https://arxiv.org/abs/2610.35845",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
+      "source": "arXiv",
+      "kind": "paper",
+      "title_or_case_name": "Bodyseismography (BSG): Theoretical Foundation and Numerical Modeling",
+      "identifier": "2610.35844",
+      "url": "https://arxiv.org/abs/2610.35844",
+      "date": "2026-10-26",
+      "first_seen": "2026-10-27T21:53:40Z"
+    },
+    {
       "source": "Supreme Court",
       "kind": "legal",
       "title_or_case_name": "FCC v. Brown",
@@ -17229,7 +17447,7 @@
     }
   ],
   "meta": {
-    "last_poll": "2026-12-30T23:16:11Z",
+    "last_poll": "2026-12-31T04:59:31Z",
     "sources": [
       {
         "name": "Ninth Circuit",
