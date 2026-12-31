@@ -212,7 +212,7 @@ function normalizeRefHeading(md) {
   return md.replace(REF_HEADING_INLINE_RE, '$1\n$2');
 }
 const FENCE_RE = /```[\s\S]*?```/g;
-const SENT_SPLIT_RE = /(?<=[.!?])\s+(?=[A-Z0-9"'“(\[])/;
+const SENT_SPLIT_RE = /(?<=[.!?][)\]"'”’]*)\s+(?=[A-Z0-9"'“(\[])/;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const gesc = s => String(s || '').replace(/[&<>"]/g,
@@ -383,11 +383,17 @@ function cutReferences(md) {
 /* A line that opens a reference. Used so a pasted list is never glued
  * together at a period: "Author, I. (YYYY)" and "[1]" / "[@key]" / "1."
  * start a new entry even when the previous line has no blank line after it. */
-function vpIsReferenceLineStart(line) {
+function vpIsReferenceLineStart(line, inRefs) {
   const s = String(line || '').trim();
   if (!s || s.startsWith('#')) return false;
   if (/^\[(?:@)?[^\]]+\]\s+\S/.test(s)) return true;
-  if (/^\d{1,3}[.)]\s+\S/.test(s)) return true;
+  /* A numbered line is a reference entry only if it looks like one (a year,
+   * a DOI/arXiv/URL, or "Surname, I."). A numbered section heading such as
+   * "4. Leak-Free Protocol, Rule-Failure Taxonomy, and DoS Bounds." used to
+   * start a reference block that swallowed the following paragraphs. */
+  if (/^\d{1,3}[.)]\s+\S/.test(s)
+      && (inRefs || /\b(?:19|20)\d{2}[a-z]?\b/.test(s) || /\b10\.\d{4,9}\//.test(s) || /arxiv|https?:\/\//i.test(s)
+          || /^\d{1,3}[.)]\s+[A-Z][A-Za-z'’-]+,\s*[A-Z]\./.test(s) || /\bet al\b/i.test(s))) return true;
   if (/^[A-Z][A-Za-z'’\-]+,\s*[A-Z]\./.test(s) && /\((?:19|20)\d{2}[a-z]?\)/.test(s)) return true;
   /* Vancouver style: "Smith J. 2020. Title. doi:..." — surname plus
    * initial(s), then a bare year. Without this the line reads as prose,
@@ -406,7 +412,7 @@ function vpIsReferenceLineStart(line) {
 function vpSplitProseSentences(text) {
   let prot = text;
   ABBREV.forEach((ab, i) => { prot = prot.split(ab).join('\u0000' + i + '\u0000'); });
-  return prot.split(SENT_SPLIT_RE).map(p => {
+  return prot.split(SENT_SPLIT_RE).flatMap(x => x.split(VP_BULLET_SPLIT_RE)).map(p => {
     ABBREV.forEach((ab, i) => { p = p.split('\u0000' + i + '\u0000').join(ab); });
     return p.split(/\s+/).join(' ').trim();
   }).filter(Boolean);
@@ -491,15 +497,114 @@ function markersInSentence(sent) {
   return found;
 }
 
+/* Running headers and footers from PDF/DOCX extraction (a page number,
+ * "[Authors TBD]", a repeated short title line) land in the middle of a
+ * sentence and glue unrelated text into one claim. A line that is only a
+ * page number, or a short line that repeats on 3+ pages, is dropped. */
+function vpStripRunningHeaders(text) {
+  const lines = String(text || '').replace(/\f/g, '\n').split('\n');
+  const counts = new Map();
+  for (const ln of lines) {
+    const k = ln.trim().replace(/^\d{1,3}\s+/, '').replace(/\s+\d{1,3}$/, '').trim();
+    if (k && k.length <= 90) counts.set(k, (counts.get(k) || 0) + 1);
+  }
+  return lines.filter(ln => {
+    const t = ln.trim();
+    if (!t) return true;
+    const k = t.replace(/^\d{1,3}\s+/, '').replace(/\s+\d{1,3}$/, '').trim();
+    if (/^\[(?:authors?|affiliation)\s+tbd\]$/i.test(k)) return false;
+    if (k && k.length <= 90 && (counts.get(k) || 0) >= 3 && !/\[\d/.test(t) && !/[.!?]["')\]]?$/.test(t)) return false;
+    return true;
+  }).join('\n');
+}
+
+/* A sentence that ends right before a list bullet ("... ancestry. – White-box")
+ * is still a sentence end. */
+const VP_BULLET_SPLIT_RE = /(?<=[.!?])\s+(?=[\u2013\u2014\u2022]\s)/;
+
+/* ---------------- claim scope for one citation marker ----------------
+ * Support checks (specifics, NLI) must read the clause attached to THIS
+ * marker, not the whole sentence or paragraph: a paragraph cites several
+ * works, and its numbers, section numbers and venue names usually belong
+ * to the citing paper. The scope starts after the previous citation marker,
+ * clause punctuation (; :), a list item marker or a section heading, and
+ * ends at the end of the marker's own clause. */
+const VP_MARKER_RE = /\[(?:@?[^\[\]]{1,60})\]|\((?:https?:\/\/)?(?:dx\.)?doi\.org\/[^\s)]+\)|\b10\.\d{4,9}\/[^\s\]]+|\barXiv:\s*\d{4}\.\d{4,5}(?:v\d+)?|\([A-Z][A-Za-z'’-]+(?:\s+(?:et al\.|and|&)\s+[A-Z][A-Za-z'’-]+)*,?\s*(?:19|20)\d{2}[a-z]?\)/g;
+function vpMarkerSpans(sent) {
+  const spans = [];
+  let m;
+  VP_MARKER_RE.lastIndex = 0;
+  while ((m = VP_MARKER_RE.exec(sent))) {
+    const raw = m[0];
+    if (raw.startsWith('[') && !/^(?:\[\d|\[@)/.test(raw)) continue;   // [TBD], [Authors TBD]
+    spans.push([m.index, m.index + raw.length]);
+    if (raw.length === 0) VP_MARKER_RE.lastIndex++;
+  }
+  return spans;
+}
+function vpClaimScope(sent, citeRaw, citeId, citeType) {
+  const s = String(sent || '');
+  const raw = String(citeRaw || '');
+  let spans = vpMarkerSpans(s);
+  let idx = -1, end = -1;
+  // locate this marker: a span whose text equals the marker, or a group
+  // marker ("[11,15]") that contains this numeric id
+  for (const [a, b] of spans) { if (s.slice(a, b) === raw) { idx = a; end = b; break; } }
+  if (idx < 0 && citeType === 'numeric' && citeId != null) {
+    const id = String(citeId);
+    for (const [a, b] of spans) {
+      const t = s.slice(a, b);
+      if (/^\[\d/.test(t) && expandNumericGroup(t.slice(1, -1)).map(String).includes(id)) { idx = a; end = b; break; }
+    }
+  }
+  if (idx < 0 && raw) { idx = s.indexOf(raw); end = idx + raw.length; }
+  if (idx < 0) return s;
+  // grouped markers "[1,21]" / "[3,2,4]" are one span already
+  let start = 0;
+  for (const [a, b] of spans) { if (b <= idx && b > start) start = b; }
+  const before = s.slice(start, idx);
+  // clause boundaries before the marker
+  const BOUND_RE = /;\s+|:\s+(?=[\u2013\u2014\u2022-]?\s*\(?)|\s[\u2013\u2014\u2022]\s+|\(\d{1,2}\)\s+|\b\d{1,2}(?:\.\d{1,2}){1,2}\s+[A-Z][a-z]|\.\s+(?=[A-Z])/g;
+  let m, cut = 0;
+  while ((m = BOUND_RE.exec(before))) cut = m.index + m[0].length;
+  start += cut;
+  // headings glued in front ("2 Background and Threat Model 2.1 Dual-Paradigm SOC Pipelines Signature ...")
+  let scope = s.slice(start, end);
+  // end: continue to the end of this clause, unless another marker follows
+  let tail = s.slice(end);
+  let nextMarker = tail.length;
+  for (const [a, b] of spans) { if (a >= end) { nextMarker = Math.min(nextMarker, a - end); } }
+  const stop = /;|:\s|\s[\u2013\u2014\u2022]\s|\(\d{1,2}\)\s|[)"'”’]*\.\s|\)\s*,?\s+(?:and|or)\s+\((?:i{1,3}|iv|v|\d{1,2})\)/;
+  const sm = stop.exec(tail);
+  let tailEnd = Math.min(nextMarker, sm ? sm.index : tail.length);
+  if (/^\s*,/.test(tail)) { /* a comma right after the marker ends its clause: "[1,20], train ..." */ tail = tail.slice(0, tail.search(',')); nextMarker = Math.min(nextMarker, tail.length); }
+  if (nextMarker < tail.length && nextMarker <= (sm ? sm.index : tail.length)) {
+    /* Another citation follows: text between this marker and the next one
+     * belongs to the next citation when a comma or "and" separates them
+     * ("Sigma [19] in parallel with ... PCA [25]", "PCA [25], LogCluster [13]").
+     * Cut at the last such separator; with no separator the words right
+     * after the marker ("Drain [9] templates") stay. */
+    const between = tail.slice(0, nextMarker);
+    let cutAt = -1;
+    const SEP_RE = /,|\s(?:and|or)\s/g;
+    let mm;
+    while ((mm = SEP_RE.exec(between))) cutAt = mm.index;
+    if (cutAt >= 0) tailEnd = cutAt;
+    else if (/^\s*(?:in|on|for|with|of|to|by|from|as|where|which|while)\b/.test(between) && between.trim().split(/\s+/).length > 2) tailEnd = 0;
+  }
+  return (scope + tail.slice(0, tailEnd)).replace(/\s+/g, ' ').trim();
+}
+
 function normalizeWs(s) { return s.replace(/[\u00a0\u2007\u202f\u2009\u200a]/g, ' '); }
 
 function extractPairs(md) {
-  const text = cutReferences(normalizeWs(md).replace(FENCE_RE, ''));
+  const text = vpStripRunningHeaders(cutReferences(normalizeWs(md).replace(FENCE_RE, '')));
   const lines = text.split('\n').filter(ln => !ln.trimStart().startsWith('#'));
   const pairs = [];
   splitSentences(lines.join('\n')).forEach((sent, si) => {
     markersInSentence(sent).forEach(mk => {
-      pairs.push({ claim: sent, cite_raw: mk.raw, cite_type: mk.type, cite_id: mk.id, sentence_no: si });
+      pairs.push({ claim: sent, cite_raw: mk.raw, cite_type: mk.type, cite_id: mk.id, sentence_no: si,
+        claim_scope: vpClaimScope(sent, mk.raw, mk.id, mk.type) });
     });
   });
   return pairs;
@@ -528,7 +633,7 @@ function splitEntries(section) {
     if (!t || t.startsWith('#')) { flush(); continue; }
     /* A new Author, I. (YYYY) line or a numbered marker starts a new
      * entry. Do not join it onto the previous line. */
-    if (buf.length && vpIsReferenceLineStart(t)) flush();
+    if (buf.length && vpIsReferenceLineStart(t, true)) flush();
     buf.push(t);
   }
   flush();
@@ -876,7 +981,8 @@ function vpIsCorporateAuthor(name) {
 function vpCompareAuthors(citedNames, recordAuthors) {
   const citedRaw = (citedNames || []).map(a => String(a || '').trim()).filter(Boolean);
   const recRaw = vpAuthorList(recordAuthors);
-  const cited = [...new Set(citedRaw.map(vpNormSurname).filter(s => s.length > 1))];
+  const citedSeq = citedRaw.map(vpNormSurname).filter(s => s.length > 1);
+  const cited = [...new Set(citedSeq)];
   const rec = recRaw.map(vpNormSurname).filter(s => s.length > 1);
   if (!cited.length) return vpNotCompared('Authors', 'the reference names no authors');
   if (citedRaw.some(vpIsCorporateAuthor) || recRaw.some(vpIsCorporateAuthor)) {
@@ -903,6 +1009,16 @@ function vpCompareAuthors(citedNames, recordAuthors) {
   if (overlap === cited.length) {
     return { status: 'match', label: cited.length === 1 && cited[0] === rec[0] ? 'Authors ✓ (first author)' : 'Authors ✓' };
   }
+  /* A registry record that lists fewer authors than the reference, where
+   * every record author is the cited author in the same position, is a
+   * truncated registry record, not a disagreement. */
+  if (recRaw.length < citedSeq.length && rec.length >= 1) {
+    const same = (a, b) => surnameKeys(a).some(k => surnameKeys(b).includes(k));
+    if (rec.length === recRaw.length && rec.every((r, i) => same(r, citedSeq[i]))) {
+      return { status: 'match', truncatedRecord: true,
+        label: 'Authors ✓ (registry record lists ' + rec.length + ' of ' + citedSeq.length + ' authors, in the same order; truncated registry record)' };
+    }
+  }
   return { status: 'partial', label: cited[0] === rec[0]
     ? 'Authors partial (first author; ' + overlap + ' of ' + cited.length + ')'
     : 'Authors partial (' + overlap + ' of ' + cited.length + ')' };
@@ -919,12 +1035,24 @@ function vpCitedYear(text) {
     .replace(/\b\d{4}\.\d{4,5}(?:v\d+)?\b/g, ' ');
   return vpYearNum(stripped);
 }
-function vpCompareYear(citedYear, recordYear) {
+/* Preprint signals, read from the reference text and the record already
+ * fetched (venue, DOI, arXiv ID). Used only to word a ±1 year difference. */
+const VP_PREPRINT_RE = /arxiv|preprint|bio\s?rxiv|med\s?rxiv|ssrn|techrxiv|research\s?square|openreview/i;
+function vpLooksPreprint() {
+  return Array.prototype.some.call(arguments, v => VP_PREPRINT_RE.test(String(v || '')) || /^10\.48550\//i.test(String(v || '')));
+}
+function vpCompareYear(citedYear, recordYear, ctx) {
   const c = vpYearNum(citedYear), r = vpYearNum(recordYear);
   if (c == null) return vpNotCompared('Year', 'the reference has no year');
   if (r == null) return vpNotCompared('Year', 'the record has no year');
   if (c === r) return { status: 'exact', label: 'Year ✓' };
-  if (Math.abs(c - r) === 1) return { status: 'off-by-1', label: 'Year off by 1 (preprint vs published)' };
+  if (Math.abs(c - r) === 1) {
+    ctx = ctx || {};
+    const preprint = vpLooksPreprint(ctx.citedText, ctx.recordVenue, ctx.recordDoi, ctx.recordArxiv);
+    return preprint
+      ? { status: 'off-by-1', preprint: true, label: 'Year: preprint/published year difference (' + c + ' vs ' + r + ', not an error)' }
+      : { status: 'off-by-1', label: 'Year off by 1 (within the allowed 1-year margin, not an error)' };
+  }
   return { status: 'mismatch', label: 'Year ✗ ' + c + ' vs ' + r };
 }
 function vpParseCitedVenue(text, title) {
@@ -984,7 +1112,10 @@ function vpCompareFields(cited, record) {
   }
   const title = vpCompareTitle(c.title, r.title);
   const authors = vpCompareAuthors(c.authors, r.authors);
-  const year = vpCompareYear(c.year, r.year);
+  const year = vpCompareYear(c.year, r.year, {
+    citedText: [c.raw, c.venue].filter(Boolean).join(' '),
+    recordVenue: r.venue, recordDoi: r.doi, recordArxiv: r.arxiv_id,
+  });
   /* A year off by 1 is allowed (preprint vs published). A larger gap is a
    * mismatch, same as a title or author mismatch. */
   const detailsMismatch = title.status === 'mismatch' || authors.status === 'mismatch' || year.status === 'mismatch';
@@ -1012,7 +1143,7 @@ function vpCmpStatusWord(part) {
   if (part.status === 'match' || part.status === 'exact') return 'Matches';
   if (part.status === 'close') return 'Close (minor differences)';
   if (part.status === 'partial') return 'Partial';
-  if (part.status === 'off-by-1') return 'off by 1 (preprint vs published)';
+  if (part.status === 'off-by-1') return part.preprint ? 'preprint/published year difference (not an error)' : 'off by 1 (not an error)';
   return 'Differs';
 }
 
@@ -1057,7 +1188,7 @@ async function dataciteTitleLookup(entryRaw, entryYear) {
     if (!doi) continue;
     const am = /^10\.48550\/arxiv\.(.+)$/i.exec(doi);
     return { status: 'hit', doi, arxiv_id: am ? am[1] : null,
-      record: { title: t, authors: (a.creators || []).map(c => c.name).filter(Boolean).slice(0, 8),
+      record: { title: t, authors: (a.creators || []).map(c => c.name).filter(Boolean),
         venue: a.publisher || '', year: a.publicationYear || '' } };
   }
   return BIB_MISS;
@@ -1067,7 +1198,7 @@ async function dataciteTitleLookup(entryRaw, entryYear) {
  * (searches cost budget, single-record GETs are free); a 429 with a long
  * Retry-After puts the host in cooldown and the chain moves on. */
 function openalexAuthors(w) {
-  return ((w && w.authorships) || []).map(a => ((a || {}).author || {}).display_name).filter(Boolean).slice(0, 8);
+  return ((w && w.authorships) || []).map(a => ((a || {}).author || {}).display_name).filter(Boolean);
 }
 async function openalexLookup(entryRaw, entryYear) {
   const title = guessEntryTitle(entryRaw);
@@ -1103,7 +1234,7 @@ async function s2Lookup(entryRaw, entryYear) {
     if (!bibGate(entryRaw, entryYear, it.title, it.year)) continue;
     const ids = it.externalIds || {};
     if (ids.DOI || ids.ArXiv) return { status: 'hit', doi: ids.DOI || null, arxiv_id: ids.ArXiv || null,
-      record: { title: it.title, authors: (it.authors || []).map(a => a.name).filter(Boolean).slice(0, 8), venue: '', year: it.year || '' } };
+      record: { title: it.title, authors: (it.authors || []).map(a => a.name).filter(Boolean), venue: '', year: it.year || '' } };
   }
   return BIB_MISS;
 }
@@ -1127,7 +1258,7 @@ const BIB_MIN_CLEAN_ANSWERS = 2;
  * Rate-limited stays uncached. Key prefix bumped (bib2:) when the source
  * chain changed, so old single-source misses don't shadow the new fallbacks. */
 async function bibliographicLookup(entryRaw, entryYear) {
-  const bkey = 'bib2:' + vpHashStr(entryRaw.slice(0, 300) + '|' + (entryYear || ''));
+  const bkey = 'bib3:' + vpHashStr(entryRaw.slice(0, 300) + '|' + (entryYear || ''));
   const cached = vpCacheGet('meta', bkey);
   if (cached) return cached;
   const answered = [], limited = [], unavailable = [];
@@ -1270,7 +1401,7 @@ async function pgCheckCrossRef(doi) {
   const yr = (m['published-print'] || m['published-online'] || m.created || {})['date-parts'];
   return {
     title,
-    authors: (m.author || []).map(a => ((a.given || '') + ' ' + (a.family || '')).trim()).filter(Boolean).slice(0, 8),
+    authors: (m.author || []).map(a => ((a.given || '') + ' ' + (a.family || '')).trim()).filter(Boolean),
     venue: ((m['container-title'] || [])[0] || ''),
     year: yr ? yr[0][0] : '',
     exists: true,
@@ -1321,7 +1452,7 @@ async function pgCheckDataCite(doi) {
   const desc = (a.descriptions || []).filter(d => (d.descriptionType || '').toLowerCase() === 'abstract');
   return {
     title,
-    authors: (a.creators || []).map(c => c.name).filter(Boolean).slice(0, 8),
+    authors: (a.creators || []).map(c => c.name).filter(Boolean),
     venue: a.publisher || '',
     year: a.publicationYear || '',
     exists: true,
@@ -1344,7 +1475,7 @@ async function pgCheckEuropePMC(doi) {
   return {
     title,
     abstract: (p.abstractText || '').trim() || null,
-    authors: (p.authorString || '').split(/,\s*/).filter(Boolean).slice(0, 8),
+    authors: (p.authorString || '').split(/,\s*/).filter(Boolean),
     venue: (((p.journalInfo || {}).journal || {}).title || ''),
     year: p.pubYear || '',
     exists: true,
@@ -1416,7 +1547,7 @@ async function verifyDoiCached(doi, verifyFn, cachePrefix) {
   return out;
 }
 async function verifyDoi(doi) {
-  return verifyDoiCached(doi, _verifyDoiLive, 'doi:');
+  return verifyDoiCached(doi, _verifyDoiLive, 'doi2:');
 }
 async function _verifyArxivLive(id) {
   const base = id.replace(/v\d+$/i, '');
@@ -1429,7 +1560,7 @@ async function _verifyArxivLive(id) {
     : { exists: false, title: null, authors: [], venue: '', year: '', retracted: false, limited: false };
 }
 async function verifyArxiv(id) {
-  return verifyDoiCached(id, _verifyArxivLive, 'arxiv:');
+  return verifyDoiCached(id, _verifyArxivLive, 'arxiv2:');
 }
 
 async function resolveCitation(pair, refmap, cache) {
@@ -1666,11 +1797,20 @@ function heuristicSupportHint(claim, abstract) {
  * If the claim leans on specifics the abstract never mentions, an LLM
  * SUPPORTED is suspect — downgrade honestly, say why. Deterministic,
  * no API calls. */
+/* Conference, publisher and standards-body names say where a paper appeared,
+ * not what it found. */
+const VP_VENUE_NAMES = new Set(('IEEE,ACM,USENIX,ACSAC,NDSS,CCS,PETS,PETS,RAID,DIMVA,ESORICS,DSN,SOSP,OSDI,NSDI,EUROSYS,ATC,FAST,SOUPS,ASIACCS,CODASPY,ACSAC,WWW,KDD,ICDM,ICSE,ASE,ISSRE,FSE,ESEC,OOPSLA,PLDI,POPL,VLDB,SIGMOD,ICDE,IJCAI,AAAI,NEURIPS,NIPS,ICML,ICLR,ACL,EMNLP,NAACL,COLING,SPRINGER,ELSEVIER,WILEY,LNCS,ISO,IETF,NIST,TBD').split(','));
+
 function extractSpecifics(claim) {
   // citation markers are not claim specifics: "10.1000" in a DOI is not a finding
   const text = String(claim || '')
     .replace(/\b10\.\d{4,}\/[^\s\]]+/gi, ' ')
-    .replace(/\barXiv:\d{4}\.\d{4,5}(?:v\d+)?/gi, ' ');
+    .replace(/\barXiv:\d{4}\.\d{4,5}(?:v\d+)?/gi, ' ')
+    // Unicode code points (U+200B, U+FEFF) are not quantities
+    .replace(/\bU\+[0-9A-F]{4,6}\b/gi, ' ')
+    // section / subsection numbers ("2.1 Dual-Paradigm", "Section 3.1") are not findings
+    .replace(/(^|[\s(])\d{1,2}(?:\.\d{1,2}){1,2}(?=\s+[A-Z][a-z])/g, '$1 ')
+    .replace(/\b(?:sections?|sec\.|§)\s*\d{1,2}(?:\.\d{1,2})*/gi, ' ');
   const out = [];
   const seen = new Set();
   const add = s => {
@@ -1681,9 +1821,19 @@ function extractSpecifics(claim) {
   const NUM_RE = /(\d+(?:\.\d+)?\s*%|p\s*[<>=]\s*0\.\d+|\d+(?:\.\d+)?\s*[KMB]\b|\b\d+\.\d+\b)/gi;
   while ((m = NUM_RE.exec(text))) add(m[1].replace(/\s+/g, ''));
   const Q_RE = /"([^"]{3,80})"/g;
-  while ((m = Q_RE.exec(text))) add(m[1]);
+  while ((m = Q_RE.exec(text))) {
+    /* Inserted quotes inside a word ("po"wer"sh"ell) are an obfuscation
+     * example, not a quoted phrase: skip a match glued to a letter or quote. */
+    const before = text[m.index - 1] || ' ', after = text[m.index + m[0].length] || ' ';
+    if (/[A-Za-z"']/.test(before) || /[A-Za-z"']/.test(after)) continue;
+    add(m[1]);
+  }
   const ACR_RE = /\b([A-Z]{3,}(?:[-_][A-Z0-9]+)?)\b/g;
-  while ((m = ACR_RE.exec(text))) { if (!VP_STOP.has(m[1].toLowerCase())) add(m[1]); }
+  while ((m = ACR_RE.exec(text))) {
+    if (VP_STOP.has(m[1].toLowerCase())) continue;
+    if (VP_VENUE_NAMES.has(m[1].toUpperCase())) continue;   // venue / publisher names are not claim specifics
+    add(m[1]);
+  }
   return out;
 }
 function normLoose(s) {
@@ -1692,12 +1842,35 @@ function normLoose(s) {
     .replace(/\bpercent\b/g, '%')
     .replace(/[^a-z0-9.%]/g, '');
 }
-function specificsMissingFromAbstract(claim, abstract) {
-  const ab = normLoose(abstract);
+function specificsMissingFromAbstract(claim, abstract, title) {
+  /* The record title is part of the record: a term in the title (e.g. SIEM)
+   * is not absent from the cited work just because the abstract words it
+   * differently or the abstract is missing. */
+  const ab = normLoose(String(abstract || '') + ' ' + String(title || ''));
   return extractSpecifics(claim).filter(sp => {
     const n = normLoose(sp);
     return n.length >= 2 && !ab.includes(n);
   });
+}
+
+/* Numbers that state a statistical convention ("Wilson 95% confidence
+ * intervals", "95th percentile") are settings chosen by the citing paper,
+ * not findings attributed to the cited work. They are reported as
+ * information, not as a SPECIFIC-NOT-IN-ABSTRACT flag. */
+function vpIsConventionalSetting(claim, specific) {
+  const sp = String(specific || '');
+  const c = String(claim || '');
+  if (!/^\d+(?:\.\d+)?%?$/.test(sp.trim())) return false;
+  const num = sp.replace('%', '').replace(/[^0-9.]/g, '');
+  const re = new RegExp(num.replace('.', '\\.') + '\\s*%?\\s*(?:confidence|credible|CI\\b)', 'i');
+  if (/%$/.test(sp) && (re.test(c) || new RegExp(num.replace('.', '\\.') + '\\s*(?:th|st|nd|rd)\\s+percentile', 'i').test(c))) return true;
+  /* A result the citing paper reports about its own experiment
+   * ("holds recall at 0.210", "732 anomalous test = 2.93%") describes the
+   * citing paper, not a finding attributed to the cited method or dataset. */
+  const n = num.replace('.', '\\.');
+  return new RegExp('(?:recall|precision|f1|fpr|fnr|accuracy)(?:@[0-9]+)?\\s*(?:of|at|=|:|to)?\\s*' + n + '(?![0-9])', 'i').test(c)
+    || new RegExp('(?:anomalous|anomaly|benign|attack)\\s+(?:test\\s+)?(?:=|:)\\s*' + n + '\\s*%', 'i').test(c)
+    || (/%$/.test(sp) && new RegExp(n + '\\s*%\\s*(?:recall|precision|accuracy|FPR)', 'i').test(c));
 }
 
 /* Named entities a paraphrase often swaps (datasets, models, benchmarks):
@@ -2003,7 +2176,12 @@ function initFileUpload(ta, prog) {
 async function keylessSupport(claim, ab, res, opts, onStep) {
   const tags = [];
   let base = 'CITED', note = '';
-  const missing = specificsMissingFromAbstract(claim, ab);
+  const missingAll = specificsMissingFromAbstract(claim, ab, res && res.title);
+  const infoOnly = missingAll.filter(sp => vpIsConventionalSetting(claim, sp));
+  const missing = missingAll.filter(sp => !vpIsConventionalSetting(claim, sp));
+  const infoNote = infoOnly.length
+    ? ' Informational: ' + infoOnly.slice(0, 3).join('; ') + ' is a statistical convention (confidence level or percentile) or a result of the citing paper’s own experiment, not a finding attributed to the cited work — informational, not flagged.'
+    : '';
   const missingEnt = entitiesMissingFromAbstract(claim, ab);
   let nli = null, nliErr = null;
   if (opts.keyless !== false) {
@@ -2024,7 +2202,7 @@ async function keylessSupport(claim, ab, res, opts, onStep) {
       note = `claim cites specifics not found in the abstract (${shown}) — support is thin; check the full text.`;
     }
     note += ' Deterministic check (no model).' + (scores ? ' ' + scores + '.' : '') + ' Author decides.';
-    return { base, note, tags };
+    return { base, note: note + infoNote, tags };
   }
   if (nli) {
     /* No "contradicted" verdict: small NLI cross-encoders also answer
@@ -2042,7 +2220,7 @@ async function keylessSupport(claim, ab, res, opts, onStep) {
         (missingEnt.length ? `; named entities not in the abstract: ${missingEnt.slice(0, 3).join(', ')}` : '') +
         ` — ${KEYLESS_CAVEAT}.`;
     }
-    return { base, note, tags };
+    return { base, note: note + infoNote, tags };
   }
   const hint = heuristicSupportHint(claim, ab);
   note = (hint || 'support not checked') +
@@ -2050,7 +2228,7 @@ async function keylessSupport(claim, ab, res, opts, onStep) {
     (opts.keyless === false ? ' (in-browser model off' : ' (in-browser model unavailable' +
       (nliErr ? ': ' + String(nliErr.message || nliErr).slice(0, 80) : '')) +
     '; add an OpenRouter key above for an LLM judgment)';
-  return { base, note, tags };
+  return { base, note: note + infoNote, tags };
 }
 
 /* Claims are checked with bounded concurrency (4 at a time): the old
@@ -2146,10 +2324,11 @@ async function groundDraft(text, opts, onStep) {
     const parsedRef = vpParseReference(vpReferenceText(p, refmap));
     let fieldcmp = null;
     if (res.exists) {
-      fieldcmp = vpCompareFields(parsedRef, { title: res.title, authors: res.authors, venue: res.venue, year: res.year });
+      fieldcmp = vpCompareFields(parsedRef, { title: res.title, authors: res.authors, venue: res.venue, year: res.year, doi: res.doi, arxiv_id: res.arxiv_id });
     } else if (res.titleRecord) {
       fieldcmp = vpCompareFields(parsedRef, {
         title: res.titleRecord.title, authors: res.titleRecord.authors || [], venue: res.titleRecord.venue || '', year: res.titleRecord.year,
+        doi: res.titleRecord.doi || '', arxiv_id: res.titleRecord.arxiv_id || '',
       });
     }
     let base = 'UNVERIFIED', note = res.note;
@@ -2161,7 +2340,7 @@ async function groundDraft(text, opts, onStep) {
         base = 'CITED';
         note = 'BibTeX entry: the record exists (' + res.note + '). A .bib has no claims, so support is not judged.';
       } else if (opts.apiKey && ab) {
-        const j = await judgeSupport(p.claim, ab, res.title, opts.apiKey, opts.model);
+        const j = await judgeSupport(p.claim_scope || p.claim, ab, res.title, opts.apiKey, opts.model);
         /* Honest label: the judgment is abstract-level only. The evidence that
          * matters may live in the paper body (methods, tables) — never claim
          * more than "the abstract supports this". */
@@ -2170,7 +2349,10 @@ async function groundDraft(text, opts, onStep) {
           /* Specificity backstop: hard specifics in the claim but absent from
            * the abstract make SUPPORTED suspect (paraphrase / misattribution).
            * Downgrade-only: uncertainty resolves toward CITED. */
-          const missing = specificsMissingFromAbstract(p.claim, ab);
+          const scopeText = p.claim_scope || p.claim;
+          const missingAll = specificsMissingFromAbstract(scopeText, ab, res.title);
+          const infoOnly = missingAll.filter(sp => vpIsConventionalSetting(scopeText, sp));
+          const missing = missingAll.filter(sp => !vpIsConventionalSetting(scopeText, sp));
           if (missing.length) {
             const shown = missing.slice(0, 3).join('; ');
             const chainHit = await checkCitationChain(res, missing);
@@ -2185,12 +2367,14 @@ async function groundDraft(text, opts, onStep) {
               note = `claim cites specifics not found in the abstract (${shown}) — ` +
                 `support is thin; check the full text. Author decides.`;
             }
+          } else if (infoOnly.length) {
+            note += ' Informational: ' + infoOnly.slice(0, 3).join('; ') + ' is a statistical convention (confidence level or percentile) or a result of the citing paper’s own experiment, not a finding attributed to the cited work — informational, not flagged.';
           }
         }
         else if (j.verdict === 'PARTIAL') { base = 'CITED'; note = 'partial support only — author decides (' + j.reason + ')'; }
         else { base = 'CITED'; note = j.reason || 'abstract does not support the claim — author decides'; }
       } else if (!opts.apiKey && ab) {
-        const kl = await keylessSupport(p.claim, ab, res, opts, onStep);
+        const kl = await keylessSupport(p.claim_scope || p.claim, ab, res, opts, onStep);
         base = kl.base; note = kl.note; extraTags.push(...kl.tags);
       } else {
         base = 'CITED';
