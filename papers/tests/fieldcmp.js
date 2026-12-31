@@ -70,8 +70,8 @@ function vaswaniResponse(url) {
   console.log('— year off by 1, close title, partial authors, missing record fields —');
   const off = sb.vpCompareFields(sb.vpParseReference(
     '[1] Vaswani, A., et al. Attention is all you need. NeurIPS 2016. arXiv:1706.03762'), RECORD);
-  ok('off by 1 label', off.year.label === 'Year off by 1 (preprint vs published)', off.year.label);
-  ok('off by 1 stays Found', off.detailsMismatch === false && off.overall === 'Found' && /Year off by 1 \(preprint vs published\)/.test(off.line), off.overall);
+  ok('off by 1 label', off.year.label === 'Year: preprint/published year difference (2016 vs 2017, not an error)', off.year.label);
+  ok('off by 1 stays Found', off.detailsMismatch === false && off.overall === 'Found' && /Year: preprint\/published year difference/.test(off.line), off.overall);
   const offHtml = sb.renderReport([{
     claim: 'Off by one [1].', base: 'CITED', label: 'CITED',
     title: 'Attention Is All You Need', authors: ['Ashish Vaswani'], venue: 'arXiv', year: '2017',
@@ -81,7 +81,7 @@ function vaswaniResponse(url) {
   ok('off by 1 report stays Found and shows the year label',
     /Existence: Found ·/.test(offHtml) &&
     !offHtml.includes("Found, but details don't match") &&
-    offHtml.includes('Year off by 1 (preprint vs published)'));
+    offHtml.includes('Year: preprint/published year difference (2016 vs 2017, not an error)'));
   const close = sb.vpCompareTitle('Attention is all you need', 'Attention is all you need for translation');
   ok('minor title difference is close', close.status === 'close' && close.label === 'Title ~ close (minor differences)', close.label);
   const several = sb.vpCompareFields(sb.vpParseReference(
