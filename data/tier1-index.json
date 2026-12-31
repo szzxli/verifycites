@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "GRAND CANYON WOLF RECOVERY PROJECT, ET AL. V. BURGUM, ET AL.",
+      "identifier": "25-3936",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/31/25-3936.pdf",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T23:09:36Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "CITY OF HUNTINGTON BEACH, ET AL. V. BONTA, ET AL.",
+      "identifier": "25-3826",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/31/25-3826.pdf",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T23:09:36Z"
+    },
+    {
+      "source": "Ninth Circuit",
+      "kind": "legal",
+      "title_or_case_name": "USA V. COLEMAN",
+      "identifier": "25-2703",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/31/25-2703.pdf",
+      "date": "2026-12-31",
+      "first_seen": "2026-12-31T23:09:36Z"
+    },
+    {
       "source": "Europe PMC",
       "kind": "paper",
       "title_or_case_name": "Invisible care work of fathers after preterm birth: information brokerage, emotion work, and direct caregiving in the NICU—a narrative review",
@@ -17648,7 +17675,7 @@
     }
   ],
   "meta": {
-    "last_poll": "2026-12-31T13:53:58Z",
+    "last_poll": "2026-12-31T23:09:36Z",
     "sources": [
       {
         "name": "Ninth Circuit",
