@@ -620,6 +620,42 @@ function splitRefSection(md) {
 
 function norm(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
+/* Identifiers broken by a PDF line wrap. A DOI, arXiv ID or URL that ends
+ * a line with "/", ".", "-" or ":", or inside "https://doi.org/", continues
+ * on the next line. Join only the identifier token at the start of the next
+ * line, and only when that line is not the start of the next reference, so
+ * following words are never glued onto the identifier. */
+const VP_ID_TAIL_RE = /(?:https?:\/\/(?:(?:dx\.)?doi\.\S*|\S+)|\b10\.\d{4,9}\/\S*|\barXiv:\s*\S+|\bwww\.\S+)$/i;
+const VP_ID_SCHEME_TAIL_RE = /(?:^|\s)(?:https?:|https?:\/|https?:\/\/|https?:\/\/(?:dx\.)?(?:d|do|doi|doi\.|doi\.o|doi\.or|doi\.org))$/i;
+function vpRejoinBrokenIdentifiers(text) {
+  const lines = String(text || '').split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    let cur = lines[i];
+    while (i + 1 < lines.length) {
+      const left = cur.replace(/\s+$/, '');
+      const next = lines[i + 1].trim();
+      if (!next) break;
+      const tail = VP_ID_TAIL_RE.exec(left);
+      const scheme = VP_ID_SCHEME_TAIL_RE.test(left);
+      if (!tail && !scheme) break;
+      if (tail && !scheme && !/[\/.:\-]$/.test(tail[0]) && !/https?:\/\/(?:dx\.)?doi$/i.test(tail[0])) break;
+      if (vpIsReferenceLineStart(next, true)) break;
+      const m = /^([^\s]+)(\s+.*)?$/.exec(next);
+      const tok = m[1];
+      if (!/^[A-Za-z0-9]/.test(tok) && !/^\/\//.test(tok)) break;
+      if (/^\d{1,3}[.)]$/.test(tok)) break;
+      if (!scheme && !/[\/.:\-]/.test(tok) && !/^\d+$/.test(tok) && !/^(?:org|doi\.org)\//i.test(tok)) break;
+      cur = left + tok;
+      lines[i + 1] = (m[2] || '').trim();
+      if (!lines[i + 1]) i++;
+      else break;
+    }
+    out.push(cur);
+  }
+  return out.join('\n');
+}
+
 function splitEntries(section) {
   const entries = [];
   let buf = [];
@@ -668,7 +704,7 @@ function vpIsClassicVancouverEntry(raw) {
 function parseReferences(md) {
   md = normalizeWs(md);
   const refmap = { numeric: {}, citekey: {}, authoryear: {} };
-  let section = splitRefSection(md);
+  let section = vpRejoinBrokenIdentifiers(splitRefSection(md));
   if (!section) {
     /* Bare pasted classic-Vancouver lines with no References heading:
      * only lines carrying the year;volume (or DOI) marker count, so
@@ -765,14 +801,18 @@ const VP_NAME_PARTICLES = { van: 1, von: 1, der: 1, de: 1, del: 1, della: 1, di:
 function vpNameChunkOk(chunk) {
   const words = String(chunk || '').split(/\s+/).filter(Boolean);
   if (!words.length || words.length > 5) return false;
-  let hasSurname = false;
+  let hasSurname = false, content = 0;
   for (const w of words) {
     if (/^[A-ZÀ-ÖØ-Þ]\.?$/.test(w)) continue;
-    if (/^[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'’\-]*\.?$/.test(w)) { hasSurname = true; continue; }
+    if (/^[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ'’\-]*\.?$/.test(w)) { hasSurname = true; content++; continue; }
     if (VP_NAME_PARTICLES[w.toLowerCase()]) continue;
     return false;
   }
-  return hasSurname;
+  /* A title-cased title split on "and" ("Formalizing and Benchmarking
+   * Prompt Injection Attacks and Defenses") yields chunks of several
+   * capitalized words. A personal name chunk is a surname plus initials
+   * or particles, rarely four or more capitalized words. */
+  return hasSurname && content < 4;
 }
 function vpAuthorListChunks(text) {
   return String(text || '')
@@ -784,6 +824,10 @@ function vpAuthorListChunks(text) {
 function vpLooksLikeAuthorList(seg) {
   const chunks = vpAuthorListChunks(seg);
   if (chunks.length < 2) return false;
+  /* "Isolation Forest" or "Detecting Malicious PowerShell Commands using
+   * Deep Neural Networks" split on "and" can look like names, but a real
+   * author list has a comma, initials ("F. T.") or "et al.". */
+  if (!/,/.test(seg) && !/\b[A-Z]\./.test(seg) && !/\bet\s+al\b/i.test(seg)) return false;
   return chunks.every(vpNameChunkOk);
 }
 function guessEntryTitle(entryRaw) {

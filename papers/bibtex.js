@@ -189,7 +189,10 @@ function bibEntryToRefLine(e) {
   if (title) parts.push(title + '.');
   const venue = bibCleanLatex(f.journal || f.booktitle || f.howpublished || f.publisher || f.institution || f.school || '');
   const year = (/\b(1[5-9]\d{2}|20\d{2})\b/.exec(f.year || f.date || '') || [])[1] || '';
-  const vy = (year && venue.includes(year) ? [venue] : [venue, year]).filter(Boolean).join(', ');
+  /* Mark where the venue starts ("In:" for a booktitle, as in printed
+   * reference lists) so the title guess never takes the venue as the title. */
+  const venueLead = !venue ? '' : (f.booktitle && !f.journal && !/^in[:\s]/i.test(venue) ? 'In: ' + venue : venue);
+  const vy = (year && venue.includes(year) ? [venueLead] : [venueLead, year]).filter(Boolean).join(', ');
   if (vy) parts.push(vy + '.');
   const doi = _bibDoi(f), arxiv = _bibArxivId(f);
   if (doi) parts.push('doi:' + doi);
