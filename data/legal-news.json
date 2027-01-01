@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "updated_utc": "2026-12-31T20:38:06Z",
-  "last_success_utc": "2026-12-31T20:38:06Z",
+  "updated_utc": "2027-01-01T20:57:31Z",
+  "last_success_utc": "2027-01-01T20:57:31Z",
   "query": "(\"fabricated citation\" OR \"fabricated citations\" OR \"fabricated case\" OR \"fabricated cases\" OR \"fictitious citation\" OR \"fictitious citations\" OR \"fictitious case\" OR \"fictitious cases\" OR \"hallucinated citation\" OR \"hallucinated citations\" OR \"hallucinated case\" OR \"hallucinated cases\" OR \"nonexistent citation\" OR \"nonexistent citations\" OR \"nonexistent case\" OR \"non-existent citation\" OR \"non-existent case\" OR \"AI-generated citation\" OR \"AI-generated citations\" OR \"artificial intelligence hallucination\" OR \"artificial intelligence hallucinations\") AND (\"artificial intelligence\" OR \"AI-generated\" OR ChatGPT OR \"generative AI\" OR \"generative artificial intelligence\" OR \"large language model\" OR GPT)",
   "error": null,
   "items": [
@@ -128,8 +128,8 @@
   ],
   "circuit_immigration": {
     "status": "ok",
-    "updated_utc": "2026-12-31T20:38:06Z",
-    "last_success_utc": "2026-12-31T20:38:06Z",
+    "updated_utc": "2027-01-01T20:57:31Z",
+    "last_success_utc": "2027-01-01T20:57:31Z",
     "query": "\"petition for review\" AND \"Board of Immigration Appeals\"",
     "courts": "ca1 ca2 ca3 ca4 ca5 ca6 ca7 ca8 ca9 ca10 ca11 cadc",
     "error": null,
@@ -145,6 +145,12 @@
         "court": "Court of Appeals for the Eleventh Circuit",
         "case_name": "Jeremias Medrado Pasqual-Andres v. U.S. Attorney General",
         "url": "https://www.courtlistener.com/opinion/11458315/jeremias-medrado-pasqual-andres-v-us-attorney-general/"
+      },
+      {
+        "date": "2026-12-30",
+        "court": "Court of Appeals for the Fourth Circuit",
+        "case_name": "Felix Mejia Rodriguez v. Todd Blanche",
+        "url": "https://www.courtlistener.com/opinion/11459538/felix-mejia-rodriguez-v-todd-blanche/"
       },
       {
         "date": "2026-12-29",
@@ -241,12 +247,6 @@
         "court": "Court of Appeals for the Fourth Circuit",
         "case_name": "Yeni Reyes Vasquez v. Todd Blanche",
         "url": "https://www.courtlistener.com/opinion/11225565/yeni-reyes-vasquez-v-todd-blanche/"
-      },
-      {
-        "date": "2026-12-01",
-        "court": "Court of Appeals for the Fifth Circuit",
-        "case_name": "Duarte-Cardozo v. Blanche",
-        "url": "https://www.courtlistener.com/opinion/11187175/duarte-cardozo-v-blanche/"
       }
     ]
   }
