@@ -1,8 +1,8 @@
 {
   "status": "partial",
   "mode": "poll",
-  "updated_utc": "2026-12-31T21:31:37Z",
-  "last_success_utc": "2026-12-31T21:31:37Z",
+  "updated_utc": "2027-01-01T21:49:28Z",
+  "last_success_utc": "2027-01-01T21:49:28Z",
   "total_entries": 1159,
   "volumes_indexed": [
     "20",
@@ -41,7 +41,7 @@
         "no citation before PDF link: https://www.justice.gov/eoir/media/1429421/dl?inline"
       ],
       "expected_count": 155,
-      "new_downloaded": 150,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         4142,
@@ -61,7 +61,7 @@
         "no citation before PDF link: https://www.justice.gov/eoir/media/1320131/dl?inline"
       ],
       "expected_count": 100,
-      "new_downloaded": 95,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         3990,
@@ -81,7 +81,7 @@
         "no citation before PDF link: https://www.justice.gov/media/966781/dl?inline"
       ],
       "expected_count": 98,
-      "new_downloaded": 94,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         3915,
@@ -102,7 +102,7 @@
         "citation without a following PDF link: Matter of X-M-C- (25 I&N Dec. 322)"
       ],
       "expected_count": 121,
-      "new_downloaded": 119,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         3835,
@@ -119,7 +119,7 @@
         "citation without a following PDF link: Matter of A-T- (24 I&N Dec. 617)"
       ],
       "expected_count": 123,
-      "new_downloaded": 122,
+      "new_downloaded": 0,
       "failed": 1,
       "missing_ids": [],
       "extraction_short": 0
@@ -133,7 +133,7 @@
         "citation without a following PDF link: Matter of S-L-L- (24 I&N Dec. 1)"
       ],
       "expected_count": 102,
-      "new_downloaded": 102,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         3584
@@ -149,7 +149,7 @@
         "no citation before PDF link: https://www.justice.gov/eoir/vll/intdec/vol23/3533.pdf"
       ],
       "expected_count": 100,
-      "new_downloaded": 91,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         3443,
@@ -174,7 +174,7 @@
         "citation without a following PDF link: Matter of I-M- (7 I&N Dec. 389)"
       ],
       "expected_count": 100,
-      "new_downloaded": 99,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         3417
@@ -190,7 +190,7 @@
         "citation without a following PDF link: Matter of T- (5 I&N Dec. 459)"
       ],
       "expected_count": 98,
-      "new_downloaded": 97,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         3254,
@@ -207,12 +207,12 @@
         "citation without a following PDF link: Matter of F- (6 I&N Dec. 783)"
       ],
       "expected_count": 142,
-      "new_downloaded": 142,
+      "new_downloaded": 0,
       "failed": 0,
       "missing_ids": [
         3181
       ],
-      "extraction_short": 15
+      "extraction_short": 0
     }
   },
   "failed": [
@@ -224,7 +224,7 @@
   ],
   "gaps": [
     "volumes 01-07 not enumerable from volume pages (cumulative-index PDFs): phase 2, not in this run",
-    "auto-backfill chunk 29,28,27,26,25,24,23,22,21,20 appended to poll (incomplete volumes: 29,28,27,26,25,24,23,22,21,20)"
+    "auto-backfill chunk 29,28,27,26,25,24,23,22,21,20 appended to poll (incomplete volumes: 25)"
   ],
   "error": null
 }
