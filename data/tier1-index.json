@@ -3,6 +3,26 @@
     {
       "source": "Europe PMC",
       "kind": "paper",
+      "title_or_case_name": "The importance of neonatal intensive care literature in the guidelines for the treatment of neonatal pulmonary hypertension.",
+      "identifier": "10.1016/j.healun.2026.11.024",
+      "url": "https://europepmc.org/article/MED/43238917",
+      "date": "2027-01-02",
+      "doi": "10.1016/j.healun.2026.11.024",
+      "first_seen": "2027-01-02T04:51:30Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
+      "title_or_case_name": "Pre-analytical Impact of Bronchoalveolar Lavage Instilled Volume on Targeted Next-Generation Sequencing in Lung Transplantation.",
+      "identifier": "10.1016/j.healun.2026.11.028",
+      "url": "https://europepmc.org/article/MED/43205553",
+      "date": "2027-01-02",
+      "doi": "10.1016/j.healun.2026.11.028",
+      "first_seen": "2027-01-02T04:51:30Z"
+    },
+    {
+      "source": "Europe PMC",
+      "kind": "paper",
       "title_or_case_name": "Carbonation Optimization and Microstructural Regulation of Biochar-Steel Slag Foamed Concrete for CO2 Sequestration and Mechanical Enhancement",
       "identifier": "europepmc:PMC13931207",
       "url": "https://europepmc.org/article/PMC/PMC13931207",
@@ -14982,26 +15002,6 @@
       "first_seen": "2026-11-15T05:15:11Z"
     },
     {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Navigating Safety in Reproductive Health Self-Care Interventions in Ghana: A Qualitative Study",
-      "identifier": "10.31234/osf.io/dsutg_v2",
-      "url": "https://europepmc.org/article/PPR/PPR1367830",
-      "date": "2026-11-14",
-      "doi": "10.31234/osf.io/dsutg_v2",
-      "first_seen": "2026-11-15T05:15:11Z"
-    },
-    {
-      "source": "Europe PMC",
-      "kind": "paper",
-      "title_or_case_name": "Personality Prediction from Moments to Lifetimes",
-      "identifier": "10.31234/osf.io/vau7y_v2",
-      "url": "https://europepmc.org/article/PPR/PPR1367829",
-      "date": "2026-11-14",
-      "doi": "10.31234/osf.io/vau7y_v2",
-      "first_seen": "2026-11-15T05:15:11Z"
-    },
-    {
       "source": "arXiv",
       "kind": "paper",
       "title_or_case_name": "The full Gaia colour-magnitude diagram with white dwarfs reveals a declining Milky Way star formation history",
@@ -18535,7 +18535,7 @@
     }
   ],
   "meta": {
-    "last_poll": "2027-01-01T23:15:07Z",
+    "last_poll": "2027-01-02T04:51:30Z",
     "sources": [
       {
         "name": "Ninth Circuit",
